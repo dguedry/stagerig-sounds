@@ -1,0 +1,5 @@
+#!/bin/sh
+# Removes the downloaded packs when the package goes (not when it is upgraded).
+set -e
+if [ "$1" = remove ]; then /usr/bin/stagerig-sounds --remove || true; fi
+exit 0

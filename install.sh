@@ -1,21 +1,44 @@
 #!/bin/sh
-# Installs the StageRig sound packs where StageRig finds them by itself:
-# ~/.local/share/sounds/sfz. Run it again to update; a pack already there is
-# replaced by the new one.
+# Installs the StageRig sound packs where StageRig finds them by itself.
 #
+# For yourself, into ~/.local/share/sounds/sfz:
 #   curl -fsSL https://github.com/dguedry/stagerig-sounds/releases/latest/download/install.sh | sh
 #   curl -fsSL .../install.sh | sh -s -- pianos drums        (only some packs)
 #
+# For everyone on the computer, into /usr/share/stagerig/instruments: the
+# stagerig-sounds package (sudo apt install stagerig-sounds, or dnf, or pacman)
+# runs this as /usr/bin/stagerig-sounds. "sudo stagerig-sounds" tries again
+# after a download that stopped; "sudo stagerig-sounds --remove" takes them away.
+#
+# Run it again to update: a pack already there and unchanged is kept.
 # Packs: pianos electric-pianos band drums orchestra organs-and-mallets
 set -eu
 
-URL="${STAGERIG_SOUNDS_URL:-https://github.com/dguedry/stagerig-sounds/releases/latest/download}"
-DEST="$HOME/.local/share/sounds/sfz"
+MODE=user                   # the package's copy says "system"
+RELEASE=latest              # the package's copy names its own release
+SUMS_FILE=/usr/share/stagerig-sounds/SHA256SUMS
+
+if [ "$RELEASE" = latest ]; then BASE=https://github.com/dguedry/stagerig-sounds/releases/latest/download
+else BASE="https://github.com/dguedry/stagerig-sounds/releases/download/$RELEASE"; fi
+URL="${STAGERIG_SOUNDS_URL:-$BASE}"
+if [ "$MODE" = system ]; then DEST="${STAGERIG_SOUNDS_DEST:-/usr/share/stagerig/instruments}"
+else DEST="${STAGERIG_SOUNDS_DEST:-$HOME/.local/share/sounds/sfz}"; fi
 ALL="pianos electric-pianos band drums orchestra organs-and-mallets"
-PACKS="${*:-$ALL}"
+STAMP=.stagerig-sounds.sha256
 
 say() { printf '%s\n' "$*"; }
 die() { printf 'Could not install the sounds: %s\n' "$*" >&2; exit 1; }
+
+REMOVE=0
+case "${1:-}" in
+    --remove) REMOVE=1; shift ;;
+    -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+esac
+PACKS="${*:-$ALL}"
+
+if [ "$MODE" = system ] && [ "$(id -u)" != 0 ]; then
+    die "the sounds go in $DEST, for everyone on this computer: run it as sudo stagerig-sounds"
+fi
 
 fetch() {   # url file
     if command -v curl >/dev/null 2>&1; then curl -fL --retry 3 --progress-bar -o "$2" "$1"
@@ -41,31 +64,60 @@ name_of() { # pianos -> StageRig-Pianos
         *) die "there is no pack called '$1'. The packs are: $ALL" ;;
     esac
 }
+folder_of() { name_of "$1" | tr '-' ' '; }   # StageRig-Pianos -> StageRig Pianos
 
 for p in $PACKS; do name_of "$p" >/dev/null; done
+
+if [ "$REMOVE" = 1 ]; then
+    for p in $PACKS; do
+        f=$(folder_of "$p")
+        if [ -d "$DEST/$f" ]; then rm -rf "${DEST:?}/$f"; say "Removed $DEST/$f"; fi
+    done
+    rmdir "$DEST" 2>/dev/null || true
+    exit 0
+fi
+
 mkdir -p "$DEST"
-TMP=$(mktemp -d "${TMPDIR:-/tmp}/stagerig-sounds.XXXXXX")
+TMP=$(mktemp -d "${TMPDIR:-/var/tmp}/stagerig-sounds.XXXXXX")
 trap 'rm -rf "$TMP"' EXIT INT TERM
 
-free=$(df -Pk "$DEST" | awk 'NR == 2 { print int($4 / 1024 / 1024) }')
-[ "${free:-0}" -ge 8 ] || die "about 8 GB of free disk space is needed in your home folder (there is ${free:-0} GB)"
+if [ "$MODE" = system ] && [ -f "$SUMS_FILE" ]; then
+    cp "$SUMS_FILE" "$TMP/SHA256SUMS"      # the package's own list: what it was made with
+else
+    say "Downloading the list of packs..."
+    fetch "$URL/SHA256SUMS" "$TMP/SHA256SUMS" >/dev/null 2>&1 || die "could not reach $URL (are you online?)"
+fi
+sum_of() { awk -v z="$1" '$2 == z || $2 == "*" z { print $1 }' "$TMP/SHA256SUMS"; }
 
-say "Downloading the list of packs..."
-fetch "$URL/SHA256SUMS" "$TMP/SHA256SUMS" >/dev/null 2>&1 || die "could not reach $URL (are you online?)"
-
+todo=""
 for p in $PACKS; do
     zip="$(name_of "$p").zip"
+    want=$(sum_of "$zip")
+    [ -n "$want" ] || die "$zip is not in the list of packs"
+    have=$(cat "$DEST/$(folder_of "$p")/$STAMP" 2>/dev/null || true)
+    if [ "$have" = "$want" ]; then say "$(folder_of "$p"): already up to date"; else todo="$todo $p"; fi
+done
+[ -n "$todo" ] || { say "All the sounds are up to date."; exit 0; }
+
+free=$(df -Pk "$DEST" | awk 'NR == 2 { print int($4 / 1024 / 1024) }')
+[ "${free:-0}" -ge 8 ] || die "about 8 GB of free disk space is needed for $DEST (there is ${free:-0} GB)"
+
+for p in $todo; do
+    zip="$(name_of "$p").zip"
+    folder=$(folder_of "$p")
     say ""; say "Downloading $zip..."
     fetch "$URL/$zip" "$TMP/$zip" || die "the download of $zip stopped. Run this again to retry."
     if command -v sha256sum >/dev/null 2>&1; then
-        (cd "$TMP" && grep " $zip\$" SHA256SUMS | sha256sum -c --status) || die "$zip did not download completely. Run this again to retry."
+        [ "$(sha256sum "$TMP/$zip" | cut -d' ' -f1)" = "$(sum_of "$zip")" ] \
+            || die "$zip did not download completely. Run this again to retry."
     fi
-    folder=$(printf '%s' "${zip%.zip}" | tr '-' ' ')
     rm -rf "${DEST:?}/$folder"
     say "Unpacking into $DEST/$folder..."
     unpack "$TMP/$zip" "$DEST"
+    sum_of "$zip" > "$DEST/$folder/$STAMP"
     rm -f "$TMP/$zip"
 done
+if [ "$MODE" = system ]; then chmod -R a+rX "$DEST"; fi
 
-say ""; say "Done. In StageRig, Add instrument > Sampled instrument (built in) lists the"
-say "new sounds by kind: Pianos & Keys, Strings, Brass and the rest."
+say ""; say "Done. In StageRig, + Add instrument > Ready sound lists the finished sounds"
+say "by kind, and Sampled instrument (built in) lists the instruments themselves."

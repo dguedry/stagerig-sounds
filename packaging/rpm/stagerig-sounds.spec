@@ -1,0 +1,54 @@
+# Built by packaging/build.sh, which sets version_.
+Name:           stagerig-sounds
+Version:        %{version_}
+Release:        1
+Summary:        Free sampled instruments and ready sounds for StageRig
+License:        GPL-3.0-or-later
+URL:            https://github.com/dguedry/stagerig-sounds
+BuildArch:      noarch
+Source0:        stagerig-sounds
+Source1:        SHA256SUMS
+Source2:        README
+Source3:        LICENSE
+Requires:       stagerig
+Requires:       (curl or wget)
+Requires:       unzip
+# Fedora has no Dragonfly reverb; the ready sounds use Calf's in its place
+Requires:       lv2-calf-plugins
+Recommends:     lsp-plugins-lv2
+Recommends:     setBfree
+Recommends:     zynaddsubfx
+Recommends:     guitarix
+Recommends:     zam-plugins
+
+%description
+44 free sampled instruments in six packs -- pianos, electric pianos, band,
+drums, orchestra, organs and mallets -- and 43 ready sounds made from them,
+each a finished program with a reverb, set to one loudness. Installing this
+package downloads the packs (about 3.2 GB) into
+/usr/share/stagerig/instruments and checks each one; removing it removes
+them. It also brings the free plugins the sounds and StageRig's manual use.
+
+%install
+install -Dm755 %{SOURCE0} %{buildroot}%{_bindir}/stagerig-sounds
+install -Dm644 %{SOURCE1} %{buildroot}%{_datadir}/stagerig-sounds/SHA256SUMS
+install -Dm644 %{SOURCE2} %{buildroot}%{_docdir}/stagerig-sounds/README
+install -Dm644 %{SOURCE3} %{buildroot}%{_licensedir}/stagerig-sounds/LICENSE
+
+%files
+%{_licensedir}/stagerig-sounds/
+%{_docdir}/stagerig-sounds/
+%{_bindir}/stagerig-sounds
+%{_datadir}/stagerig-sounds/
+
+%post
+# A download that stops does not fail the install; it says how to retry.
+if ! %{_bindir}/stagerig-sounds; then
+    echo ""
+    echo "StageRig Sounds: the packs did not all download. When you are online, run:"
+    echo "    sudo stagerig-sounds"
+fi
+exit 0
+
+%preun
+if [ "$1" -eq 0 ]; then %{_bindir}/stagerig-sounds --remove || :; fi

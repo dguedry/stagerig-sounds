@@ -1,0 +1,13 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: stagerig-sounds
+Source: https://github.com/dguedry/stagerig-sounds
+
+Files: *
+Copyright: 2026 Donnie Guedry
+License: GPL-3.0-or-later
+ The download command and package. The packs it downloads are the work of
+ their makers, under CC0, CC BY 3.0 or CC BY 4.0; each pack's CREDITS.txt and
+ licence files say which.
+ .
+ On Debian systems, the full text of the GPL 3 is in
+ /usr/share/common-licenses/GPL-3.

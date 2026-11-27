@@ -1,0 +1,12 @@
+#!/bin/sh
+# Downloads the packs. A download that stops does not fail the package (that
+# would leave apt complaining at every later install); it says how to retry.
+set -e
+if [ "$1" = configure ]; then
+    if ! /usr/bin/stagerig-sounds; then
+        echo ""
+        echo "StageRig Sounds: the packs did not all download. When you are online, run:"
+        echo "    sudo stagerig-sounds"
+    fi
+fi
+exit 0

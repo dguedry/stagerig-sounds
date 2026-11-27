@@ -25,12 +25,30 @@ the next does not jump in level -- 43 in all, among them *Concert Grand*,
 violas, cellos and basses across the keyboard), *Brass Section*, *Woodwinds*
 and *Church Organ*. In StageRig 0.1.106 or later they are under **+ Add
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, or Calf's on a
-Linux without Dragonfly; StageRig's packages install both.
+Linux without Dragonfly; the `stagerig-sounds` package installs them.
 
 For a Hammond organ, StageRig's own **setBfree** plugin is better than any
 recording: it has the drawbars and the Leslie.
 
 ## Installing
+
+**With the package**, the easy way. StageRig Sounds is not part of StageRig;
+it is a package of its own in StageRig's repository (the one StageRig itself
+comes from -- see [installing StageRig](https://github.com/dguedry/stagerig#install)):
+
+```sh
+sudo apt install stagerig-sounds        # Debian, Ubuntu, Mint
+sudo dnf install stagerig-sounds        # Fedora
+sudo pacman -S stagerig-sounds          # Arch, Manjaro, EndeavourOS
+```
+
+The package itself is small. Installing it downloads all six packs (about
+3.2 GB) from this page's release into `/usr/share/stagerig/instruments`, where
+StageRig finds them by itself, and checks each one against its checksum. It
+also brings the reverbs the ready sounds play through, and on Debian, Ubuntu
+and Fedora the free plugins StageRig's manual suggests. If the download
+stopped (no network, a full disk), `sudo stagerig-sounds` tries again.
+Removing the package removes the packs; new packs come with system updates.
 
 **In StageRig**, one pack at a time:
 
@@ -41,7 +59,7 @@ recording: it has the drawbars and the Leslie.
 3. **Add instrument ▸ Sampled instrument (built in)**: the new instruments
    are in the menu, sorted by kind (Pianos & Keys, Strings, Brass...).
 
-**All of them at once**, with one command in a terminal:
+**All of them, just for you**, with one command in a terminal (no package):
 
 ```sh
 curl -fsSL https://github.com/dguedry/stagerig-sounds/releases/latest/download/install.sh | sh
@@ -55,7 +73,16 @@ curl -fsSL https://github.com/dguedry/stagerig-sounds/releases/latest/download/i
 ```
 
 The names are `pianos`, `electric-pianos`, `band`, `drums`, `orchestra` and
-`organs-and-mallets`. Running it again updates the packs.
+`organs-and-mallets`. Running it again updates the packs that changed.
+
+## Making a release
+
+`tools/build-packs.py` builds the packs, `tools/make-sounds.py` writes the
+ready sounds into them, and zipping each one into `dist/` with `SHA256SUMS`
+makes a release's downloads. Then `packaging/build.sh <version>` builds the
+`stagerig-sounds` package for apt, dnf and pacman into `dist/` (with docker,
+for the rpm and Arch ones). Upload all of it to the release `v<version>`;
+StageRig's next package-repository build picks up the packages.
 
 ## Who made them
 

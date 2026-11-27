@@ -1,0 +1,10 @@
+_fetch() {
+  if ! /usr/bin/stagerig-sounds; then
+    echo ""
+    echo "StageRig Sounds: the packs did not all download. When you are online, run:"
+    echo "    sudo stagerig-sounds"
+  fi
+}
+post_install() { _fetch; }
+post_upgrade() { _fetch; }
+pre_remove() { /usr/bin/stagerig-sounds --remove || true; }
