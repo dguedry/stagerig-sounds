@@ -1,0 +1,119 @@
+"""The ready sounds: whole programs, built from the packs' instruments and a
+reverb, that StageRig lists under Add instrument > Ready sound.
+
+A sound is (pack, name, kind, about, layers, reverb). A layer is
+(instrument, lowKey, highKey, gainDb): the instrument as "Pack/path/in/it.sfz"
+under the build folder. A sound may use another pack's instrument; StageRig
+then says it needs that pack until it is installed. reverb is 'hall', 'room',
+'plate' or None. The levels in levels.json are added to each sound so they
+all play at one loudness.
+"""
+
+P, EP, BAND, DR, ORCH, OM = ('StageRig Pianos', 'StageRig Electric Pianos', 'StageRig Band', 'StageRig Drums',
+                             'StageRig Orchestra', 'StageRig Organs and Mallets')
+
+GRAND = P + '/Accurate-Salamander Grand Piano/sfz_live/Grand Piano.sfz'
+BRIGHT = P + '/Accurate-Salamander Grand Piano/sfz_live/Bright Grand Piano.sfz'
+LITE = P + '/Accurate-Salamander Grand Piano/sfz_minimum/Grand Piano - Lite.sfz'
+UPRIGHT = P + '/Upright Piano KW/Upright Piano.sfz'
+HONKY = P + '/Old Piano FB/Honky-tonk Piano.sfz'
+RHODES = EP + '/jRhodes3d/Rhodes Electric Piano.sfz'
+RHODES_V = EP + '/jRhodes3d/Rhodes Electric Piano - Vibrato.sfz'
+WURLI = EP + '/Greg Sullivan E-Pianos/Wurlitzer EP200/Wurlitzer Electric Piano.sfz'
+CP80 = EP + '/Greg Sullivan E-Pianos/CP80/CP-80 Electric Grand Piano.sfz'
+PIANET = EP + '/Greg Sullivan E-Pianos/Pianet T/Pianet Electric Piano.sfz'
+FM = EP + '/FM Piano 1/FM Electric Piano.sfz'
+EBASS = BAND + '/Black And Blue Basses/Programs/Electric Bass.sfz'
+UBASS = BAND + '/Meatbass/Programs/Upright Bass.sfz'
+ARCO = BAND + '/Meatbass/Programs/Upright Bass - Arco.sfz'
+GUITAR = BAND + '/Black And Green Guitars/Programs/Electric Guitar.sfz'
+SAX = BAND + '/Weresax/Programs/Alto Sax.sfz'
+ROCK = DR + '/Big Rusty Drums/Programs/Rock Drum Kit.sfz'
+STUDIO = DR + '/MuldjordKit/Studio Drum Kit.sfz'
+V = lambda n: ORCH + '/VSCO 2 CE/' + n + '.sfz'
+VCSL = OM + '/VCSL/'
+ORGAN = VCSL + 'Aerophones/Edge-blown Aerophones/Pipe Organ.sfz'
+RENORGAN = VCSL + 'Aerophones/Edge-blown Aerophones/Renaissance Organ.sfz'
+HARPSI = VCSL + 'Chordophones/Zithers/Harpsichord.sfz'
+M = lambda n: VCSL + 'Idiophones/Struck Idiophones/' + n + '.sfz'
+HARMONICA = VCSL + 'Aerophones/Free Aerophones/Harmonica.sfz'
+ACCORDION = OM + '/Button Accordion HN/Accordion.sfz'
+
+ALL = (0, 127, 0.0)
+def one(f, r): return [(f,) + ALL], r
+
+SOUNDS = [
+    # Pianos
+    (P, 'Concert Grand', 'Pianos & Keys', 'The grand piano in a concert hall', *one(GRAND, 'hall')),
+    (P, 'Studio Grand', 'Pianos & Keys', 'The grand piano close up, in a small room', *one(GRAND, 'room')),
+    (P, 'Bright Grand', 'Pianos & Keys', 'A brighter grand that cuts through a band', *one(BRIGHT, 'room')),
+    (P, 'Grand Piano (light on memory)', 'Pianos & Keys', 'The grand with fewer recordings, for a small computer', *one(LITE, 'room')),
+    (P, 'Upright Piano', 'Pianos & Keys', 'A Kawai upright in a living room', *one(UPRIGHT, 'room')),
+    (P, 'Honky-tonk Piano', 'Pianos & Keys', 'An old, out-of-tune bar-room piano', *one(HONKY, 'room')),
+    (P, 'Piano and Strings', 'Pianos & Keys', 'The grand with a string section under it',
+     [(GRAND, 0, 127, 0.0), (V('Violins'), 55, 127, -8.0), (V('Cellos'), 0, 66, -8.0)], 'hall'),
+    (P, 'Piano with Bass Split', 'Pianos & Keys', 'Electric bass below middle C, the grand above',
+     [(EBASS, 0, 59, 0.0), (GRAND, 60, 127, 0.0)], 'room'),
+    # Electric pianos
+    (EP, 'Stage Rhodes', 'Pianos & Keys', 'A 1977 Rhodes Mark I', *one(RHODES, 'room')),
+    (EP, 'Rhodes with Vibrato', 'Pianos & Keys', 'The Rhodes with its stereo vibrato', *one(RHODES_V, 'room')),
+    (EP, 'Wurlitzer', 'Pianos & Keys', 'A Wurlitzer EP200', *one(WURLI, 'room')),
+    (EP, 'CP-80 Electric Grand', 'Pianos & Keys', 'The Yamaha CP-80 of 80s ballads', *one(CP80, 'hall')),
+    (EP, 'Pianet', 'Pianos & Keys', 'A Hohner Pianet T', *one(PIANET, 'room')),
+    (EP, 'FM Electric Piano', 'Pianos & Keys', 'The DX7-style electric piano', *one(FM, 'plate')),
+    (EP, 'Rhodes with Bass Split', 'Pianos & Keys', 'Electric bass below middle C, the Rhodes above',
+     [(EBASS, 0, 59, 0.0), (RHODES, 60, 127, 0.0)], 'room'),
+    # Band
+    (BAND, 'Electric Bass', 'Bass', 'A warm electric bass, played with the fingers', *one(EBASS, None)),
+    (BAND, 'Upright Bass', 'Bass', 'A plucked double bass, for jazz', *one(UBASS, 'room')),
+    (BAND, 'Bowed Upright Bass', 'Bass', 'The double bass played with a bow', *one(ARCO, 'hall')),
+    (BAND, 'Electric Guitar', 'Guitars', 'A clean hollowbody electric', *one(GUITAR, 'room')),
+    (BAND, 'Alto Sax', 'Woodwinds', 'An alto saxophone', *one(SAX, 'plate')),
+    # Drums
+    (DR, 'Rock Drums', 'Drums & Percussion', 'A big 1980s kit, on the General MIDI drum keys', *one(ROCK, 'room')),
+    (DR, 'Studio Drums', 'Drums & Percussion', 'A Tama kit, on the General MIDI drum keys', *one(STUDIO, 'room')),
+    # Orchestra
+    (ORCH, 'String Section', 'Strings', 'Violins, violas, cellos and basses across the keyboard',
+     [(V('Violins'), 55, 127, 0.0), (V('Violas'), 48, 76, -3.0), (V('Cellos'), 0, 62, 0.0),
+      (V('Double Bass'), 0, 47, -3.0)], 'hall'),
+    (ORCH, 'Violins', 'Strings', 'A violin section', *one(V('Violins'), 'hall')),
+    (ORCH, 'Cellos', 'Strings', 'A cello section', *one(V('Cellos'), 'hall')),
+    (ORCH, 'Pizzicato Strings', 'Strings', 'Plucked violins and cellos',
+     [(V('Violins - Pizzicato'), 55, 127, 0.0), (V('Cellos - Pizzicato'), 0, 62, 0.0)], 'hall'),
+    (ORCH, 'Harp', 'Strings', 'A concert harp', *one(V('Harp'), 'hall')),
+    (ORCH, 'Brass Section', 'Brass', 'Trumpet, horn, trombone and tuba across the keyboard',
+     [(V('Trumpet'), 58, 127, 0.0), (V('French Horn'), 46, 79, -2.0), (V('Trombone'), 36, 65, 0.0),
+      (V('Tuba'), 0, 47, -2.0)], 'hall'),
+    (ORCH, 'French Horn', 'Brass', 'A French horn', *one(V('French Horn'), 'hall')),
+    (ORCH, 'Trumpet', 'Brass', 'A trumpet', *one(V('Trumpet'), 'hall')),
+    (ORCH, 'Woodwinds', 'Woodwinds', 'Flute, oboe, clarinet and bassoon across the keyboard',
+     [(V('Flute'), 67, 127, 0.0), (V('Oboe'), 58, 81, -2.0), (V('Clarinet'), 48, 72, -2.0),
+      (V('Bassoon'), 0, 55, 0.0)], 'hall'),
+    (ORCH, 'Flute', 'Woodwinds', 'A concert flute', *one(V('Flute'), 'hall')),
+    (ORCH, 'Clarinet', 'Woodwinds', 'A clarinet', *one(V('Clarinet'), 'hall')),
+    (ORCH, 'Timpani', 'Drums & Percussion', 'Orchestral timpani', *one(V('Timpani'), 'hall')),
+    # Organs and mallets
+    (OM, 'Church Organ', 'Organs', 'A pipe organ in a big church', *one(ORGAN, 'hall')),
+    (OM, 'Renaissance Organ', 'Organs', 'A small chamber pipe organ', *one(RENORGAN, 'hall')),
+    (OM, 'Harpsichord', 'Pianos & Keys', 'A Flemish harpsichord', *one(HARPSI, 'room')),
+    (OM, 'Vibraphone', 'Mallets & Bells', 'A vibraphone, soft mallets', *one(M('Vibraphone'), 'room')),
+    (OM, 'Marimba', 'Mallets & Bells', 'A marimba', *one(M('Marimba'), 'room')),
+    (OM, 'Glockenspiel', 'Mallets & Bells', 'A glockenspiel', *one(M('Glockenspiel'), 'hall')),
+    (OM, 'Tubular Bells', 'Mallets & Bells', 'Orchestral chimes', *one(M('Tubular Bells'), 'hall')),
+    (OM, 'Accordion', 'Woodwinds', 'A button accordion', *one(ACCORDION, 'room')),
+    (OM, 'Harmonica', 'Woodwinds', 'A Hohner harmonica in F', *one(HARMONICA, 'room')),
+]
+
+# The reverbs, as StageRig describes them: Dragonfly's, or Calf's where a Linux
+# has no Dragonfly (Fedora). Their own default settings, for now.
+def _plugin(name, maker, uri, uid):
+    return ('<?xml version="1.0" encoding="UTF-8"?> <PLUGIN name="%s" format="LV2" category="Reverb Plugin" manufacturer="%s" '
+            'version="" file="%s" uniqueId="%s" isInstrument="0" fileTime="0" infoUpdateTime="0" numInputs="2" numOutputs="2" '
+            'isShell="0" hasARAExtension="0" uid="%s"/>' % (name, maker, uri, uid, uid))
+
+CALF = _plugin('Calf Reverb', 'Calf Studio Gear', 'http://calf.sourceforge.net/plugins/Reverb', '739c65f9')
+REVERBS = {
+    'hall':  _plugin('Dragonfly Hall Reverb', 'Michael Willis and Rob vd Berg', 'https://github.com/michaelwillis/dragonfly-reverb', '64ee1835'),
+    'room':  _plugin('Dragonfly Room Reverb', 'Michael Willis', 'urn:dragonfly:room', '75fdafbe'),
+    'plate': _plugin('Dragonfly Plate Reverb', 'Michael Willis', 'urn:dragonfly:plate', '499a8893'),
+}

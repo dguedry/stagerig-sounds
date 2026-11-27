@@ -18,6 +18,15 @@ StageRig plays them itself, in its built-in sampler. No plugin to install.
 | **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Orchestra.zip) (470 MB) | Violins, Violas, Cellos (bowed and pizzicato), Double Bass, Harp, Trumpet, French Horn, Trombone, Tuba, Flute, Oboe, Clarinet, Bassoon, Timpani |
 | **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Organs-and-Mallets.zip) (280 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Harmonica, Accordion |
 
+Each pack also has **ready sounds**: finished programs made from its
+instruments, with a reverb and set to one loudness, so changing from one to
+the next does not jump in level -- 43 in all, among them *Concert Grand*,
+*Piano and Strings*, *Rhodes with Bass Split*, *String Section* (violins,
+violas, cellos and basses across the keyboard), *Brass Section*, *Woodwinds*
+and *Church Organ*. In StageRig 0.1.106 or later they are under **+ Add
+instrument ▸ Ready sound**. Their reverbs are Dragonfly's, or Calf's on a
+Linux without Dragonfly; StageRig's packages install both.
+
 For a Hammond organ, StageRig's own **setBfree** plugin is better than any
 recording: it has the drawbars and the Leslie.
 
@@ -78,6 +87,13 @@ sfizz (the engine StageRig plays SFZ with) loads it under `strace`, and only
 the files it opens are copied. Each one is then loaded again from the pack
 and must have the same regions and recordings as the original, or the build
 stops.
+
+`tools/make-sounds.py` then writes the ready sounds (`tools/sounds.py` says
+what is in each) into each pack's `Sounds` folder. To set their levels,
+StageRig's EngineTest plays every one the same way
+(`STAGERIG_TEST_LEVELS=<build folder>`) and prints how loud it is;
+`make-sounds.py --level` turns each to the same loudness and keeps the
+change in `tools/levels.json`.
 
 The tools are GPL-3.0-or-later, like StageRig. The sounds keep their
 makers' licences, above.
