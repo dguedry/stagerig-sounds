@@ -1,0 +1,5 @@
+/libraries/
+/build/
+/dist/
+/Audition.stagerig.json
+__pycache__/

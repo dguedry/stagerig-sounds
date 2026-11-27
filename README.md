@@ -1,0 +1,83 @@
+# StageRig Sounds
+
+Free sampled instruments for [StageRig](https://stagerig.org), chosen and
+tested for playing live: 44 instruments in six packs, from a concert grand to
+a drum kit. Every one is free to use in your music, on stage and in
+recordings, with nothing to pay and nobody to ask.
+
+StageRig plays them itself, in its built-in sampler. No plugin to install.
+
+## The packs
+
+| Pack | Download | What's in it |
+|---|---|---|
+| **Pianos** | [StageRig-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Pianos.zip) (860 MB) | Grand Piano (and a Bright one, and a Lite one for small computers), Upright Piano, Honky-tonk Piano |
+| **Electric Pianos** | [StageRig-Electric-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Electric-Pianos.zip) (120 MB) | Rhodes (and with vibrato), Wurlitzer, CP-80 electric grand, Pianet, FM electric piano |
+| **Band** | [StageRig-Band.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Band.zip) (740 MB) | Electric Bass, Upright Bass (plucked and bowed), Electric Guitar, Alto Sax |
+| **Drums** | [StageRig-Drums.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Drums.zip) (810 MB) | Rock Drum Kit, Studio Drum Kit, both on the General MIDI drum keys (kick on key 36, snare on 38), so drum pads and drum patterns play them |
+| **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Orchestra.zip) (470 MB) | Violins, Violas, Cellos (bowed and pizzicato), Double Bass, Harp, Trumpet, French Horn, Trombone, Tuba, Flute, Oboe, Clarinet, Bassoon, Timpani |
+| **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Organs-and-Mallets.zip) (280 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Harmonica, Accordion |
+
+For a Hammond organ, StageRig's own **setBfree** plugin is better than any
+recording: it has the drawbars and the Leslie.
+
+## Installing
+
+**In StageRig**, one pack at a time:
+
+1. Download a pack above.
+2. In StageRig: **Options ▸ Sample libraries ▸ Add a .zip file you
+   downloaded...**, and choose it. StageRig unpacks it beside the download
+   and adds it. Leave the unpacked folder where it is; the `.zip` can go.
+3. **Add instrument ▸ Sampled instrument (built in)**: the new instruments
+   are in the menu, sorted by kind (Pianos & Keys, Strings, Brass...).
+
+**All of them at once**, with one command in a terminal:
+
+```sh
+curl -fsSL https://github.com/dguedry/stagerig-sounds/releases/latest/download/install.sh | sh
+```
+
+That puts every pack in `~/.local/share/sounds/sfz`, where StageRig finds
+them by itself (3.5 GB on disk). For some packs only, name them:
+
+```sh
+curl -fsSL https://github.com/dguedry/stagerig-sounds/releases/latest/download/install.sh | sh -s -- pianos drums
+```
+
+The names are `pianos`, `electric-pianos`, `band`, `drums`, `orchestra` and
+`organs-and-mallets`. Running it again updates the packs.
+
+## Who made them
+
+These are the work of the people below. StageRig Sounds chose the
+instruments, named them plainly, and tested each one in StageRig. Each
+pack has a `CREDITS.txt` saying exactly what changed (the recordings themselves
+have not), and the makers' own licence files.
+
+| Library | Made by | Licence |
+|---|---|---|
+| [Accurate-Salamander Grand Piano](https://www.ir.isas.jaxa.jp/~cyamauch/AccurateSalamander/) | Alexander Holm (Salamander Grand Piano), remastered and retuned by C. Yamauchi | CC BY 3.0 |
+| [Upright Piano KW](https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html), [Old Piano FB](https://freepats.zenvoid.org/Piano/honky-tonk-piano.html), [FM Piano 1](https://freepats.zenvoid.org/ElectricPiano/synthesized-piano.html), [Button Accordion HN](https://freepats.zenvoid.org/Organ/accordion.html) | FreePats (accordion recorded by Jeff Stauffer) | CC0 |
+| [jRhodes3d](https://github.com/sfzinstruments/jlearman.jRhodes3d) | Jeff Learman | CC BY 4.0 |
+| [E-Pianos](https://github.com/sfzinstruments/GregSullivan.E-Pianos) (Wurlitzer, CP-80, Pianet) | Greg Sullivan, mapped by kinwie | CC BY 3.0 |
+| [Black And Blue Basses](https://github.com/sfzinstruments/karoryfer.black-and-blue-basses), [Meatbass](https://github.com/sfzinstruments/karoryfer.meatbass), [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars), [Weresax](https://github.com/sfzinstruments/karoryfer.weresax), [Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums) | [Karoryfer Samples](https://shop.karoryfer.com/pages/free-samples) | CC0 |
+| [MuldjordKit](https://drumgizmo.org/wiki/doku.php?id=kits:muldjordkit) | Lars Muldjord / DrumGizmo, SFZ by FreePats | CC BY 4.0 |
+| [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/), [VCSL](https://github.com/sgossner/VCSL) | Versilian Studios | CC0 |
+
+**If you release music made with them:** CC0 asks for nothing. The CC BY
+libraries ask for credit where it is reasonable to give it. For the Studio
+Drum Kit, DrumGizmo asks for *"Drum samples provided by DrumGizmo.org"* in
+an album's credits.
+
+## Building the packs
+
+`tools/build-packs.py` makes the packs from the libraries as their makers
+ship them; `tools/packs.py` says what goes in each. For every instrument,
+sfizz (the engine StageRig plays SFZ with) loads it under `strace`, and only
+the files it opens are copied. Each one is then loaded again from the pack
+and must have the same regions and recordings as the original, or the build
+stops.
+
+The tools are GPL-3.0-or-later, like StageRig. The sounds keep their
+makers' licences, above.

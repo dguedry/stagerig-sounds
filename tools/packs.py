@@ -1,0 +1,95 @@
+"""What goes in each pack: (library, its folder in the pack, the programs to offer).
+
+A program is (file in the library, the name StageRig shows, trim[, keys]). The name is
+what a player reads, and StageRig sorts it into a kind by its words ("Piano",
+"Organ", "Bass"); "Name - Style" groups styles under one instrument. trim=True
+skips the silence some samples start with (added as offset=, the audio is
+untouched). keys moves notes: {old key: new key}."""
+
+LIBS = '~/WIP/stagerig-sounds/libraries'
+VCSL = '~/Downloads/VCSL-1.2.2-RC'
+
+# Every library: where it came from, who made it, its licence, and the
+# credit the licence asks for.
+CREDITS = {
+    'accurate': ('Accurate-Salamander Grand Piano v6.2e', 'Alexander Holm (Salamander Grand Piano); remastered and retuned by C. Yamauchi',
+                 'CC BY 3.0', 'https://www.ir.isas.jaxa.jp/~cyamauch/AccurateSalamander/'),
+    'kw':       ('Upright Piano KW', 'FreePats', 'CC0 1.0', 'https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html'),
+    'fb':       ('Old Piano FB', 'FreePats', 'CC0 1.0', 'https://freepats.zenvoid.org/Piano/honky-tonk-piano.html'),
+    'jrhodes':  ('jRhodes3d', 'Jeff Learman', 'CC BY 4.0 (samples), CC0 (SFZ files)', 'https://github.com/sfzinstruments/jlearman.jRhodes3d'),
+    'sullivan': ('E-Pianos (CP80, Pianet T, Wurlitzer EP200)', 'Greg Sullivan; SFZ mapping by kinwie', 'CC BY 3.0', 'https://github.com/sfzinstruments/GregSullivan.E-Pianos'),
+    'fm':       ('FM Piano 1', 'FreePats', 'CC0 1.0', 'https://freepats.zenvoid.org/ElectricPiano/synthesized-piano.html'),
+    'bbb':      ('Black And Blue Basses', 'Karoryfer Samples', 'CC0 1.0', 'https://github.com/sfzinstruments/karoryfer.black-and-blue-basses'),
+    'meat':     ('Meatbass', 'Karoryfer Samples', 'CC0 1.0', 'https://github.com/sfzinstruments/karoryfer.meatbass'),
+    'bgg':      ('Black And Green Guitars', 'Karoryfer Samples', 'CC0 1.0', 'https://github.com/sfzinstruments/karoryfer.black-and-green-guitars'),
+    'sax':      ('Weresax', 'Karoryfer Samples', 'CC0 1.0', 'https://github.com/sfzinstruments/karoryfer.weresax'),
+    'rusty':    ('Big Rusty Drums', 'Karoryfer Samples', 'CC0 1.0', 'https://github.com/sfzinstruments/karoryfer.big-rusty-drums'),
+    'muldjord': ('MuldjordKit', 'Lars Muldjord / DrumGizmo; SFZ by FreePats', 'CC BY 4.0',
+                 'https://drumgizmo.org/wiki/doku.php?id=kits:muldjordkit  (credit: "Drum samples provided by DrumGizmo.org")'),
+    'vsco':     ('VSCO 2 Community Edition', 'Versilian Studios', 'CC0 1.0', 'https://versilian-studios.com/vsco-community/'),
+    'vcsl':     ('VCSL (Versilian Community Sample Library)', 'Versilian Studios', 'CC0 1.0', 'https://github.com/sgossner/VCSL'),
+    'accordion': ('Button Accordion HN', 'Jeff Stauffer; FreePats', 'CC0 1.0', 'https://freepats.zenvoid.org/Organ/accordion.html'),
+}
+
+# MuldjordKit comes mapped from C3 up; these put each drum on its General
+# MIDI key, where drum pads and drum patterns expect it.
+GM_MULDJORD = {48: 36, 49: 35, 50: 38, 51: 40, 52: 42, 53: 46, 54: 51, 55: 53, 56: 59, 57: 34,
+               58: 49, 59: 57, 60: 52, 61: 50, 62: 47, 63: 43, 64: 41, 65: 37, 66: 31}
+
+L = LIBS + '/'
+PACKS = [
+  ('StageRig Pianos', [
+    ('accurate', L + 'accurate-salamander/x', 'Accurate-Salamander Grand Piano', [
+        ('sfz_live/Accurate-SalamanderGrandPiano_flat.Recommended.sfz', 'Grand Piano', False),
+        ('sfz_live/Accurate-SalamanderGrandPiano_treble1.5db.sfz', 'Bright Grand Piano', False),
+        ('sfz_minimum/Accurate-SalamanderGrandPiano_flat.Recommended.sfz', 'Grand Piano - Lite', False)]),
+    ('kw', L + 'upright-kw/x', 'Upright Piano KW', [('UprightPianoKW-20220221.sfz', 'Upright Piano', False)]),
+    ('fb', L + 'old-piano-fb/x/PianoFB SFZ+FLAC-20200401', 'Old Piano FB', [('PianoFB 20200401.sfz', 'Honky-tonk Piano', False)]),
+  ]),
+  ('StageRig Electric Pianos', [
+    ('jrhodes', L + 'jrhodes3d/x/jlearman.jRhodes3d-master', 'jRhodes3d', [
+        ('jRhodes3d-st.sfz', 'Rhodes Electric Piano', False),
+        ('jRhodes3d-sv.sfz', 'Rhodes Electric Piano - Vibrato', False)]),
+    ('sullivan', L + 'greg-sullivan-epianos/x/GregSullivan.E-Pianos-master', 'Greg Sullivan E-Pianos', [
+        ('Wurlitzer EP200/Wurlitzer EP200.sfz', 'Wurlitzer Electric Piano', False),
+        ('CP80/CP80.sfz', 'CP-80 Electric Grand Piano', False),
+        ('Pianet T/Pianet T.sfz', 'Pianet Electric Piano', False)]),
+    ('fm', L + 'fm-piano1/x/FM-Piano1 SFZ+FLAC-20190916', 'FM Piano 1', [('FM-Piano1 20190916.sfz', 'FM Electric Piano', False)]),
+  ]),
+  ('StageRig Band', [
+    ('bbb', L + 'black-and-blue-basses/x', 'Black And Blue Basses', [('Programs/04-babyblue_warm.sfz', 'Electric Bass', False)]),
+    ('meat', L + 'meatbass/x/Meatbass', 'Meatbass', [
+        ('Programs/04_pizz.sfz', 'Upright Bass', False),
+        ('Programs/02_arco_3vel.sfz', 'Upright Bass - Arco', False)]),
+    ('bgg', L + 'black-and-green-guitars/x', 'Black And Green Guitars', [('Programs/04-green_twang.sfz', 'Electric Guitar', False)]),
+    ('sax', L + 'weresax/x/Weresax', 'Weresax', [('Programs/Sax1.sfz', 'Alto Sax', False)]),
+  ]),
+  ('StageRig Drums', [
+    ('rusty', L + 'big-rusty-drums/x', 'Big Rusty Drums', [('Programs/01-full.sfz', 'Rock Drum Kit', False)]),
+    ('muldjord', L + 'muldjord-kit/x/MuldjordKit SFZ+FLAC-20201018', 'MuldjordKit', [('MuldjordKit 20201018.sfz', 'Studio Drum Kit', False, GM_MULDJORD)]),
+  ]),
+  ('StageRig Orchestra', [
+    ('vsco', L + 'vsco2-ce/x/VSCO-2-CE-1.1.0', 'VSCO 2 CE', [
+        ('ViolinEnsSusVib.sfz', 'Violins', True), ('ViolinEnsPizz.sfz', 'Violins - Pizzicato', True),
+        ('ViolaEnsSusVib.sfz', 'Violas', True), ('CelloEnsSusVib.sfz', 'Cellos', True),
+        ('CelloEnsPizz.sfz', 'Cellos - Pizzicato', True), ('ContrabassSusVB.sfz', 'Double Bass', True),
+        ('Harp.sfz', 'Harp', True), ('TrumpetSusVib.sfz', 'Trumpet', True), ('FHornSus.sfz', 'French Horn', True),
+        ('TromboneSus.sfz', 'Trombone', True), ('TubaSus.sfz', 'Tuba', True), ('FluteSusVib.sfz', 'Flute', True),
+        ('OboeSusVib.sfz', 'Oboe', True), ('ClarinetSus.sfz', 'Clarinet', True), ('BassoonSus.sfz', 'Bassoon', True),
+        ('Timpani.sfz', 'Timpani', False)]),
+  ]),
+  ('StageRig Organs and Mallets', [
+    ('vcsl', VCSL, 'VCSL', [
+        ('Aerophones/Edge-blown Aerophones/Pipe Organ - Loud.sfz', 'Pipe Organ', True),
+        ('Aerophones/Edge-blown Aerophones/Renaissance Organ - Full.sfz', 'Renaissance Organ', True),
+        ('Chordophones/Zithers/Harpsichord, Flemish - Full.sfz', 'Harpsichord', True),
+        ('Idiophones/Struck Idiophones/Vibraphone - Soft Mallets.sfz', 'Vibraphone', True),
+        ('Idiophones/Struck Idiophones/Marimba.sfz', 'Marimba', True),
+        ('Idiophones/Struck Idiophones/Xylophone - Medium Mallets.sfz', 'Xylophone', True),
+        ('Idiophones/Struck Idiophones/Glockenspiel.sfz', 'Glockenspiel', True),
+        ('Idiophones/Struck Idiophones/Tubular Bells 1.sfz', 'Tubular Bells', True),
+        ('Aerophones/Free Aerophones/Harmonica-Hohner-Special20-F - Normal.sfz', 'Harmonica', True)]),
+    ('accordion', L + 'button-accordion/x/Button Accordion HN SFZ+FLAC-20240329', 'Button Accordion HN', [
+        ('PRESET Button Accordion HN tuned.sfz', 'Accordion', False)]),
+  ]),
+]
