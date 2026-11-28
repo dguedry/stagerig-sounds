@@ -45,8 +45,8 @@ sudo pacman -S stagerig-sounds          # Arch, Manjaro, EndeavourOS
 The package itself is small. Installing it downloads all six packs (about
 3.2 GB) from this page's release into `/usr/share/stagerig/instruments`, where
 StageRig finds them by itself, and checks each one against its checksum. It
-also brings the reverbs the ready sounds play through, and on Debian, Ubuntu
-and Fedora the free plugins StageRig's manual suggests. If the download
+also brings the reverbs the ready sounds play through, and the free plugins
+StageRig's manual suggests. If the download
 stopped (no network, a full disk), `sudo stagerig-sounds` tries again.
 Removing the package removes the packs; new packs come with system updates.
 
