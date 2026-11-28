@@ -13,7 +13,7 @@ options=('!debug' '!strip')
 # Arch has no "recommended" packages and pacman installs no optional ones, so
 # the free plugins are required here: one install line gets a working rig.
 depends=('stagerig' 'curl' 'unzip' 'dragonfly-reverb'
-  'calf' 'surge-xt' 'setbfree' 'dexed' 'zynaddsubfx' 'avldrums.lv2'
+  'calf' 'surge-xt' 'ob-xf-lv2' 'setbfree' 'dexed' 'zynaddsubfx' 'avldrums.lv2'
   'lsp-plugins-lv2' 'x42-plugins-lv2' 'guitarix' 'zam-plugins-lv2')
 install=stagerig-sounds.install
 source=('stagerig-sounds' 'SHA256SUMS' 'README' 'LICENSE')
