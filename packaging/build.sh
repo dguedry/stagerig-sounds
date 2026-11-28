@@ -61,7 +61,7 @@ docker run --rm -v "$WORK/rpm":/src:ro -v "$DIST":/out fedora:latest sh -euc "
 # Arch, Manjaro, EndeavourOS
 mkdir -p "$WORK/arch"
 cp "$WORK/src/"* "$HERE/arch/PKGBUILD" "$HERE/arch/stagerig-sounds.install" "$WORK/arch/"
-sed -i "s/^pkgver=.*/pkgver=$V/" "$WORK/arch/PKGBUILD"
+sed -i "s/^pkgver=.*/pkgver=$V/" "$WORK/arch/PKGBUILD"     # pkgrel stays as the PKGBUILD says: raise it for a package-only change
 chmod -R a+rwX "$WORK/arch"
 docker run --rm -v "$WORK/arch":/pkg -v "$DIST":/out archlinux:latest sh -euc "
   pacman -Sy --noconfirm --needed -q binutils fakeroot >/dev/null
