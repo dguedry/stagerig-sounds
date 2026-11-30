@@ -1,10 +1,10 @@
 StageRig Sounds
 ===============
 
-44 free sampled instruments and 43 ready sounds for StageRig, in six packs,
+51 free sampled instruments and 51 ready sounds for StageRig, in six packs,
 from https://github.com/dguedry/stagerig-sounds
 
-Installing this package downloads the packs (about 3.2 GB) into
+Installing this package downloads the packs (about 3.6 GB) into
 /usr/share/stagerig/instruments, where StageRig finds them by itself, and
 checks each against the checksums in /usr/share/stagerig-sounds/SHA256SUMS.
 On 64-bit PCs it also downloads StageRig Plugins, 27 free synths and effects,

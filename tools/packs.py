@@ -29,6 +29,14 @@ CREDITS = {
     'vsco':     ('VSCO 2 Community Edition', 'Versilian Studios', 'CC0 1.0', 'https://versilian-studios.com/vsco-community/'),
     'vcsl':     ('VCSL (Versilian Community Sample Library)', 'Versilian Studios', 'CC0 1.0', 'https://github.com/sgossner/VCSL'),
     'accordion': ('Button Accordion HN', 'Jeff Stauffer; FreePats', 'CC0 1.0', 'https://freepats.zenvoid.org/Organ/accordion.html'),
+    'mtgsax':   ('MTG Solo Saxophones', 'Music Technology Group, Universitat Pompeu Fabra (samples on freesound.org); SFZ by kinwie',
+                 'CC BY 4.0', 'https://github.com/sfzinstruments/MTG.SoloSax'),
+    'bear':     ('Bear Sax', 'Karoryfer Samples', 'CC0 1.0', 'https://github.com/sfzinstruments/karoryfer.bear-sax'),
+    'martin':   ('Acoustic Guitar from the Discord SFZ GM Bank (2017 Martin HD28)', 'Jeff Learman, for kinwie\'s Discord SFZ GM Bank',
+                 'CC0 1.0', 'https://github.com/sfzinstruments/Discord-SFZ-GM-Bank'),
+    'nylon':    ('Spanish Classical Guitar', 'FreePats (roberto@zenvoid.org)', 'CC0 1.0', 'https://freepats.zenvoid.org/Guitar/acoustic-guitar.html'),
+    'bigcat':   ('Karoryfer x bigcat cello', 'Karoryfer Samples and bigcat instruments; played by Kamila Borowiak', 'CC0 1.0',
+                 'https://github.com/sfzinstruments/karoryfer-bigcat.cello'),
 }
 
 # MuldjordKit comes mapped from C3 up; these put each drum on its General
@@ -63,6 +71,14 @@ PACKS = [
         ('Programs/02_arco_3vel.sfz', 'Upright Bass - Arco', False)]),
     ('bgg', L + 'black-and-green-guitars/x', 'Black And Green Guitars', [('Programs/04-green_twang.sfz', 'Electric Guitar', False)]),
     ('sax', L + 'weresax/x/Weresax', 'Weresax', [('Programs/Sax1.sfz', 'Alto Sax', False)]),
+    ('mtgsax', L + 'mtg-solo-sax/x/MTG Solo Saxophones', 'MTG Solo Saxophones', [
+        ('MTG Soprano Sax.sfz', 'Soprano Sax', False),
+        ('MTG Tenor Sax.sfz', 'Tenor Sax', False)]),
+    ('bear', L + 'bear-sax/x', 'Bear Sax', [('Programs/2-solo-poly.sfz', 'Baritone Sax', False)]),
+    ('martin', L + 'discord-martin/x/Discord GM/Melodic', 'Discord SFZ GM Bank', [
+        ('026-Acoustic Guitar (steel).sfz', 'Acoustic Guitar', False)]),
+    ('nylon', L + 'nylon-guitar/x/SpanishClassicalGuitar-SFZ+FLAC-20190618', 'Spanish Classical Guitar', [
+        ('SpanishClassicalGuitar-20190618.sfz', 'Nylon Guitar', False)]),
   ]),
   ('StageRig Drums', [
     ('rusty', L + 'big-rusty-drums/x', 'Big Rusty Drums', [('Programs/01-full.sfz', 'Rock Drum Kit', False)]),
@@ -77,6 +93,9 @@ PACKS = [
         ('TromboneSus.sfz', 'Trombone', True), ('TubaSus.sfz', 'Tuba', True), ('FluteSusVib.sfz', 'Flute', True),
         ('OboeSusVib.sfz', 'Oboe', True), ('ClarinetSus.sfz', 'Clarinet', True), ('BassoonSus.sfz', 'Bassoon', True),
         ('Timpani.sfz', 'Timpani', False)]),
+    ('bigcat', L + 'bigcat-cello/x', 'Karoryfer x bigcat cello', [
+        ('Programs/01- Bowed (velocity layer).sfz', 'Solo Cello', False),
+        ('Programs/03- Plucked.sfz', 'Solo Cello - Pizzicato', False)]),
   ]),
   ('StageRig Organs and Mallets', [
     ('vcsl', VCSL, 'VCSL', [

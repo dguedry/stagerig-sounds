@@ -28,6 +28,13 @@ UBASS = BAND + '/Meatbass/Programs/Upright Bass.sfz'
 ARCO = BAND + '/Meatbass/Programs/Upright Bass - Arco.sfz'
 GUITAR = BAND + '/Black And Green Guitars/Programs/Electric Guitar.sfz'
 SAX = BAND + '/Weresax/Programs/Alto Sax.sfz'
+SOPRANO = BAND + '/MTG Solo Saxophones/Soprano Sax.sfz'
+TENOR = BAND + '/MTG Solo Saxophones/Tenor Sax.sfz'
+BARI = BAND + '/Bear Sax/Programs/Baritone Sax.sfz'
+ACOUSTIC = BAND + '/Discord SFZ GM Bank/Acoustic Guitar.sfz'
+NYLON = BAND + '/Spanish Classical Guitar/Nylon Guitar.sfz'
+CELLO = ORCH + '/Karoryfer x bigcat cello/Programs/Solo Cello.sfz'
+CELLO_PIZZ = ORCH + '/Karoryfer x bigcat cello/Programs/Solo Cello - Pizzicato.sfz'
 ROCK = DR + '/Big Rusty Drums/Programs/Rock Drum Kit.sfz'
 STUDIO = DR + '/MuldjordKit/Studio Drum Kit.sfz'
 V = lambda n: ORCH + '/VSCO 2 CE/' + n + '.sfz'
@@ -69,6 +76,11 @@ SOUNDS = [
     (BAND, 'Bowed Upright Bass', 'Bass', 'The double bass played with a bow', *one(ARCO, 'hall')),
     (BAND, 'Electric Guitar', 'Guitars', 'A clean hollowbody electric', *one(GUITAR, 'room')),
     (BAND, 'Alto Sax', 'Woodwinds', 'An alto saxophone', *one(SAX, 'plate')),
+    (BAND, 'Tenor Sax', 'Woodwinds', 'A tenor saxophone', *one(TENOR, 'plate')),
+    (BAND, 'Soprano Sax', 'Woodwinds', 'A soprano saxophone', *one(SOPRANO, 'plate')),
+    (BAND, 'Baritone Sax', 'Woodwinds', 'A 1926 Conn baritone saxophone', *one(BARI, 'room')),
+    (BAND, 'Acoustic Guitar', 'Guitars', 'A Martin steel-string acoustic', *one(ACOUSTIC, 'room')),
+    (BAND, 'Nylon Guitar', 'Guitars', 'A Spanish classical guitar', *one(NYLON, 'room')),
     # Drums
     (DR, 'Rock Drums', 'Drums & Percussion', 'A big 1980s kit, on the General MIDI drum keys', *one(ROCK, 'room')),
     (DR, 'Studio Drums', 'Drums & Percussion', 'A Tama kit, on the General MIDI drum keys', *one(STUDIO, 'room')),
@@ -81,6 +93,10 @@ SOUNDS = [
     (ORCH, 'Pizzicato Strings', 'Strings', 'Plucked violins and cellos',
      [(V('Violins - Pizzicato'), 55, 127, 0.0), (V('Cellos - Pizzicato'), 0, 62, 0.0)], 'hall'),
     (ORCH, 'Harp', 'Strings', 'A concert harp', *one(V('Harp'), 'hall')),
+    (ORCH, 'Solo Cello', 'Strings', 'One cello, close and expressive', *one(CELLO, 'hall')),
+    (ORCH, 'Solo Cello Pizzicato', 'Strings', 'One cello, plucked', *one(CELLO_PIZZ, 'room')),
+    (ORCH, 'Cello and Piano', 'Pianos & Keys', 'The solo cello below middle C, the grand above',
+     [(CELLO, 0, 59, 0.0), (GRAND, 60, 127, 0.0)], 'hall'),
     (ORCH, 'Brass Section', 'Brass', 'Trumpet, horn, trombone and tuba across the keyboard',
      [(V('Trumpet'), 58, 127, 0.0), (V('French Horn'), 46, 79, -2.0), (V('Trombone'), 36, 65, 0.0),
       (V('Tuba'), 0, 47, -2.0)], 'hall'),
