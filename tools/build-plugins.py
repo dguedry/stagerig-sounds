@@ -8,7 +8,8 @@
 Each plugin's Linux build is downloaded (once, into build/plugin-downloads),
 checked against its sha256, and the files `take` names are copied into
 build/plugins/StageRig Plugins/: vst3/, lv2/, Surge's SurgeXTData/, each
-plugin's licence in licences/<plugin>/, CREDITS.txt, and plugins.json (what
+plugin's licence in licences/<plugin>/, the ready sounds made with them in
+Sounds/ (tools/plugin-sounds.py), CREDITS.txt, and plugins.json (what
 StageRig's download dialog and anyone else can read: each plugin's name,
 version, kind, licence and formats, and in `ids` how StageRig names each of
 its plugins on every computer, "vst3:<hash>" or "lv2:<uri>", so a sound
@@ -244,6 +245,9 @@ def stage():
             lines += ['%s %s' % (p['name'], p['version']), '  ' + p['about'], '  By ' + p['maker'],
                       '  Licence: ' + p['licence'], '  https://github.com/' + p['repo'], '']
     (root / 'CREDITS.txt').write_text('\n'.join(lines))
+    # The ready sounds made with these plugins (tools/plugin-sounds.py), in the pack's Sounds folder
+    subprocess.run([sys.executable, str(Path(__file__).with_name('plugin-sounds.py')), 'write',
+                    str(Path(__file__).with_name('plugin-sound-exports'))], check=True)
     return root
 
 

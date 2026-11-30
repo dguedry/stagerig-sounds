@@ -32,6 +32,12 @@ and *Church Organ*. In StageRig 0.1.106 or later they are under **+ Add
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
 Plugins pack.
 
+The Plugins pack brings 13 ready sounds of its own, made with its plugins: a
+*Clavinet*, *Choir Aahs* and *Voice Oohs* (ZynAddSubFX), a *Hammond B3*
+(setBfree), the *DX Electric Piano* and a *Suitcase Electric Piano*, *Synth
+Choir*, *Warm Pad*, *Synth Strings*, *Synth Brass*, *Synth Bass* and a *Classic
+Synth Lead* (Surge XT), and an *Acid Bass* (JC303).
+
 For a Hammond organ, the **setBfree** plugin (in the Plugins pack) is better
 than any recording: it has the drawbars and the Leslie.
 
