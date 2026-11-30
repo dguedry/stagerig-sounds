@@ -9,5 +9,11 @@ License: GPL-3.0-or-later
  their makers, under CC0, CC BY 3.0 or CC BY 4.0; each pack's CREDITS.txt and
  licence files say which.
  .
+ .
+ StageRig Plugins, which it also downloads, are free plugins by their own
+ makers under the GPL, LGPL or MIT licence, unchanged; their CREDITS.txt and
+ licences/ folder say whose and which, and StageRig-Plugins-Source.zip in the
+ same release holds their source.
+ .
  On Debian systems, the full text of the GPL 3 is in
  /usr/share/common-licenses/GPL-3.

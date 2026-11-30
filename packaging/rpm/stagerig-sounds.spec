@@ -13,13 +13,11 @@ Source3:        LICENSE
 Requires:       stagerig
 Requires:       (curl or wget)
 Requires:       unzip
-# Fedora has no Dragonfly reverb; the ready sounds use Calf's in its place
-Requires:       lv2-calf-plugins
-Recommends:     lsp-plugins-lv2
-Recommends:     setBfree
-Recommends:     zynaddsubfx
-Recommends:     guitarix
-Recommends:     zam-plugins
+# For the plugins in StageRig Plugins, which it downloads
+Requires:       libsndfile
+Requires:       cairo
+# Calf's editor windows
+Recommends:     gtk2
 
 %description
 44 free sampled instruments in six packs -- pianos, electric pianos, band,
@@ -27,7 +25,10 @@ drums, orchestra, organs and mallets -- and 43 ready sounds made from them,
 each a finished program with a reverb, set to one loudness. Installing this
 package downloads the packs (about 3.2 GB) into
 /usr/share/stagerig/instruments and checks each one; removing it removes
-them. It also brings the free plugins the sounds and StageRig's manual use.
+them. It also downloads StageRig Plugins (about 0.5 GB, on 64-bit PCs):
+23 free synths and effects -- Surge XT, Dexed, OB-Xf, Odin 2, setBfree,
+Dragonfly Reverb and more -- into /usr/lib/stagerig, the same on every
+Linux, whatever its own repositories carry.
 
 %install
 install -Dm755 %{SOURCE0} %{buildroot}%{_bindir}/stagerig-sounds

@@ -6,12 +6,15 @@ Installed-Size: 20
 Section: sound
 Priority: optional
 Homepage: https://github.com/dguedry/stagerig-sounds
-Depends: stagerig, curl | wget, unzip, dragonfly-reverb | calf-plugins
-Recommends: dragonfly-reverb, calf-plugins, setbfree, zynaddsubfx-lv2, avldrums.lv2, lsp-plugins-lv2, x42-plugins, guitarix-lv2, zam-plugins
+Depends: stagerig, curl | wget, unzip, libsndfile1, libcairo2
+Recommends: libgtk2.0-0t64 | libgtk2.0-0
 Description: free sampled instruments and ready sounds for StageRig
  44 free sampled instruments in six packs -- pianos, electric pianos, band,
  drums, orchestra, organs and mallets -- and 43 ready sounds made from them,
  each a finished program with a reverb, set to one loudness. Installing this
  package downloads the packs (about 3.2 GB) into
  /usr/share/stagerig/instruments and checks each one; removing it removes
- them. It also brings the free plugins the sounds and StageRig's manual use.
+ them. It also downloads StageRig Plugins (about 0.5 GB, on 64-bit PCs):
+ 23 free synths and effects -- Surge XT, Dexed, OB-Xf, Odin 2, setBfree,
+ Dragonfly Reverb and more -- into /usr/lib/stagerig, the same on every
+ Linux, whatever its own repositories carry.

@@ -4,17 +4,16 @@
 # signs it and puts it in StageRig's pacman repository.
 pkgname=stagerig-sounds
 pkgver=1.1
-pkgrel=2
+pkgrel=1
 pkgdesc='Free sampled instruments and ready sounds for StageRig (downloads the packs, about 3.2 GB)'
 arch=('any')
 url='https://github.com/dguedry/stagerig-sounds'
 license=('GPL-3.0-or-later')
 options=('!debug' '!strip')
-# Arch has no "recommended" packages and pacman installs no optional ones, so
-# the free plugins are required here: one install line gets a working rig.
-depends=('stagerig' 'curl' 'unzip' 'dragonfly-reverb'
-  'calf' 'surge-xt' 'ob-xf-lv2' 'setbfree' 'dexed' 'zynaddsubfx' 'avldrums.lv2'
-  'lsp-plugins-lv2' 'x42-plugins-lv2' 'guitarix' 'zam-plugins-lv2')
+# The free plugins come in StageRig Plugins, which the package downloads;
+# libsndfile and cairo are what some of them need from the system, gtk2 what
+# Calf's editor windows need.
+depends=('stagerig' 'curl' 'unzip' 'libsndfile' 'cairo' 'gtk2')
 install=stagerig-sounds.install
 source=('stagerig-sounds' 'SHA256SUMS' 'README' 'LICENSE')
 sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')

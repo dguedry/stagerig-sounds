@@ -1,0 +1,59 @@
+diff --git a/src/Misc/Config.cpp b/src/Misc/Config.cpp
+index a4eebe7..164b293 100644
+--- a/src/Misc/Config.cpp
++++ b/src/Misc/Config.cpp
+@@ -22,6 +22,38 @@
+ #include "../globals.h"
+ #include "XMLwrapper.h"
+ 
++#if !defined(_WIN32) && !defined(__APPLE__)
++#include <dlfcn.h>
++#include <string>
++/* The folder this code was loaded from (the plugin's bundle, or the program's),
++ * so a copy that travels with its banks and presets beside it finds them
++ * wherever it is installed. StageRig Sounds. */
++static std::string zynBinaryDir()
++{
++    Dl_info info;
++    if(dladdr((void *)&zynBinaryDir, &info) && info.dli_fname) {
++        std::string path = info.dli_fname;
++        const auto slash = path.rfind('/');
++        if(slash != std::string::npos)
++            return path.substr(0, slash);
++    }
++    return "";
++}
++
++template<class List>
++static void addDirOnce(List &list, int size, const std::string &dir)
++{
++    for(int i = 0; i < size; ++i)
++        if(list[i] == dir)
++            return;
++    for(int i = 0; i < size; ++i)
++        if(list[i].empty()) {
++            list[i] = dir;
++            return;
++        }
++}
++#endif
++
+ namespace zyn {
+ 
+ #define rStdString(name, len, ...) \
+@@ -268,6 +300,15 @@ void Config::init()
+         cfg.presetsDirList[4] = "/usr/local/share/zynaddsubfx/presets";
+ #endif
+     }
++#if !defined(_WIN32) && !defined(__APPLE__)
++    {
++        const std::string here = zynBinaryDir();
++        if(!here.empty()) {
++            addDirOnce(cfg.bankRootDirList, MAX_BANK_ROOT_DIRS, here + "/banks");
++            addDirOnce(cfg.presetsDirList, MAX_BANK_ROOT_DIRS, here + "/presets");
++        }
++    }
++#endif
+     cfg.LinuxALSAaudioDev = "default";
+     cfg.nameTag = "";
+ }

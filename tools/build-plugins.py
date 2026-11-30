@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""Builds the StageRig Plugins pack from the plugins in tools/plugins.py.
+
+    tools/build-plugins.py              the pack: dist/StageRig-Plugins.zip
+    tools/build-plugins.py --sources    and the source of every plugin in it,
+                                        dist/StageRig-Plugins-Source.zip
+
+Each plugin's Linux build is downloaded (once, into build/plugin-downloads),
+checked against its sha256, and the files `take` names are copied into
+build/plugins/StageRig Plugins/: vst3/, lv2/, Surge's SurgeXTData/, each
+plugin's licence in licences/<plugin>/, CREDITS.txt, and plugins.json (what
+StageRig's download dialog and anyone else can read: each plugin's name,
+version, kind, licence and format). The zip's line in dist/SHA256SUMS is
+written or replaced.
+
+The pack installs into ~/.local/share/stagerig (install.sh) or
+/usr/lib/stagerig (the stagerig-sounds package), and StageRig looks for
+plugins in "StageRig Plugins" there before anywhere else.
+
+The source: a plugin's own source archive where its release has one, else a
+recursive git clone of its tag (submodules included), as a .tar.gz. A
+release must carry it beside the pack: the GPL asks that whoever passes a
+plugin on also passes on its source."""
+
+import argparse, glob, hashlib, json, os, shutil, subprocess, sys, tempfile, urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from plugins import PLUGINS
+
+TOP = Path(__file__).resolve().parent.parent
+DOWNLOADS = TOP / 'build' / 'plugin-downloads'
+SOURCES = TOP / 'build' / 'plugin-sources'
+CLONES = TOP / 'build' / 'plugin-clones'
+BUILT = TOP / 'build' / 'plugin-built'
+RECIPES = TOP / 'tools' / 'source-builds'
+BUILD_IMAGE = 'ubuntu:22.04'     # glibc 2.35: what it builds runs on Ubuntu 22.04 and later
+STAGE = TOP / 'build' / 'plugins'
+PACK = 'StageRig Plugins'
+DIST = TOP / 'dist'
+ZIP = 'StageRig-Plugins.zip'
+SOURCE_ZIP = 'StageRig-Plugins-Source.zip'
+FIXED_TIME = 1767225600   # 2026-01-01, on every file in the pack
+LICENCE_NAMES = ('LICENSE', 'LICENSE.md', 'LICENSE.txt', 'LICENCE', 'LICENCE.md', 'COPYING', 'COPYING.txt', 'COPYING.LESSER.txt',
+                 'LICENSE-gpl3', 'LICENSE.gpl3', 'LICENSE-mit', 'gpl.txt', 'GPL.txt')
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(1 << 20), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def fetch(url, dest):
+    tmp = dest.with_suffix(dest.suffix + '.part')
+    print('  downloading', url)
+    req = urllib.request.Request(url, headers={'User-Agent': 'stagerig-sounds-build'})
+    with urllib.request.urlopen(req, timeout=60) as r, open(tmp, 'wb') as f:
+        shutil.copyfileobj(r, f)
+    tmp.rename(dest)
+
+
+def download(p):
+    DOWNLOADS.mkdir(parents=True, exist_ok=True)
+    name = p.get('file') or p['url'].rsplit('/', 1)[1]
+    dest = DOWNLOADS / name
+    if not dest.exists():
+        fetch(p['url'], dest)
+    got = sha256(dest)
+    if got != p['sha256']:
+        sys.exit('%s: %s has sha256 %s, not %s as plugins.py says. A changed download is a new version: '
+                 'check it, then put its checksum in plugins.py.' % (p['name'], dest, got, p['sha256']))
+    return dest
+
+
+def clone(p):
+    """The plugin's repository at its ref, submodules too, with our patch applied."""
+    CLONES.mkdir(parents=True, exist_ok=True)
+    dest = CLONES / p['key']
+    stamp = dest / '.stagerig-ref'
+    patch = RECIPES / (p['build'] + '.patch')
+    want = '%s %s' % (p['ref'], sha256(patch) if patch.exists() else '-')
+    if stamp.exists() and stamp.read_text() == want:
+        return dest
+    if dest.exists():
+        shutil.rmtree(dest)
+    print('  cloning', p['repo'], p['ref'])
+    subprocess.run(['git', 'clone', '-q', '--depth', '1', '--recurse-submodules', '--shallow-submodules',
+                    '-c', 'advice.detachedHead=false', '-b', p['ref'],
+                    'https://github.com/%s.git' % p['repo'], str(dest)], check=True)
+    if patch.exists():
+        subprocess.run(['git', 'apply', str(patch)], cwd=dest, check=True)
+    stamp.write_text(want)
+    return dest
+
+
+def build(p):
+    """Compiles a plugin in a container, as tools/source-builds/<build>.sh says; the folder it made."""
+    src = clone(p)
+    out = BUILT / p['key']
+    script = RECIPES / (p['build'] + '.sh')
+    stamp = out / '.stagerig-built'
+    want = '%s %s %s' % ((src / '.stagerig-ref').read_text(), sha256(script), BUILD_IMAGE)
+    if stamp.exists() and stamp.read_text() == want:
+        return out
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    print('  building in', BUILD_IMAGE, '(a few minutes)')
+    log = BUILT / (p['key'] + '.log')
+    with open(log, 'w') as f:
+        r = subprocess.run(['docker', 'run', '--rm', '-e', 'OWNER=%d:%d' % (os.getuid(), os.getgid()),
+                            '-v', '%s:/src:ro' % src, '-v', '%s:/out' % out, '-v', '%s:/b.sh:ro' % script,
+                            BUILD_IMAGE, 'bash', '/b.sh'], stdout=f, stderr=subprocess.STDOUT)
+    if r.returncode != 0:
+        sys.exit('%s: the build failed; see %s' % (p['name'], log))
+    stamp.write_text(want)
+    return out
+
+
+def unpack(archive, into):
+    n = archive.name
+    if n.endswith('.zip'):
+        subprocess.run(['unzip', '-q', str(archive), '-d', str(into)], check=True)
+    elif n.endswith('.7z'):
+        subprocess.run(['7z', 'x', '-y', '-bso0', '-bsp0', '-o' + str(into), str(archive)], check=True)
+    elif n.endswith('.deb'):
+        subprocess.run(['dpkg-deb', '-x', str(archive), str(into)], check=True)
+    else:
+        subprocess.run(['tar', '-xf', str(archive), '-C', str(into)], check=True)
+
+
+def licences(p, tree, dest):
+    """The licence files the download carries; else the repository's own, at the version shipped."""
+    found = [Path(f) for f in glob.glob(str(tree / '**' / '*'), recursive=True)
+             if Path(f).name in LICENCE_NAMES and Path(f).is_file() and '.lv2/' not in f and '.vst3/' not in f]
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in found[:3]:
+        shutil.copy2(f, dest / f.name)
+    if found:
+        return
+    for name in ('LICENSE', 'COPYING', 'LICENSE.md', 'LICENCE.md', 'LICENSE.txt', 'gpl.txt', 'COPYING.txt'):
+        # gh first: it is signed in and does not hang; plain https where there is no gh
+        got = subprocess.run(['gh', 'api', '-H', 'Accept: application/vnd.github.raw',
+                              'repos/%s/contents/%s?ref=%s' % (p['repo'], name, p['ref'])],
+                             capture_output=True) if shutil.which('gh') else None
+        if got is not None and got.returncode == 0 and got.stdout:
+            (dest / name).write_bytes(got.stdout)
+            return
+        if got is None:
+            try:
+                fetch('https://raw.githubusercontent.com/%s/%s/%s' % (p['repo'], p['ref'], name), dest / name)
+                return
+            except Exception:
+                pass
+    sys.exit('%s: no licence file in the download or in %s at %s' % (p['name'], p['repo'], p['ref']))
+
+
+def stage():
+    if STAGE.exists():
+        shutil.rmtree(STAGE)
+    root = STAGE / PACK
+    root.mkdir(parents=True)
+    listed = []
+    for p in PLUGINS:
+        print(p['name'], p['version'])
+        with tempfile.TemporaryDirectory(dir=TOP / 'build') as tmp:
+            if p.get('build'):
+                tree = build(p)
+                archive = tree
+            else:
+                archive = download(p)
+                tree = Path(tmp)
+                unpack(archive, tree)
+            formats = set()
+            for pattern, folder in p['take']:
+                matches = sorted(glob.glob(str(tree / pattern)))
+                if not matches:
+                    sys.exit('%s: nothing in %s matches %s' % (p['name'], archive.name, pattern))
+                for m in matches:
+                    m = Path(m)
+                    target = root / folder / (m.name if folder in ('vst3', 'lv2', 'clap') else '')
+                    if target.exists() and folder in ('vst3', 'lv2', 'clap'):
+                        sys.exit('%s: %s is in the pack twice' % (p['name'], target.relative_to(root)))
+                    if m.is_dir():
+                        shutil.copytree(m, target, symlinks=False, dirs_exist_ok=True)
+                    else:
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(m, target)
+                    if folder in ('vst3', 'lv2', 'clap'):
+                        formats.add(folder.upper())
+            licences(p, tree, root / 'licences' / p['key'])
+        listed.append(dict(name=p['name'], version=p['version'], kind=p['kind'], about=p['about'], maker=p['maker'],
+                           licence=p['licence'], formats=sorted(formats),
+                           home='https://github.com/' + p['repo'], source='%s at %s' % (p['repo'], p['ref'])))
+    (root / 'plugins.json').write_text(json.dumps(dict(plugins=listed), indent=1, ensure_ascii=False) + '\n')
+    lines = ['StageRig Plugins', '================', '',
+             'Free plugins for StageRig, gathered by StageRig Sounds',
+             '(https://github.com/dguedry/stagerig-sounds) from their makers\' own Linux',
+             'builds, unchanged. Each is the work of the people named below, under its',
+             'own licence; the licence texts are in licences/. Their source, at these',
+             'versions, is ' + SOURCE_ZIP + ' in the same release as this pack.', '']
+    for kind, title in (('instrument', 'Instruments'), ('effect', 'Effects')):
+        lines += [title, '-' * len(title), '']
+        for p in (q for q in PLUGINS if q['kind'] == kind):
+            lines += ['%s %s' % (p['name'], p['version']), '  ' + p['about'], '  By ' + p['maker'],
+                      '  Licence: ' + p['licence'], '  https://github.com/' + p['repo'], '']
+    (root / 'CREDITS.txt').write_text('\n'.join(lines))
+    return root
+
+
+def size(path):
+    return sum(f.stat().st_size for f in Path(path).rglob('*') if f.is_file() and not f.is_symlink())
+
+
+def zip_pack():
+    DIST.mkdir(exist_ok=True)
+    out = DIST / ZIP
+    if out.exists():
+        out.unlink()
+    # The same plugins make the same zip, byte for byte: one time on every file and
+    # one order, so a release that changes no plugin changes no checksum, and
+    # nobody downloads the pack again for nothing.
+    for f in [STAGE / PACK] + sorted((STAGE / PACK).rglob('*')):
+        os.utime(f, (FIXED_TIME, FIXED_TIME), follow_symlinks=False)
+    names = sorted(str(f.relative_to(STAGE)) for f in (STAGE / PACK).rglob('*'))
+    subprocess.run(['zip', '-q', '-X', '-9', '-@', str(out)], cwd=STAGE, check=True,
+                   input='\n'.join([PACK] + names).encode())
+    sums = DIST / 'SHA256SUMS'
+    keep = [l for l in (sums.read_text().splitlines() if sums.exists() else []) if not l.endswith('  ' + ZIP)]
+    keep.append('%s  %s' % (sha256(out), ZIP))
+    sums.write_text('\n'.join(sorted(keep, key=lambda l: l.split()[-1])) + '\n')
+    return out
+
+
+def sources():
+    SOURCES.mkdir(parents=True, exist_ok=True)
+    files = []
+    for p in PLUGINS:
+        if p.get('build'):
+            # What was built: the repository as patched, and how it was built
+            stem = '%s-%s-source' % (p['key'], p['ref'].lstrip('v'))
+            dest = SOURCES / (stem + '.tar.gz')
+            src = clone(p)
+            subprocess.run(['tar', '--exclude=.git', '--exclude=.stagerig-ref', '--transform', 's,^%s,%s,' % (src.name, stem),
+                            '-czf', str(dest), src.name], cwd=src.parent, check=True)
+            files += [RECIPES / (p['build'] + '.sh')] + ([RECIPES / (p['build'] + '.patch')] if (RECIPES / (p['build'] + '.patch')).exists() else [])
+        elif p.get('source'):
+            dest = SOURCES / p['source'].rsplit('/', 1)[1]
+            if not dest.exists():
+                fetch(p['source'], dest)
+        else:
+            stem = '%s-%s-source' % (p['key'], p['ref'].lstrip('v'))
+            dest = SOURCES / (stem + '.tar.gz')
+            if not dest.exists():
+                print('  cloning', p['repo'], p['ref'])
+                with tempfile.TemporaryDirectory(dir=TOP / 'build') as tmp:
+                    subprocess.run(['git', 'clone', '-q', '--depth', '1', '--recurse-submodules', '--shallow-submodules',
+                                    '-b', p['ref'], 'https://github.com/%s.git' % p['repo'], stem], cwd=tmp, check=True)
+                    subprocess.run(['tar', '--exclude=.git', '-czf', str(dest), stem], cwd=tmp, check=True)
+        files.append(dest)
+    out = DIST / SOURCE_ZIP
+    if out.exists():
+        out.unlink()
+    subprocess.run(['zip', '-q', '-0', '-j', str(out)] + [str(f) for f in files], check=True)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    ap.add_argument('--sources', action='store_true', help='also gather every plugin\'s source')
+    a = ap.parse_args()
+    root = stage()
+    print('\n%s: %d plugins, %.0f MB unpacked' % (root, len(PLUGINS), size(root) / 1e6))
+    out = zip_pack()
+    print('%s: %.0f MB' % (out, out.stat().st_size / 1e6))
+    if a.sources:
+        out = sources()
+        print('%s: %.0f MB' % (out, out.stat().st_size / 1e6))
+
+
+if __name__ == '__main__':
+    main()

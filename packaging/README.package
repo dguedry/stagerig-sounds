@@ -7,7 +7,8 @@ from https://github.com/dguedry/stagerig-sounds
 Installing this package downloads the packs (about 3.2 GB) into
 /usr/share/stagerig/instruments, where StageRig finds them by itself, and
 checks each against the checksums in /usr/share/stagerig-sounds/SHA256SUMS.
-Removing the package removes them.
+On 64-bit PCs it also downloads StageRig Plugins, 23 free synths and effects,
+into /usr/lib/stagerig/StageRig Plugins. Removing the package removes them.
 
 If the download stopped (no network, a full disk), run it again:
 
@@ -16,4 +17,7 @@ If the download stopped (no network, a full disk), run it again:
 In StageRig: + Add instrument > Ready sound.
 
 The instruments are the work of their makers; each pack's CREDITS.txt says
-who made what, under which licence (CC0, CC BY 3.0 or CC BY 4.0).
+who made what, under which licence (CC0, CC BY 3.0 or CC BY 4.0). The plugins
+are their makers' too, under the GPL, LGPL or MIT licence: StageRig Plugins'
+CREDITS.txt says whose, and StageRig-Plugins-Source.zip in the same release
+holds their source.

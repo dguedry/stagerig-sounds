@@ -10,7 +10,7 @@
 #
 # The package is small: the command that downloads the packs (install.sh,
 # set to install for everyone and to this release), the packs' checksums, and
-# the plugins the ready sounds play through. Installing it downloads the packs
+# nothing else: the plugins come in the Plugins pack. Installing it downloads the packs
 # into /usr/share/stagerig/instruments; removing it takes them away. The packs
 # themselves are too big for StageRig's package repositories, which put the
 # packages on GitHub Pages (1 GB in all); they stay on this repository's releases.

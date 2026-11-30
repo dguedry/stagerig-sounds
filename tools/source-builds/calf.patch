@@ -1,0 +1,299 @@
+diff --git a/src/calf/utils.h b/src/calf/utils.h
+index fb4dc32..0045e82 100644
+--- a/src/calf/utils.h
++++ b/src/calf/utils.h
+@@ -208,6 +208,13 @@ struct direntry {
+ };
+ std::vector <direntry> list_directory(const std::string &path);
+ 
++/// Where Calf's data is (styles, GUI layouts, presets, SoundFonts), with a
++/// slash at the end: a "data" folder beside the library this code is in,
++/// when there is one (a Calf that travels with its data), else PKGLIBDIR.
++const std::string &pkglibdir();
++/// The same for the documentation: "doc" beside the library, else PKGDOCDIR.
++const std::string &pkgdocdir();
++
+ };
+ 
+ #endif
+diff --git a/src/ctl_tube.cpp b/src/ctl_tube.cpp
+index 6703eab..16e23d2 100644
+--- a/src/ctl_tube.cpp
++++ b/src/ctl_tube.cpp
+@@ -19,6 +19,7 @@
+  */
+ 
+ #include "config.h"
++#include <calf/utils.h>
+ #include <calf/ctl_tube.h>
+ #include <cairo/cairo.h>
+ #include <math.h>
+@@ -86,10 +87,10 @@ calf_tube_expose (GtkWidget *widget, GdkEventExpose *event)
+                 switch(self->size) {
+                     default:
+                     case 1:
+-                        image = cairo_image_surface_create_from_png (PKGLIBDIR "tubeV1.png");
++                        image = cairo_image_surface_create_from_png ((calf_utils::pkglibdir() + "tubeV1.png").c_str());
+                         break;
+                     case 2:
+-                        image = cairo_image_surface_create_from_png (PKGLIBDIR "tubeV2.png");
++                        image = cairo_image_surface_create_from_png ((calf_utils::pkglibdir() + "tubeV2.png").c_str());
+                         break;
+                 }
+                 break;
+@@ -99,10 +100,10 @@ calf_tube_expose (GtkWidget *widget, GdkEventExpose *event)
+                 switch(self->size) {
+                     default:
+                     case 1:
+-                        image = cairo_image_surface_create_from_png (PKGLIBDIR "tubeH1.png");
++                        image = cairo_image_surface_create_from_png ((calf_utils::pkglibdir() + "tubeH1.png").c_str());
+                         break;
+                     case 2:
+-                        image = cairo_image_surface_create_from_png (PKGLIBDIR "tubeH2.png");
++                        image = cairo_image_surface_create_from_png ((calf_utils::pkglibdir() + "tubeH2.png").c_str());
+                         break;
+                 }
+                 break;
+diff --git a/src/giface.cpp b/src/giface.cpp
+index ed31ead..387b831 100644
+--- a/src/giface.cpp
++++ b/src/giface.cpp
+@@ -322,7 +322,7 @@ void calf_plugins::plugin_ctl_iface::clear_preset() {
+ char *calf_plugins::load_gui_xml(const std::string &plugin_id)
+ {
+     try {
+-        return strdup(calf_utils::load_file((std::string(PKGLIBDIR) + "/" + plugin_id + ".xml").c_str()).c_str());
++        return strdup(calf_utils::load_file((calf_utils::pkglibdir() + "/" + plugin_id + ".xml").c_str()).c_str());
+     }
+     catch(const file_exception &e)
+     {
+diff --git a/src/gtk_main_win.cpp b/src/gtk_main_win.cpp
+index 072896a..1171d3c 100644
+--- a/src/gtk_main_win.cpp
++++ b/src/gtk_main_win.cpp
+@@ -19,6 +19,7 @@
+  */
+  
+ #include <calf/gtk_main_win.h>
++#include <calf/utils.h>
+ 
+ using namespace calf_plugins;
+ using namespace std;
+@@ -89,7 +90,7 @@ void gtk_main_window::on_preferences_action(GtkWidget *widget, gtk_main_window *
+     GtkBuilder *prefs_builder = gtk_builder_new();
+     GError *error = NULL;
+     const gchar *objects[] = { "preferences", NULL };
+-    if (!gtk_builder_add_objects_from_file(prefs_builder, PKGLIBDIR "/calf-gui.xml", (gchar **)objects, &error))
++    if (!gtk_builder_add_objects_from_file(prefs_builder, (calf_utils::pkglibdir() + "/calf-gui.xml").c_str(), (gchar **)objects, &error))
+     {
+         g_warning("Cannot load preferences dialog: %s", error->message);
+         g_error_free(error);
+@@ -669,7 +670,7 @@ void gtk_main_window::register_icons()
+         strcpy(name, "LV2-");
+         strcat(name, names[i]);
+         if (!gtk_icon_factory_lookup(factory, name)) {
+-            std::string iname = std::string(PKGLIBDIR) + "icons/LV2/" + names[i] + ".svg";
++            std::string iname = calf_utils::pkglibdir() + "icons/LV2/" + names[i] + ".svg";
+             GdkPixbuf *buf    = gdk_pixbuf_new_from_file_at_size(iname.c_str(), 64, 64, NULL);
+             GtkIconSet *icon  = gtk_icon_set_new_from_pixbuf(buf);
+             gtk_icon_factory_add (factory, name, icon);
+@@ -841,7 +842,7 @@ void gtk_main_window::create()
+     //yet obsolete
+     gtk_window_set_wmclass(toplevel, title.c_str(), "calfjackhost");
+     
+-    load_style((PKGLIBDIR "styles/" + get_config()->style).c_str());
++    load_style((calf_utils::pkglibdir() + "styles/" + get_config()->style).c_str());
+     
+     is_closed = false;
+     gtk_window_set_resizable(toplevel, false);
+@@ -1152,7 +1153,7 @@ void gtk_main_window::show_error(const std::string &text)
+ 
+ GtkListStore *gtk_main_window::get_styles()
+ {
+-    std::vector <calf_utils::direntry> list = calf_utils::list_directory(PKGLIBDIR"styles");
++    std::vector <calf_utils::direntry> list = calf_utils::list_directory(calf_utils::pkglibdir() + "styles");
+     GtkListStore *store = gtk_list_store_new(2, G_TYPE_STRING, G_TYPE_STRING);
+     for (std::vector<calf_utils::direntry>::iterator i = list.begin(); i != list.end(); i++) {
+         string title = i->name;
+diff --git a/src/gui.cpp b/src/gui.cpp
+index 99264de..363a570 100644
+--- a/src/gui.cpp
++++ b/src/gui.cpp
+@@ -19,6 +19,7 @@
+  */
+  
+ #include <calf/gui_config.h>
++#include <calf/utils.h>
+ #include <calf/gui_controls.h>
+ #include <calf/preset.h>
+ #include <calf/preset_gui.h>
+@@ -533,7 +534,7 @@ gui_environment::gui_environment()
+     config_db = new calf_utils::gkeyfile_config_db(keyfile, filename.c_str(), "gui");
+     gui_config.load(config_db);
+     images = image_factory();
+-    images.set_path(PKGLIBDIR "styles/" + get_config()->style);
++    images.set_path(calf_utils::pkglibdir() + "styles/" + get_config()->style);
+ }
+ 
+ gui_environment::~gui_environment()
+diff --git a/src/lv2gui.cpp b/src/lv2gui.cpp
+index 885434a..fad2bbb 100644
+--- a/src/lv2gui.cpp
++++ b/src/lv2gui.cpp
+@@ -371,7 +371,7 @@ LV2UI_Handle gui_instantiate(const struct _LV2UI_Descriptor* descriptor,
+         proxy->source_id = g_timeout_add_full(G_PRIORITY_LOW, 1000/30, plugin_on_idle, gui, NULL); // 30 fps should be enough for everybody    
+         proxy->widget_destroyed_signal = g_signal_connect(G_OBJECT(gui->optwidget), "destroy", G_CALLBACK(on_gui_widget_destroy), (gpointer)gui);
+     }
+-    std::string rcf = PKGLIBDIR "/styles/" + proxy->get_config()->style + "/gtk.rc";
++    std::string rcf = calf_utils::pkglibdir() + "/styles/" + proxy->get_config()->style + "/gtk.rc";
+     gtk_rc_parse(rcf.c_str());
+     window->show_rack_ears(proxy->get_config()->rack_ears);
+     
+diff --git a/src/modules_dist.cpp b/src/modules_dist.cpp
+index aff9b92..9911556 100644
+--- a/src/modules_dist.cpp
++++ b/src/modules_dist.cpp
+@@ -840,19 +840,20 @@ void vinyl_audio_module::post_instantiate(uint32_t sr)
+     fluid_settings_setint(settings, "synth.reverb.active", 0);
+     fluid_settings_setint(settings, "synth.chorus.active", 0);
+     
+-    char const * paths[] = {
+-        PKGLIBDIR "sf2/Hum.sf2",
+-        PKGLIBDIR "sf2/Motor.sf2",
+-        PKGLIBDIR "sf2/Static.sf2",
+-        PKGLIBDIR "sf2/Noise.sf2",
+-        PKGLIBDIR "sf2/Rumble.sf2",
+-        PKGLIBDIR "sf2/Crackle.sf2",
+-        PKGLIBDIR "sf2/Crinkle.sf2"
++    const std::string dir = calf_utils::pkglibdir();
++    const std::string paths[] = {
++        dir + "sf2/Hum.sf2",
++        dir + "sf2/Motor.sf2",
++        dir + "sf2/Static.sf2",
++        dir + "sf2/Noise.sf2",
++        dir + "sf2/Rumble.sf2",
++        dir + "sf2/Crackle.sf2",
++        dir + "sf2/Crinkle.sf2"
+     };
+     synth = new_fluid_synth(settings);
+     fluid_synth_set_gain(synth, 1.f);
+     for (int i = 0; i < _synths; i++) {
+-        int id = fluid_synth_sfload(synth, paths[i], 0);
++        int id = fluid_synth_sfload(synth, paths[i].c_str(), 0);
+         fluid_synth_program_select (synth, i, id, 0, 0);
+         fluid_synth_pitch_wheel_sens(synth, i, 12);
+         last_gain[i] = 0;
+diff --git a/src/plugin_gui_window.cpp b/src/plugin_gui_window.cpp
+index 56d2a69..ce502bf 100644
+--- a/src/plugin_gui_window.cpp
++++ b/src/plugin_gui_window.cpp
+@@ -19,6 +19,7 @@
+  */
+  
+ #include <calf/gui_config.h>
++#include <calf/utils.h>
+ #include <calf/gui_controls.h>
+ #include <calf/preset.h>
+ #include <calf/preset_gui.h>
+@@ -134,7 +135,7 @@ void activate_preset(GtkAction *action, activate_preset_params *params)
+ 
+ void plugin_gui_window::help_action(GtkAction *action, plugin_gui_window *gui_win)
+ {
+-    string uri = "file://" PKGDOCDIR "/" + string(gui_win->gui->plugin->get_metadata_iface()->get_label()) + ".html";
++    string uri = "file://" + calf_utils::pkgdocdir() + "/" + string(gui_win->gui->plugin->get_metadata_iface()->get_label()) + ".html";
+     GError *error = NULL;
+     if (!gtk_show_uri(gtk_window_get_screen(GTK_WINDOW(gui_win->toplevel)), uri.c_str(), time(NULL), &error))
+     {
+diff --git a/src/preset.cpp b/src/preset.cpp
+index 2973d6d..8766348 100644
+--- a/src/preset.cpp
++++ b/src/preset.cpp
+@@ -20,6 +20,7 @@
+  */
+ 
+ #include <calf/giface.h>
++#include <calf/utils.h>
+ #include <calf/preset.h>
+ #include <expat.h>
+ #include <fcntl.h>
+@@ -140,7 +141,7 @@ string calf_plugins::preset_list::get_preset_filename(bool builtin, const std::s
+     {
+         if (pkglibdir_path)
+             return (*pkglibdir_path) + "/presets.xml";
+-        return PKGLIBDIR "/presets.xml";
++        return calf_utils::pkglibdir() + "/presets.xml";
+     }
+     else
+     {
+diff --git a/src/preset_gui.cpp b/src/preset_gui.cpp
+index f868b32..ff1e72c 100644
+--- a/src/preset_gui.cpp
++++ b/src/preset_gui.cpp
+@@ -18,6 +18,7 @@
+  */
+  
+ #include <calf/gui.h>
++#include <calf/utils.h>
+ #include <calf/preset.h>
+ #include <calf/preset_gui.h>
+ 
+@@ -54,7 +55,7 @@ void gui_preset_access::store_preset()
+     GtkBuilder *store_preset_builder = gtk_builder_new();
+     const gchar *objects[] = { "store_preset", NULL };
+     GError *error = NULL;
+-    if (!gtk_builder_add_objects_from_file(store_preset_builder, PKGLIBDIR "/calf-gui.xml", (gchar **)objects, &error))
++    if (!gtk_builder_add_objects_from_file(store_preset_builder, (calf_utils::pkglibdir() + "/calf-gui.xml").c_str(), (gchar **)objects, &error))
+     {
+         g_warning("Cannot load preset GUI dialog: %s", error->message);
+         g_error_free(error);
+diff --git a/src/utils.cpp b/src/utils.cpp
+index b6c4fd6..4284c74 100644
+--- a/src/utils.cpp
++++ b/src/utils.cpp
+@@ -24,6 +24,10 @@
+ #include <cstring>
+ #include <cstdio>
+ #include <sstream>
++#if !defined(_WIN32)
++#include <dlfcn.h>
++#include <unistd.h>
++#endif
+ #ifdef _MSC_VER
+ #include <windows.h>
+ #endif
+@@ -34,6 +38,35 @@ using namespace osctl;
+ 
+ namespace calf_utils {
+ 
++static std::string beside_library(const char *folder, const char *fallback)
++{
++#if !defined(_WIN32)
++    Dl_info info;
++    if (dladdr((void *)&beside_library, &info) && info.dli_fname) {
++        std::string path = info.dli_fname;
++        std::string::size_type slash = path.rfind('/');
++        if (slash != std::string::npos) {
++            std::string dir = path.substr(0, slash + 1) + folder + "/";
++            if (access(dir.c_str(), R_OK) == 0)
++                return dir;
++        }
++    }
++#endif
++    return fallback;
++}
++
++const std::string &pkglibdir()
++{
++    static const std::string dir = beside_library("data", PKGLIBDIR);
++    return dir;
++}
++
++const std::string &pkgdocdir()
++{
++    static const std::string dir = beside_library("doc", PKGDOCDIR);
++    return dir;
++}
++
+ string encode_map(const dictionary &data)
+ {
+     osctl::string_buffer sb;

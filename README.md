@@ -7,6 +7,10 @@ recordings, with nothing to pay and nobody to ask.
 
 StageRig plays them itself, in its built-in sampler. No plugin to install.
 
+And **StageRig Plugins**: 23 free synths and effects, from the Yamaha DX7 and
+the Oberheim OB-X to a Hammond with its Leslie, in one download that works the
+same on every Linux, whatever its own repositories carry.
+
 ## The packs
 
 | Pack | Download | What's in it |
@@ -17,6 +21,7 @@ StageRig plays them itself, in its built-in sampler. No plugin to install.
 | **Drums** | [StageRig-Drums.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Drums.zip) (810 MB) | Rock Drum Kit, Studio Drum Kit, both on the General MIDI drum keys (kick on key 36, snare on 38), so drum pads and drum patterns play them |
 | **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Orchestra.zip) (470 MB) | Violins, Violas, Cellos (bowed and pizzicato), Double Bass, Harp, Trumpet, French Horn, Trombone, Tuba, Flute, Oboe, Clarinet, Bassoon, Timpani |
 | **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Organs-and-Mallets.zip) (280 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Harmonica, Accordion |
+| **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Plugins.zip) (520 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
 
 Each pack also has **ready sounds**: finished programs made from its
 instruments, with a reverb and set to one loudness, so changing from one to
@@ -24,11 +29,50 @@ the next does not jump in level -- 43 in all, among them *Concert Grand*,
 *Piano and Strings*, *Rhodes with Bass Split*, *String Section* (violins,
 violas, cellos and basses across the keyboard), *Brass Section*, *Woodwinds*
 and *Church Organ*. In StageRig 0.1.106 or later they are under **+ Add
-instrument ▸ Ready sound**. Their reverbs are Dragonfly's, or Calf's on a
-Linux without Dragonfly; the `stagerig-sounds` package installs them.
+instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
+Plugins pack.
 
-For a Hammond organ, StageRig's own **setBfree** plugin is better than any
-recording: it has the drawbars and the Leslie.
+For a Hammond organ, the **setBfree** plugin (in the Plugins pack) is better
+than any recording: it has the drawbars and the Leslie.
+
+## The plugins
+
+Each is free software by its own makers, as they release it for Linux,
+unchanged; ZynAddSubFX and Calf, whose makers publish no Linux build, are
+built here from their source, with a small change so they find their sounds
+and pictures beside the plugin (`tools/source-builds/`). One format each
+(VST3, or LV2), so StageRig lists each once. Calf's editor windows need GTK 2,
+which the package recommends.
+
+| Instruments | |
+|---|---|
+| **Surge XT** | A synthesizer with about 2,500 factory sounds: pads, leads, basses, keys (and **Surge XT Effects**) |
+| **Dexed** | The Yamaha DX7: FM electric pianos, bells, basses |
+| **OB-Xf** | The Oberheim OB-X: analog brass, strings, pads |
+| **Odin 2** | A big analog-style synthesizer |
+| **Monique** | A monophonic synthesizer for leads and basses |
+| **RipplerX** | Physically modelled marimbas, bells, plucked and struck sounds |
+| **JC303** | The Roland TB-303 acid bass |
+| **Geonkick** | Synthesized kicks and percussion |
+| **setBfree** | The Hammond B3 with drawbars and Leslie |
+| **AVL Drumkits** | Two acoustic drum kits on the General MIDI keys |
+| **x42 General MIDI Synth** | All 128 General MIDI instruments, for backing tracks and MIDI files |
+| **ZynAddSubFX** | A deep synthesizer with hundreds of sounds: choirs, evolving pads, strings |
+
+| Effects | |
+|---|---|
+| **Dragonfly Reverb** | Hall, room, plate and early reflections |
+| **Airwindows Consolidated** | Hundreds of Airwindows effects in one plugin |
+| **LSP Plugins** | Equalizers, compressors, limiters, delays, convolution reverb |
+| **CHOW Tape Model** | Analog tape warmth and wobble |
+| **ZAM Plugins** | Compressors, a maximiser, equalizers, a tube preamp |
+| **Neural Amp Modeler** | Guitar and bass amps, from the free amp models people share |
+| **x42 Equalizer, Compressor, Limiter, Tuner** | The everyday tools |
+| **Calf Studio Gear** | Classic effects and synths: reverb, chorus, phaser, rotary speaker, vintage delay, organ |
+
+The pack's `CREDITS.txt` says who made each and under which licence (GPL,
+LGPL or MIT); `licences/` holds the texts, and **StageRig-Plugins-Source.zip**
+in each release holds the source of every plugin at the version shipped.
 
 ## Installing
 
@@ -43,14 +87,14 @@ sudo pacman -S stagerig-sounds          # Arch, Manjaro, EndeavourOS
 ```
 
 The package itself is small. Installing it downloads all six packs (about
-3.2 GB) from this page's release into `/usr/share/stagerig/instruments`, where
-StageRig finds them by itself, and checks each one against its checksum. It
-also brings the reverbs the ready sounds play through, and the free plugins
-StageRig's manual suggests. If the download
+3.2 GB) from this page's release into `/usr/share/stagerig/instruments`, and
+the plugins into `/usr/lib/stagerig`, where StageRig finds them by itself,
+and checks each one against its checksum. If the download
 stopped (no network, a full disk), `sudo stagerig-sounds` tries again.
 Removing the package removes the packs; new packs come with system updates.
 
-**In StageRig**, one pack at a time:
+**In StageRig**, one sound pack at a time (the Plugins pack comes with the
+package or the command below):
 
 1. Download a pack above.
 2. In StageRig: **Options ▸ Sample libraries ▸ Add a .zip file you
@@ -65,21 +109,24 @@ Removing the package removes the packs; new packs come with system updates.
 curl -fsSL https://github.com/dguedry/stagerig-sounds/releases/latest/download/install.sh | sh
 ```
 
-That puts every pack in `~/.local/share/sounds/sfz`, where StageRig finds
-them by itself (3.5 GB on disk). For some packs only, name them:
+That puts every pack in `~/.local/share/sounds/sfz`, and the plugins in
+`~/.local/share/stagerig`, where StageRig finds them by itself (4.4 GB on
+disk). For some packs only, name them:
 
 ```sh
 curl -fsSL https://github.com/dguedry/stagerig-sounds/releases/latest/download/install.sh | sh -s -- pianos drums
 ```
 
-The names are `pianos`, `electric-pianos`, `band`, `drums`, `orchestra` and
-`organs-and-mallets`. Running it again updates the packs that changed.
+The names are `pianos`, `electric-pianos`, `band`, `drums`, `orchestra`,
+`organs-and-mallets` and `plugins`. Running it again updates the packs that changed.
 
 ## Making a release
 
 `tools/build-packs.py` builds the packs, `tools/make-sounds.py` writes the
 ready sounds into them, and zipping each one into `dist/` with `SHA256SUMS`
-makes a release's downloads. Then `packaging/build.sh <version>` builds the
+makes a release's downloads. `tools/build-plugins.py --sources` makes the
+Plugins pack and its source (`tools/plugins.py` pins each plugin's version
+and checksum) and adds its line to `SHA256SUMS`. Then `packaging/build.sh <version>` builds the
 `stagerig-sounds` package for apt, dnf and pacman into `dist/` (with docker,
 for the rpm and Arch ones). Upload all of it to the release `v<version>`;
 StageRig's next package-repository build picks up the packages.
