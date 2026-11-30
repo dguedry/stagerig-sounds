@@ -7,7 +7,7 @@ recordings, with nothing to pay and nobody to ask.
 
 StageRig plays them itself, in its built-in sampler. No plugin to install.
 
-And **StageRig Plugins**: 23 free synths and effects, from the Yamaha DX7 and
+And **StageRig Plugins**: 27 free synths and effects, from the Yamaha DX7 and
 the Oberheim OB-X to a Hammond with its Leslie, in one download that works the
 same on every Linux, whatever its own repositories carry.
 
@@ -21,7 +21,7 @@ same on every Linux, whatever its own repositories carry.
 | **Drums** | [StageRig-Drums.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Drums.zip) (810 MB) | Rock Drum Kit, Studio Drum Kit, both on the General MIDI drum keys (kick on key 36, snare on 38), so drum pads and drum patterns play them |
 | **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Orchestra.zip) (470 MB) | Violins, Violas, Cellos (bowed and pizzicato), Double Bass, Harp, Trumpet, French Horn, Trombone, Tuba, Flute, Oboe, Clarinet, Bassoon, Timpani |
 | **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Organs-and-Mallets.zip) (280 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Harmonica, Accordion |
-| **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Plugins.zip) (520 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
+| **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Plugins.zip) (560 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
 
 Each pack also has **ready sounds**: finished programs made from its
 instruments, with a reverb and set to one loudness, so changing from one to
@@ -67,6 +67,10 @@ which the package recommends.
 | **CHOW Tape Model** | Analog tape warmth and wobble |
 | **ZAM Plugins** | Compressors, a maximiser, equalizers, a tube preamp |
 | **Neural Amp Modeler** | Guitar and bass amps, from the free amp models people share |
+| **GxPlugins** | 43 Guitarix pedals and amps: overdrives, fuzzes, wahs, tube amps |
+| **BYOD** | Build your own pedalboard, for guitar, Rhodes or organ |
+| **ChowMatrix** | A tree of delays: echoes, shimmer and space |
+| **ChowCentaur** | The Klon Centaur overdrive |
 | **x42 Equalizer, Compressor, Limiter, Tuner** | The everyday tools |
 | **Calf Studio Gear** | Classic effects and synths: reverb, chorus, phaser, rotary speaker, vintage delay, organ |
 

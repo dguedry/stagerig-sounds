@@ -10,7 +10,9 @@ checked against its sha256, and the files `take` names are copied into
 build/plugins/StageRig Plugins/: vst3/, lv2/, Surge's SurgeXTData/, each
 plugin's licence in licences/<plugin>/, CREDITS.txt, and plugins.json (what
 StageRig's download dialog and anyone else can read: each plugin's name,
-version, kind, licence and format). The zip's line in dist/SHA256SUMS is
+version, kind, licence and formats, and in `ids` how StageRig names each of
+its plugins on every computer, "vst3:<hash>" or "lv2:<uri>", so a sound
+that uses one can be told it is free in this pack). The zip's line in dist/SHA256SUMS is
 written or replaced.
 
 The pack installs into ~/.local/share/stagerig (install.sh) or
@@ -22,7 +24,7 @@ recursive git clone of its tag (submodules included), as a .tar.gz. A
 release must carry it beside the pack: the GPL asks that whoever passes a
 plugin on also passes on its source."""
 
-import argparse, glob, hashlib, json, os, shutil, subprocess, sys, tempfile, urllib.request
+import argparse, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile, urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -158,6 +160,38 @@ def licences(p, tree, dest):
     sys.exit('%s: no licence file in the download or in %s at %s' % (p['name'], p['repo'], p['ref']))
 
 
+def lv2_uris(bundle):
+    """The plugins an LV2 bundle's manifest.ttl declares, as their URIs."""
+    text = (bundle / 'manifest.ttl').read_text(errors='replace')
+    prefixes = dict(re.findall(r'@prefix\s+([\w-]*):\s*<([^>]+)>', text))
+    uris = []
+    for m in re.finditer(r'(<[^>]+>|[\w-]*:[\w.\-/]+)\s+a\s+(?:lv2:Plugin|<http://lv2plug.in/ns/lv2core#Plugin>)', text):
+        s = m.group(1)
+        if s.startswith('<'):
+            uri = s[1:-1]
+        else:
+            pre, name = s.split(':', 1)
+            uri = prefixes.get(pre, pre + ':') + name
+        if uri not in uris:
+            uris.append(uri)
+    return uris
+
+
+def ids_of(root, folder, name):
+    """How StageRig names each plugin in a bundle on every computer (see StageRig's PluginId)."""
+    bundle = root / folder / name
+    if folder == 'lv2':
+        return [dict(id='lv2:' + u) for u in lv2_uris(bundle)]
+    if folder == 'vst3':
+        r = subprocess.run([sys.executable, '-I', str(Path(__file__).with_name('vst3ids.py')), str(bundle)],
+                           capture_output=True, text=True, timeout=120)
+        found = [dict(id=l.split(' ', 1)[0], name=l.split(' ', 1)[1]) for l in r.stdout.splitlines() if l.startswith('vst3:')]
+        if not found:
+            sys.exit('%s: no VST3 class found (%s)' % (bundle, r.stderr.strip()[-300:]))
+        return found
+    return []
+
+
 def stage():
     if STAGE.exists():
         shutil.rmtree(STAGE)
@@ -175,6 +209,7 @@ def stage():
                 tree = Path(tmp)
                 unpack(archive, tree)
             formats = set()
+            ids = []
             for pattern, folder in p['take']:
                 matches = sorted(glob.glob(str(tree / pattern)))
                 if not matches:
@@ -191,9 +226,10 @@ def stage():
                         shutil.copy2(m, target)
                     if folder in ('vst3', 'lv2', 'clap'):
                         formats.add(folder.upper())
+                        ids += ids_of(root, folder, m.name)
             licences(p, tree, root / 'licences' / p['key'])
         listed.append(dict(name=p['name'], version=p['version'], kind=p['kind'], about=p['about'], maker=p['maker'],
-                           licence=p['licence'], formats=sorted(formats),
+                           licence=p['licence'], formats=sorted(formats), ids=ids,
                            home='https://github.com/' + p['repo'], source='%s at %s' % (p['repo'], p['ref'])))
     (root / 'plugins.json').write_text(json.dumps(dict(plugins=listed), indent=1, ensure_ascii=False) + '\n')
     lines = ['StageRig Plugins', '================', '',
