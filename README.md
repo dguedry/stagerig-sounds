@@ -32,11 +32,23 @@ and *Church Organ*. In StageRig 0.1.106 or later they are under **+ Add
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
 Plugins pack.
 
-The Plugins pack brings 13 ready sounds of its own, made with its plugins: a
+The Plugins pack brings 32 ready sounds of its own, made with its plugins: a
 *Clavinet*, *Choir Aahs* and *Voice Oohs* (ZynAddSubFX), a *Hammond B3*
-(setBfree), the *DX Electric Piano* and a *Suitcase Electric Piano*, *Synth
-Choir*, *Warm Pad*, *Synth Strings*, *Synth Brass*, *Synth Bass* and a *Classic
-Synth Lead* (Surge XT), and an *Acid Bass* (JC303).
+(setBfree), a *Suitcase Electric Piano*, *Synth Choir*, *Warm Pad*, *Synth
+Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), an
+*Acid Bass* (JC303), and twenty of the Yamaha DX7's classic voices on Dexed:
+*DX7 Electric Piano* (E.PIANO 1), *Electric Grand*, *Clavinet*, *Harpsichord*,
+*Organ*, *Bass* (BASS 1), *Synth Bass*, *Brass* (BRASS 1), *Synth Brass*,
+*Strings*, *Flute*, *Harmonica*, *Tubular Bells*, *Bells*, *Marimba*,
+*Vibraphone*, *Glockenspiel*, *Steel Drum*, *Koto* and *Synth Lead*.
+
+It also brings 35 DX7 cartridges for Dexed (1,120 voices), in `DX7 cartridges/`:
+Yamaha's eight factory ROMs, the twenty-four VRC voice cartridges and
+GreyMatter's E! card soundbank, as published at
+<https://yamahablackboxes.com/collection/yamaha-dx7-synthesizer/patches/>.
+StageRig lists every voice under Dexed's **Presets...**. The voices are
+Yamaha's and GreyMatter's; no licence is stated for them (see CREDITS.txt in
+the pack).
 
 For a Hammond organ, the **setBfree** plugin (in the Plugins pack) is better
 than any recording: it has the drawbars and the Leslie.

@@ -31,9 +31,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from plugins import PLUGINS
+from dx7 import CARTRIDGES, URL as DX7_URL
 
 TOP = Path(__file__).resolve().parent.parent
 DOWNLOADS = TOP / 'build' / 'plugin-downloads'
+DX7_DOWNLOADS = TOP / 'build' / 'dx7-downloads'
 SOURCES = TOP / 'build' / 'plugin-sources'
 CLONES = TOP / 'build' / 'plugin-clones'
 BUILT = TOP / 'build' / 'plugin-built'
@@ -245,6 +247,7 @@ def stage():
         for p in (q for q in PLUGINS if q['kind'] == kind):
             lines += ['%s %s' % (p['name'], p['version']), '  ' + p['about'], '  By ' + p['maker'],
                       '  Licence: ' + p['licence'], '  https://github.com/' + p['repo'], '']
+    lines += dx7_cartridges(root)
     (root / 'CREDITS.txt').write_text('\n'.join(lines))
     # The ready sounds made with these plugins (tools/plugin-sounds.py), in the pack's Sounds folder
     subprocess.run([sys.executable, str(Path(__file__).with_name('plugin-sounds.py')), 'write',
@@ -253,6 +256,31 @@ def stage():
     # the sound packs built in build/ too, for their ready sounds
     subprocess.run([sys.executable, str(Path(__file__).with_name('make-demo.py'))], check=True)
     return root
+
+
+def dx7_cartridges(root):
+    """The DX7 cartridges (tools/dx7.py) for Dexed, in DX7 cartridges/: fetched once,
+    checked, named for what is in them. Returns their lines for CREDITS.txt."""
+    DX7_DOWNLOADS.mkdir(parents=True, exist_ok=True)
+    for folder, group, name, title, want in CARTRIDGES:
+        got = DX7_DOWNLOADS / group / (name + '.syx')
+        got.parent.mkdir(parents=True, exist_ok=True)
+        if not got.exists():
+            fetch(DX7_URL % (group, name), got)
+        if sha256(got) != want:
+            sys.exit('%s: sha256 %s, not %s as dx7.py says' % (got, sha256(got), want))
+        target = root / 'DX7 cartridges' / folder / (title + '.syx')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(got, target)
+    folders = sorted(set(c[0] for c in CARTRIDGES))
+    return ['DX7 cartridges', '--------------', '',
+            'Voice data for Dexed (DX7 bulk dumps, 32 voices each), as published at',
+            'https://yamahablackboxes.com/collection/yamaha-dx7-synthesizer/patches/ :',
+            '  ' + ', '.join(folders) + '.',
+            'The factory and VRC voices are Yamaha Corporation\'s, made for the DX7; the',
+            'E! card soundbank is GreyMatter Response\'s. They are included unchanged so the',
+            'voices play in Dexed; no licence is stated for them. Yamaha and DX7 are',
+            'trademarks of Yamaha Corporation. On request of a rights holder they are removed.', '']
 
 
 def size(path):

@@ -23,7 +23,7 @@ HOME = os.path.expanduser('~')
 # (bank, ready sounds in it)
 BANKS = [
     ('Pianos', ['Concert Grand', 'Bright Grand', 'Upright Piano', 'Piano and Strings', 'Piano with Bass Split']),
-    ('Electric Pianos', ['Stage Rhodes', 'Wurlitzer', 'Rhodes with Bass Split', 'DX Electric Piano',
+    ('Electric Pianos', ['Stage Rhodes', 'Wurlitzer', 'Rhodes with Bass Split', 'DX7 Electric Piano',
                          'Suitcase Electric Piano', 'Clavinet']),
     ('Organs', ['Hammond B3', 'Church Organ']),
     ('Strings & Pads', ['String Section', 'Warm Pad', 'Synth Strings', 'Choir Aahs']),

@@ -12,7 +12,7 @@ it. To change a sound: change SOUNDS, export again, copy the new exports there.
 
 The plugin's state for each sound comes from StageRig itself: EngineTest with
 STAGERIG_TEST_EXPORT_SOUND=<spec> loads the plugin as on stage, chooses the
-sound (a program of its own, a Surge .fxp, or its default) and writes the slot
+sound (a program of its own, a Surge .fxp, a DX7 cartridge's voice, or its default) and writes the slot
 (see StageRig's Tests/EngineTest.cpp). Run it with LV2_PATH set to the pack's
 lv2 folder. Levels are kept in levels.json with the sampled sounds', and found
 the same way: EngineTest with STAGERIG_TEST_LEVELS=build/plugins.
@@ -29,13 +29,17 @@ EXT = '.stagerig-sound'
 SURGE = PACK + '/SurgeXTData/patches_factory/'
 ZYN = 'LV2|http://zynaddsubfx.sourceforge.net'
 SURGE_VST3 = 'VST3|' + PACK + '/vst3/Surge XT.vst3'
+DEXED = 'VST3|' + PACK + '/vst3/Dexed.vst3|' + PACK + '/DX7 cartridges/Yamaha DX7 factory/'
+
+
+def dx7(name, kind, about, cart, voice, rev):
+    """A DX7 voice from a factory cartridge (tools/dx7.py), played by Dexed."""
+    return (name, kind, about + ', on Dexed', DEXED + cart + '.syx:%d' % voice, rev)
 
 # (name, kind, about, export line without its out file, reverb or None)
 SOUNDS = [
     ('Clavinet', 'Pianos & Keys', 'A funky clavinet, from ZynAddSubFX',
      ZYN + '|olivers-100: 0025-Clavinoid.xiz', 'room'),
-    ('DX Electric Piano', 'Pianos & Keys', 'The FM electric piano of the eighties, from Surge XT',
-     SURGE_VST3 + '|' + SURGE + 'Keys/DX EP.fxp', None),
     ('Suitcase Electric Piano', 'Pianos & Keys', 'A soft suitcase electric piano, from Surge XT',
      SURGE_VST3 + '|' + SURGE + 'Keys/Soft Suitcase.fxp', None),
     ('Hammond B3', 'Organs', 'A tonewheel organ with drawbars and a Leslie, from setBfree',
@@ -58,6 +62,27 @@ SOUNDS = [
      SURGE_VST3 + '|' + SURGE + 'Leads/Classic Lead 1.fxp', None),
     ('Acid Bass', 'Bass', 'The TB-303 squelch, from JC303',
      'VST3|' + PACK + '/vst3/JC303.vst3|', None),
+    # The Yamaha DX7's own voices, the ones heard on a thousand records
+    dx7('DX7 Electric Piano', 'Pianos & Keys', 'E.PIANO 1, the DX7 electric piano of the eighties ballad', 'ROM1A Master', 11, 'room'),
+    dx7('DX7 Electric Grand', 'Pianos & Keys', 'E.GRAND 1, the DX7 after a Yamaha CP-80', 'ROM3B Keyboard and Plucked', 2, 'room'),
+    dx7('DX7 Clavinet', 'Pianos & Keys', 'CLAV 1, the DX7 clavinet', 'ROM1A Master', 20, None),
+    dx7('DX7 Harpsichord', 'Pianos & Keys', 'HARPSICH 1, the DX7 harpsichord', 'ROM1A Master', 19, 'room'),
+    dx7('DX7 Organ', 'Organs', 'E.ORGAN 1, the DX7 electric organ', 'ROM1A Master', 17, None),
+    dx7('DX7 Bass', 'Bass', 'BASS 1, the DX7 slap-and-pluck bass', 'ROM1A Master', 15, None),
+    dx7('DX7 Synth Bass', 'Bass', 'SYN-BASS 1, the DX7 synth bass', 'ROM2B Synth, Complex and Effects', 15, None),
+    dx7('DX7 Brass', 'Brass', 'BRASS 1, the DX7 brass section', 'ROM1A Master', 1, 'room'),
+    dx7('DX7 Synth Brass', 'Brass', 'SYNBRASS 1, the DX7 synth brass', 'ROM2B Synth, Complex and Effects', 9, 'room'),
+    dx7('DX7 Strings', 'Strings', 'STRINGS 1, the DX7 strings', 'ROM1A Master', 4, 'hall'),
+    dx7('DX7 Flute', 'Woodwinds', 'FLUTE 1, the DX7 flute', 'ROM1A Master', 24, 'room'),
+    dx7('DX7 Harmonica', 'Woodwinds', 'HARMONICA1, the DX7 harmonica', 'ROM2A Orchestral and Percussive', 18, None),
+    dx7('DX7 Tubular Bells', 'Mallets & Bells', 'TUB BELLS, the DX7 tubular bells', 'ROM1A Master', 26, 'hall'),
+    dx7('DX7 Bells', 'Mallets & Bells', 'BELLS, the DX7 bells', 'ROM4A Orchestral and Percussive', 21, 'hall'),
+    dx7('DX7 Marimba', 'Mallets & Bells', 'MARIMBA, the DX7 marimba', 'ROM1A Master', 22, 'room'),
+    dx7('DX7 Vibraphone', 'Mallets & Bells', 'VIBE 1, the DX7 vibraphone', 'ROM1A Master', 21, 'room'),
+    dx7('DX7 Glockenspiel', 'Mallets & Bells', 'GLOKENSPL, the DX7 glockenspiel', 'ROM2A Orchestral and Percussive', 22, 'hall'),
+    dx7('DX7 Steel Drum', 'Mallets & Bells', 'STEEL DRUM, the DX7 steel drum', 'ROM1A Master', 27, 'room'),
+    dx7('DX7 Koto', 'Guitars', 'KOTO, the DX7 koto', 'ROM1A Master', 23, 'room'),
+    dx7('DX7 Synth Lead', 'Synths', 'SYN-LEAD 1, the DX7 synth lead', 'ROM1A Master', 14, None),
 ]
 
 
