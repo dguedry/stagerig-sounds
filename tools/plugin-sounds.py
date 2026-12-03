@@ -12,12 +12,14 @@ it. To change a sound: change SOUNDS, export again, copy the new exports there.
 
 The plugin's state for each sound comes from StageRig itself: EngineTest with
 STAGERIG_TEST_EXPORT_SOUND=<spec> loads the plugin as on stage, chooses the
-sound (a program of its own, a Surge .fxp, a DX7 cartridge's voice, or its default) and writes the slot
+sound (a program of its own, a Surge .fxp, a DX7 cartridge's voice, or its default;
+OB-Xf's and Odin 2's patch files are put into an export of the plugin as it starts) and writes the slot
 (see StageRig's Tests/EngineTest.cpp). Run it with LV2_PATH set to the pack's
 lv2 folder. Levels are kept in levels.json with the sampled sounds', and found
 the same way: EngineTest with STAGERIG_TEST_LEVELS=build/plugins.
 """
-import json, os, re, sys
+import json, os, re, struct, sys
+from xml.sax.saxutils import quoteattr
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sounds import REVERBS
 
@@ -93,6 +95,74 @@ def obxf_export(exports, patch):
     return e
 
 
+ODIN_PRESETS = PACK + '/Plugin data/odin2/Factory Presets/'
+ODIN_INIT = 'Odin2 Init'      # an export of Odin 2 as it starts: the presets are put into its state
+
+
+def odin(name, kind, about, preset, rev=None):
+    """One of Odin 2's own factory presets (GPL-3.0, with Odin), played by Odin 2."""
+    return (name, kind, about + ', on Odin 2', 'ODIN|' + preset, rev)
+
+
+def odin_tree(b, i=0):
+    """A JUCE ValueTree as ValueTree::writeToStream writes it (an Odin 2 .odin preset):
+    returns (type, [(name, value text)], [children]) and where it ends."""
+    def cint(i):
+        n = b[i] & 0x7f
+        v = int.from_bytes(b[i + 1:i + 1 + n], 'little')
+        return (-v if b[i] & 0x80 else v), i + 1 + n
+    def cstr(i):
+        j = b.index(0, i)
+        return b[i:j].decode('utf-8'), j + 1
+    kind, i = cstr(i)
+    n, i = cint(i)
+    props = []
+    for _ in range(n):
+        k, i = cstr(i)
+        size, i = cint(i)
+        t, d = b[i], b[i + 1:i + size]
+        i += size
+        if t == 1: v = str(int.from_bytes(d, 'little', signed=True))
+        elif t == 2: v = '1'
+        elif t == 3: v = '0'
+        elif t == 4: v = repr(struct.unpack('<d', d)[0])
+        elif t == 5: v = d.rstrip(b'\0').decode('utf-8')
+        elif t == 6: v = str(int.from_bytes(d, 'little', signed=True))
+        else: raise ValueError('ValueTree value type %d' % t)
+        props.append((k, v))
+    n, i = cint(i)
+    kids = []
+    for _ in range(n):
+        c, i = odin_tree(b, i)
+        kids.append(c)
+    return (kind, props, kids), i
+
+
+def odin_xml(t):
+    kind, props, kids = t
+    a = ''.join(' %s=%s' % (k, quoteattr(v)) for k, v in props)
+    return '<%s%s/>' % (kind, a) if not kids else '<%s%s>%s</%s>' % (kind, a, ''.join(map(odin_xml, kids)), kind)
+
+
+def odin_export(exports, preset):
+    """The export of Odin 2 as it starts, with one of its presets as its state: Odin keeps
+    its sound as the XML of the same ValueTree a .odin file holds (its setStateInformation
+    and its preset browser both hand it to readPatch), plus its tuning and MIDI learn."""
+    e = json.load(open(out_file(exports, ODIN_INIT)))
+    tree, end = odin_tree(open(ODIN_PRESETS + preset, 'rb').read())
+    assert tree[0] == 'Odin', preset
+    outer, orest = xml_chunk(b64_decode(e['slot']['state']))
+    inner, irest = xml_chunk(b64_decode(re.search(r'<IComponent>([^<]*)</IComponent>', outer).group(1)))
+    keep = ''.join(re.findall(r'<(?:midi_learn|tuning_scl|tuning_kbm)\b[^>]*/>', inner))
+    assert keep.count('<tuning_') == 2, 'Odin 2 state without its tuning'
+    inner2 = '<?xml version="1.0" encoding="UTF-8"?> ' + odin_xml(tree)[:-len('</Odin>')] + keep + '</Odin>'
+    outer2 = re.sub(r'<IComponent>[^<]*</IComponent>', lambda m: '<IComponent>' + b64_encode(to_chunk(inner2, irest)) + '</IComponent>', outer)
+    e = json.loads(json.dumps(e))
+    e['slot']['state'] = b64_encode(to_chunk(outer2, orest))
+    e['slot']['soundName'] = e['soundName'] = os.path.basename(preset)[:-len('.odin')]
+    return e
+
+
 def dx7(name, kind, about, cart, voice, rev):
     """A DX7 voice from a factory cartridge (tools/dx7.py), played by Dexed."""
     return (name, kind, about + ', on Dexed', DEXED + cart + '.syx:%d' % voice, rev)
@@ -138,6 +208,21 @@ SOUNDS = [
     obxf('OB-X Electric Piano', 'Pianos & Keys', 'A synth electric piano, after the Roland JX', 'Keys/JX E. Piano 1.fxp', 'room'),
     obxf('OB-X Bass', 'Bass', 'A fat OB-X synth bass', 'Basses/OBX Bass 1.fxp', None),
     obxf('OB-X Lead', 'Synths', 'A unison rock lead', 'Leads/Rock Unison.fxp', None),
+    # Odin 2's own factory presets: a modern analog-style synth's keys, pads, basses and leads
+    odin('Odin Electric Piano', 'Pianos & Keys', 'A synth electric piano', 'Keys/Electric Piano [tx].odin'),
+    odin('Odin Mellow Keys', 'Pianos & Keys', 'Soft, mellow synth keys', 'Keys/Mellow Keys [tx].odin'),
+    odin('Odin Pianet', 'Pianos & Keys', 'A Pianet-style reed piano', 'Keys/Pianet.odin'),
+    odin('Odin Warm Pad', 'Synths', 'A warm pad', 'Pads/Warm-Pad [Photonic].odin'),
+    odin('Odin Synthwave Pad', 'Synths', 'A wide eighties synthwave pad', 'Pads/Synthwave Pad.odin'),
+    odin('Odin Strings', 'Strings', 'Synth strings that swell with the mod wheel', 'Pads/Strings (MW,AT) [Photonic].odin'),
+    odin('Odin Choir', 'Voices', 'A synth choir singing "aah"', 'Pads/Choir Aahs 1 [RS].odin'),
+    odin('Odin Brass', 'Brass', 'Synth brass', 'Leads/Synth Brass.odin'),
+    odin('Odin Church Organ', 'Organs', 'A pipe organ', 'Organ/Church Organ.odin'),
+    odin('Odin Analog Bass', 'Bass', 'An analog synth bass', 'Bass/Analog Bass [tx].odin'),
+    odin('Odin Deep Bass', 'Bass', 'A deep, round synth bass', 'Bass/DeepBass [Photonic].odin'),
+    odin('Odin Lead', 'Synths', 'A singing synth lead with vibrato', 'Leads/Vibrato Lead.odin'),
+    odin('Odin Pluck', 'Synths', 'A short synth pluck', 'Stabs/Pluck.odin'),
+    odin('Odin Bells', 'Mallets & Bells', 'Airy synth bells', 'Chimes/Ethereal Bells.odin'),
     # The Yamaha DX7's own voices, the ones heard on a thousand records
     dx7('DX7 Electric Piano', 'Pianos & Keys', 'E.PIANO 1, the DX7 electric piano of the eighties ballad', 'ROM1A Master', 11, 'room'),
     dx7('DX7 Electric Grand', 'Pianos & Keys', 'E.GRAND 1, the DX7 after a Yamaha CP-80', 'ROM3B Keyboard and Plucked', 2, 'room'),
@@ -172,9 +257,10 @@ def spec(exports):
     with open(path, 'w') as f:
         f.write('# StageRig Plugins ready sounds: EngineTest STAGERIG_TEST_EXPORT_SOUND=%s\n' % path)
         for name, _, _, line, _ in SOUNDS:
-            if not line.startswith('OBXF|'):
+            if not line.startswith(('OBXF|', 'ODIN|')):
                 f.write('%s|%s\n' % (line, out_file(exports, name)))
         f.write('VST3|%s/vst3/OB-Xf.vst3||%s\n' % (PACK, out_file(exports, OBXF_INIT)))
+        f.write('VST3|%s/vst3/Odin2.vst3||%s\n' % (PACK, out_file(exports, ODIN_INIT)))
     print(path)
 
 
@@ -195,7 +281,8 @@ def write(exports):
     here = os.path.join(PACK, 'Sounds')
     os.makedirs(here, exist_ok=True)
     for name, kind, about, line, rev in SOUNDS:
-        e = obxf_export(exports, line[5:]) if line.startswith('OBXF|') else json.load(open(out_file(exports, name)))
+        e = (obxf_export(exports, line[5:]) if line.startswith('OBXF|') else
+             odin_export(exports, line[5:]) if line.startswith('ODIN|') else json.load(open(out_file(exports, name))))
         slot = e['slot']
         # The export names the plugin by where it was on the building computer; StageRig
         # finds a VST3 by its uniqueId and an LV2 by its URI, so only the bundle's name stays

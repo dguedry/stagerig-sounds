@@ -32,10 +32,10 @@ and *Church Organ*. In StageRig 0.1.106 or later they are under **+ Add
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
 Plugins pack.
 
-The Plugins pack brings 44 ready sounds of its own, made with its plugins: a
+The Plugins pack brings 58 ready sounds of its own, made with its plugins: a
 *Clavinet*, *Choir Aahs* and *Voice Oohs* (ZynAddSubFX), a *Hammond B3*
 (setBfree), a *Suitcase Electric Piano*, *Synth Choir*, *Warm Pad*, *Synth
-Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *String Machine* and *Soft String Machine* (String Machine), ten from OB-Xf's own patches (*OB-X Brass*, *OB-X Strings*, *OB-X Pad* and more), an
+Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *String Machine* and *Soft String Machine* (String Machine), ten picked from OB-Xf's own patches (*OB-X Brass*, *OB-X Strings*, *OB-X Pad* and more), fourteen picked from Odin 2's (*Odin Electric Piano*, *Odin Warm Pad*, *Odin Analog Bass* and more), an
 *Acid Bass* (JC303), and twenty of the Yamaha DX7's classic voices on Dexed:
 *DX7 Electric Piano* (E.PIANO 1), *Electric Grand*, *Clavinet*, *Harpsichord*,
 *Organ*, *Bass* (BASS 1), *Synth Bass*, *Brass* (BRASS 1), *Synth Brass*,
