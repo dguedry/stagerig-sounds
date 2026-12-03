@@ -1,7 +1,7 @@
 # StageRig Sounds
 
 Free sampled instruments for [StageRig](https://stagerig.org), chosen and
-tested for playing live: 55 instruments in six packs, from a concert grand to
+tested for playing live: 59 instruments in six packs, from a concert grand to
 a drum kit. Every one is free to use in your music, on stage and in
 recordings, with nothing to pay and nobody to ask.
 
@@ -17,15 +17,15 @@ same on every Linux, whatever its own repositories carry.
 |---|---|---|
 | **Pianos** | [StageRig-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Pianos.zip) (1 GB) | Grand Piano (and a Bright one, and a Lite one for small computers), Yamaha Grand Piano (and a Soft one), Upright Piano, Honky-tonk Piano |
 | **Electric Pianos** | [StageRig-Electric-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Electric-Pianos.zip) (120 MB) | Rhodes (and with vibrato), Wurlitzer, CP-80 electric grand, Pianet, FM electric piano |
-| **Band** | [StageRig-Band.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Band.zip) (920 MB) | Electric Bass, Upright Bass (plucked and bowed), Electric Guitar, Acoustic Guitar, Nylon Guitar, Soprano, Alto, Tenor and Baritone Sax |
+| **Band** | [StageRig-Band.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Band.zip) (1.4 GB) | Electric Bass, Upright Bass (plucked and bowed), Jazz Upright Bass (and bowed), Electric Guitar, Jazz Guitar, Acoustic Guitar, Nylon Guitar, Soprano, Alto, Tenor and Baritone Sax |
 | **Drums** | [StageRig-Drums.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Drums.zip) (1.8 GB) | Rock Drum Kit, Studio Drum Kit, Session Drum Kit, Brush Drum Kit, all on the General MIDI drum keys (kick on key 36, snare on 38), so drum pads and drum patterns play them |
 | **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Orchestra.zip) (600 MB) | Violins, Violas, Cellos (bowed and pizzicato), Solo Cello (bowed and pizzicato), Double Bass, Harp, Trumpet, French Horn, Trombone, Tuba, Flute, Oboe, Clarinet, Bassoon, Timpani |
-| **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Organs-and-Mallets.zip) (280 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Harmonica, Accordion |
+| **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Organs-and-Mallets.zip) (310 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Steel Pan, Harmonica, Accordion |
 | **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Plugins.zip) (560 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
 
 Each pack also has **ready sounds**: finished programs made from its
 instruments, with a reverb and set to one loudness, so changing from one to
-the next does not jump in level -- 55 in all, among them *Concert Grand*, *Yamaha Grand*, *Brush Drums*,
+the next does not jump in level -- 59 in all, among them *Concert Grand*, *Yamaha Grand*, *Brush Drums*,
 *Piano and Strings*, *Rhodes with Bass Split*, *String Section* (violins,
 violas, cellos and basses across the keyboard), *Brass Section*, *Woodwinds*
 and *Church Organ*. In StageRig 0.1.106 or later they are under **+ Add
@@ -110,7 +110,7 @@ sudo pacman -S stagerig-sounds          # Arch, Manjaro, EndeavourOS
 ```
 
 The package itself is small. Installing it downloads all six packs (about
-4.7 GB) from this page's release into `/usr/share/stagerig/instruments`, and
+5.0 GB) from this page's release into `/usr/share/stagerig/instruments`, and
 the plugins into `/usr/lib/stagerig`, where StageRig finds them by itself,
 and checks each one against its checksum. If the download
 stopped (no network, a full disk), `sudo stagerig-sounds` tries again.
@@ -168,13 +168,15 @@ have not), and the makers' own licence files.
 | [Upright Piano KW](https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html), [Old Piano FB](https://freepats.zenvoid.org/Piano/honky-tonk-piano.html), [FM Piano 1](https://freepats.zenvoid.org/ElectricPiano/synthesized-piano.html), [Button Accordion HN](https://freepats.zenvoid.org/Organ/accordion.html) | FreePats (accordion recorded by Jeff Stauffer) | CC0 |
 | [jRhodes3d](https://github.com/sfzinstruments/jlearman.jRhodes3d) | Jeff Learman | CC BY 4.0 |
 | [E-Pianos](https://github.com/sfzinstruments/GregSullivan.E-Pianos) (Wurlitzer, CP-80, Pianet) | Greg Sullivan, mapped by kinwie | CC BY 3.0 |
-| [Black And Blue Basses](https://github.com/sfzinstruments/karoryfer.black-and-blue-basses), [Meatbass](https://github.com/sfzinstruments/karoryfer.meatbass), [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars), [Weresax](https://github.com/sfzinstruments/karoryfer.weresax), [Bear Sax](https://github.com/sfzinstruments/karoryfer.bear-sax), [Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums) | [Karoryfer Samples](https://shop.karoryfer.com/pages/free-samples) | CC0 |
+| [Black And Blue Basses](https://github.com/sfzinstruments/karoryfer.black-and-blue-basses), [Meatbass](https://github.com/sfzinstruments/karoryfer.meatbass), [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars), [Weresax](https://github.com/sfzinstruments/karoryfer.weresax), [Shinyguitar](https://github.com/sfzinstruments/karoryfer.shinyguitar) (played by D. Smolken), [Bear Sax](https://github.com/sfzinstruments/karoryfer.bear-sax), [Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums) | [Karoryfer Samples](https://shop.karoryfer.com/pages/free-samples) | CC0 |
 | [Karoryfer x bigcat cello](https://github.com/sfzinstruments/karoryfer-bigcat.cello) | Karoryfer Samples and bigcat instruments, played by Kamila Borowiak | CC0 |
 | [MTG Solo Saxophones](https://github.com/sfzinstruments/MTG.SoloSax) (soprano, tenor) | Music Technology Group, Universitat Pompeu Fabra; SFZ by kinwie | CC BY 4.0 |
 | [Acoustic Guitar](https://github.com/sfzinstruments/Discord-SFZ-GM-Bank) from the Discord SFZ GM Bank (a 2017 Martin HD28) | Jeff Learman | CC0 |
 | [Spanish Classical Guitar](https://freepats.zenvoid.org/Guitar/acoustic-guitar.html) | FreePats | CC0 |
 | [Naked Drums](https://github.com/sfzinstruments/WilkinsonAudio.NakedDrums) | Wilkinson Audio, SFZ by kinwie | CC BY 4.0 |
 | [Swirly Drums](https://github.com/sfzinstruments/karoryfer.swirly-drums) | Karoryfer Samples | CC0 |
+| [Double bass](https://github.com/sfzinstruments/dsmolken.double-bass) (a 1958 Otto Rubner) | D. Smolken | CC0 |
+| [jSteelDrum](https://github.com/sfzinstruments/jlearman.SteelDrum) | Jeff Learman | The Unlicense (public domain) |
 | [MuldjordKit](https://drumgizmo.org/wiki/doku.php?id=kits:muldjordkit) | Lars Muldjord / DrumGizmo, SFZ by FreePats | CC BY 4.0 |
 | [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/), [VCSL](https://github.com/sgossner/VCSL) | Versilian Studios | CC0 |
 

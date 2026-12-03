@@ -28,6 +28,10 @@ FM = EP + '/FM Piano 1/FM Electric Piano.sfz'
 EBASS = BAND + '/Black And Blue Basses/Programs/Electric Bass.sfz'
 UBASS = BAND + '/Meatbass/Programs/Upright Bass.sfz'
 ARCO = BAND + '/Meatbass/Programs/Upright Bass - Arco.sfz'
+JAZZBASS = BAND + '/Smolken Double Bass/Jazz Upright Bass.sfz'
+BOWED = BAND + '/Smolken Double Bass/Upright Bass - Bowed.sfz'
+JAZZGUITAR = BAND + '/Shinyguitar/Programs/Jazz Guitar.sfz'
+STEELDRUM = OM + '/jSteelDrum/Steel Pan.sfz'
 GUITAR = BAND + '/Black And Green Guitars/Programs/Electric Guitar.sfz'
 SAX = BAND + '/Weresax/Programs/Alto Sax.sfz'
 SOPRANO = BAND + '/MTG Solo Saxophones/Soprano Sax.sfz'
@@ -80,6 +84,9 @@ SOUNDS = [
     (BAND, 'Electric Bass', 'Bass', 'A warm electric bass, played with the fingers', *one(EBASS, None)),
     (BAND, 'Upright Bass', 'Bass', 'A plucked double bass, for jazz', *one(UBASS, 'room')),
     (BAND, 'Bowed Upright Bass', 'Bass', 'The double bass played with a bow', *one(ARCO, 'hall')),
+    (BAND, 'Jazz Upright Bass', 'Bass', 'A 1958 double bass, plucked, for walking lines', *one(JAZZBASS, 'room')),
+    (BAND, 'Bowed Double Bass', 'Bass', 'The 1958 double bass played with a bow, for ballads and film', *one(BOWED, 'hall')),
+    (BAND, 'Jazz Guitar', 'Guitars', 'An archtop jazz guitar through its pickup', *one(JAZZGUITAR, 'room')),
     (BAND, 'Electric Guitar', 'Guitars', 'A clean hollowbody electric', *one(GUITAR, 'room')),
     (BAND, 'Alto Sax', 'Woodwinds', 'An alto saxophone', *one(SAX, 'plate')),
     (BAND, 'Tenor Sax', 'Woodwinds', 'A tenor saxophone', *one(TENOR, 'plate')),
@@ -126,6 +133,7 @@ SOUNDS = [
     (OM, 'Marimba', 'Mallets & Bells', 'A marimba', *one(M('Marimba'), 'room')),
     (OM, 'Glockenspiel', 'Mallets & Bells', 'A glockenspiel', *one(M('Glockenspiel'), 'hall')),
     (OM, 'Tubular Bells', 'Mallets & Bells', 'Orchestral chimes', *one(M('Tubular Bells'), 'hall')),
+    (OM, 'Steel Pan', 'Mallets & Bells', 'A hand-made Trinidad steel drum (it plays from middle C up two octaves)', *one(STEELDRUM, 'room')),
     (OM, 'Accordion', 'Woodwinds', 'A button accordion', *one(ACCORDION, 'room')),
     (OM, 'Harmonica', 'Woodwinds', 'A Hohner harmonica in F', *one(HARMONICA, 'room')),
 ]

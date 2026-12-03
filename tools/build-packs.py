@@ -12,7 +12,7 @@ regions and samples as the original, or the build stops.
 """
 import os, re, sys, shutil, subprocess, codecs, wave
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from packs import PACKS, CREDITS, TO_FLAC
+from packs import PACKS, CREDITS, TO_FLAC, NOTES, ADD
 
 CHECK, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 ONLY = sys.argv[3:]
@@ -84,22 +84,29 @@ def remap(sfz, keys):
     text = re.sub(r'\bkey=(\d+)', lambda m: 'key=%d' % keys.get(int(m.group(1)), int(m.group(1))), text)
     open(sfz, 'w', encoding='latin-1').write(text)
 
-def has_loop(f):
-    """True if a WAV carries loop points (a smpl chunk), which a FLAC copy may lose."""
+def keep_wav(f):
+    """True if a WAV should stay WAV: it carries loop points (a smpl chunk with loops),
+    which a FLAC copy may lose, or it is not integer PCM (FLAC cannot hold float)."""
     with open(f, 'rb') as w:
         if w.read(12)[8:12] != b'WAVE': return True
         while True:
             h = w.read(8)
             if len(h) < 8: return False
             n = int.from_bytes(h[4:], 'little')
+            if h[:4] == b'fmt ':
+                fmt = w.read(n); w.seek(n & 1, 1)
+                tag = int.from_bytes(fmt[:2], 'little')
+                if tag == 0xFFFE: tag = int.from_bytes(fmt[24:26], 'little')   # extensible: its sub-format
+                if tag != 1: return True
+                continue
             if h[:4] == b'smpl': return int.from_bytes(w.read(n)[28:32], 'little') > 0   # loop count
             w.seek(n + (n & 1), 1)
 
 def to_flac(dst):
     """Losslessly packs a library's WAVs as FLAC, so the zip stays under GitHub's 2 GB a file.
-    WAVs with loop points stay WAV; the SFZ files are pointed at the new names."""
+    WAVs with loop points, and float ones, stay WAV; the SFZ files are pointed at the new names."""
     wavs = [os.path.join(d, f) for d, _, fs in os.walk(dst) for f in fs if f.lower().endswith('.wav')]
-    kept = {os.path.basename(f) for f in wavs if has_loop(f)}   # a name looped anywhere stays WAV everywhere
+    kept = {os.path.basename(f) for f in wavs if keep_wav(f)}   # a name kept anywhere stays WAV everywhere
     done = set()
     for f in wavs:
         if os.path.basename(f) in kept: continue
@@ -123,6 +130,8 @@ def build(name, libs):
     credits, listing = [], []
     for key, root, folder, programs in libs:
         root = os.path.realpath(os.path.expanduser(root))
+        for rel, text in ADD.get(key, {}).items():
+            with open(os.path.join(root, rel), 'w') as f: f.write(text)
         dst = os.path.join(top, folder)
         files = set()
         for rel, show, *_ in programs:
@@ -179,7 +188,8 @@ def build(name, libs):
                 'speaks when the key is pressed. The samples themselves are unchanged.\n\n'
                 + (''.join('%s: its WAV recordings are stored as FLAC, which is lossless (the same\n'
                            'sound, bit for bit, in less space); the looped ones stay WAV.\n\n' % CREDITS[k][0]
-                           for k in credits if k in TO_FLAC)) +
+                           for k in credits if k in TO_FLAC))
+                + ''.join('%s: %s\n\n' % (CREDITS[k][0], NOTES[k]) for k in credits if k in NOTES) +
                 'Programs:\n' + ''.join('  %s  (%s)\n' % x for x in listing))
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(top) for f in fs)
     print('%s: %d programs, %.0f MB' % (name, len(listing), size / 1e6))
