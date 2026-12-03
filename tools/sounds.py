@@ -16,6 +16,8 @@ GRAND = P + '/Accurate-Salamander Grand Piano/sfz_live/Grand Piano.sfz'
 BRIGHT = P + '/Accurate-Salamander Grand Piano/sfz_live/Bright Grand Piano.sfz'
 LITE = P + '/Accurate-Salamander Grand Piano/sfz_minimum/Grand Piano - Lite.sfz'
 UPRIGHT = P + '/Upright Piano KW/Upright Piano.sfz'
+YAMAHA = P + '/Headroom Piano/Yamaha Grand Piano.sfz'
+YAMAHA_SOFT = P + '/Headroom Piano/Yamaha Grand Piano - Soft.sfz'
 HONKY = P + '/Old Piano FB/Honky-tonk Piano.sfz'
 RHODES = EP + '/jRhodes3d/Rhodes Electric Piano.sfz'
 RHODES_V = EP + '/jRhodes3d/Rhodes Electric Piano - Vibrato.sfz'
@@ -37,6 +39,8 @@ CELLO = ORCH + '/Karoryfer x bigcat cello/Programs/Solo Cello.sfz'
 CELLO_PIZZ = ORCH + '/Karoryfer x bigcat cello/Programs/Solo Cello - Pizzicato.sfz'
 ROCK = DR + '/Big Rusty Drums/Programs/Rock Drum Kit.sfz'
 STUDIO = DR + '/MuldjordKit/Studio Drum Kit.sfz'
+SESSION = DR + '/Naked Drums/User/Session Drum Kit.sfz'
+BRUSHES = DR + '/Swirly Drums/Programs/Brush Drum Kit.sfz'
 V = lambda n: ORCH + '/VSCO 2 CE/' + n + '.sfz'
 VCSL = OM + '/VCSL/'
 ORGAN = VCSL + 'Aerophones/Edge-blown Aerophones/Pipe Organ.sfz'
@@ -55,6 +59,8 @@ SOUNDS = [
     (P, 'Studio Grand', 'Pianos & Keys', 'The grand piano close up, in a small room', *one(GRAND, 'room')),
     (P, 'Bright Grand', 'Pianos & Keys', 'A brighter grand that cuts through a band', *one(BRIGHT, 'room')),
     (P, 'Grand Piano (light on memory)', 'Pianos & Keys', 'The grand with fewer recordings, for a small computer', *one(LITE, 'room')),
+    (P, 'Yamaha Grand', 'Pianos & Keys', 'A Yamaha C3 grand, its close and room microphones together', *one(YAMAHA, 'room')),
+    (P, 'Soft Grand', 'Pianos & Keys', 'The Yamaha grand played softly, warm and close, for ballads', *one(YAMAHA_SOFT, 'hall')),
     (P, 'Upright Piano', 'Pianos & Keys', 'A Kawai upright in a living room', *one(UPRIGHT, 'room')),
     (P, 'Honky-tonk Piano', 'Pianos & Keys', 'An old, out-of-tune bar-room piano', *one(HONKY, 'room')),
     (P, 'Piano and Strings', 'Pianos & Keys', 'The grand with a string section under it',
@@ -84,6 +90,10 @@ SOUNDS = [
     # Drums
     (DR, 'Rock Drums', 'Drums & Percussion', 'A big 1980s kit, on the General MIDI drum keys', *one(ROCK, 'room')),
     (DR, 'Studio Drums', 'Drums & Percussion', 'A Tama kit, on the General MIDI drum keys', *one(STUDIO, 'room')),
+    (DR, 'Session Drums', 'Drums & Percussion', 'A Yamaha studio kit, recorded close and in the room, on the General MIDI drum keys',
+     *one(SESSION, None)),
+    (DR, 'Brush Drums', 'Drums & Percussion', 'A jazz kit played with brushes, on the General MIDI drum keys (snare stirs on keys 60 to 64)',
+     *one(BRUSHES, 'room')),
     # Orchestra
     (ORCH, 'String Section', 'Strings', 'Violins, violas, cellos and basses across the keyboard',
      [(V('Violins'), 55, 127, 0.0), (V('Violas'), 48, 76, -3.0), (V('Cellos'), 0, 62, 0.0),

@@ -1,13 +1,13 @@
 # StageRig Sounds
 
 Free sampled instruments for [StageRig](https://stagerig.org), chosen and
-tested for playing live: 51 instruments in six packs, from a concert grand to
+tested for playing live: 55 instruments in six packs, from a concert grand to
 a drum kit. Every one is free to use in your music, on stage and in
 recordings, with nothing to pay and nobody to ask.
 
 StageRig plays them itself, in its built-in sampler. No plugin to install.
 
-And **StageRig Plugins**: 27 free synths and effects, from the Yamaha DX7 and
+And **StageRig Plugins**: 28 free synths and effects, from the Yamaha DX7 and
 the Oberheim OB-X to a Hammond with its Leslie, in one download that works the
 same on every Linux, whatever its own repositories carry.
 
@@ -15,27 +15,27 @@ same on every Linux, whatever its own repositories carry.
 
 | Pack | Download | What's in it |
 |---|---|---|
-| **Pianos** | [StageRig-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Pianos.zip) (860 MB) | Grand Piano (and a Bright one, and a Lite one for small computers), Upright Piano, Honky-tonk Piano |
+| **Pianos** | [StageRig-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Pianos.zip) (1 GB) | Grand Piano (and a Bright one, and a Lite one for small computers), Yamaha Grand Piano (and a Soft one), Upright Piano, Honky-tonk Piano |
 | **Electric Pianos** | [StageRig-Electric-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Electric-Pianos.zip) (120 MB) | Rhodes (and with vibrato), Wurlitzer, CP-80 electric grand, Pianet, FM electric piano |
 | **Band** | [StageRig-Band.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Band.zip) (920 MB) | Electric Bass, Upright Bass (plucked and bowed), Electric Guitar, Acoustic Guitar, Nylon Guitar, Soprano, Alto, Tenor and Baritone Sax |
-| **Drums** | [StageRig-Drums.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Drums.zip) (810 MB) | Rock Drum Kit, Studio Drum Kit, both on the General MIDI drum keys (kick on key 36, snare on 38), so drum pads and drum patterns play them |
+| **Drums** | [StageRig-Drums.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Drums.zip) (1.8 GB) | Rock Drum Kit, Studio Drum Kit, Session Drum Kit, Brush Drum Kit, all on the General MIDI drum keys (kick on key 36, snare on 38), so drum pads and drum patterns play them |
 | **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Orchestra.zip) (600 MB) | Violins, Violas, Cellos (bowed and pizzicato), Solo Cello (bowed and pizzicato), Double Bass, Harp, Trumpet, French Horn, Trombone, Tuba, Flute, Oboe, Clarinet, Bassoon, Timpani |
 | **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Organs-and-Mallets.zip) (280 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Harmonica, Accordion |
 | **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Plugins.zip) (560 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
 
 Each pack also has **ready sounds**: finished programs made from its
 instruments, with a reverb and set to one loudness, so changing from one to
-the next does not jump in level -- 51 in all, among them *Concert Grand*,
+the next does not jump in level -- 55 in all, among them *Concert Grand*, *Yamaha Grand*, *Brush Drums*,
 *Piano and Strings*, *Rhodes with Bass Split*, *String Section* (violins,
 violas, cellos and basses across the keyboard), *Brass Section*, *Woodwinds*
 and *Church Organ*. In StageRig 0.1.106 or later they are under **+ Add
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
 Plugins pack.
 
-The Plugins pack brings 32 ready sounds of its own, made with its plugins: a
+The Plugins pack brings 34 ready sounds of its own, made with its plugins: a
 *Clavinet*, *Choir Aahs* and *Voice Oohs* (ZynAddSubFX), a *Hammond B3*
 (setBfree), a *Suitcase Electric Piano*, *Synth Choir*, *Warm Pad*, *Synth
-Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), an
+Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *String Machine* and *Soft String Machine* (String Machine), an
 *Acid Bass* (JC303), and twenty of the Yamaha DX7's classic voices on Dexed:
 *DX7 Electric Piano* (E.PIANO 1), *Electric Grand*, *Clavinet*, *Harpsichord*,
 *Organ*, *Bass* (BASS 1), *Synth Bass*, *Brass* (BRASS 1), *Synth Brass*,
@@ -75,6 +75,7 @@ which the package recommends.
 | **setBfree** | The Hammond B3 with drawbars and Leslie |
 | **AVL Drumkits** | Two acoustic drum kits on the General MIDI keys |
 | **x42 General MIDI Synth** | All 128 General MIDI instruments, for backing tracks and MIDI files |
+| **String Machine** | The 1970s string ensemble keyboard (the Solina sound) |
 | **ZynAddSubFX** | A deep synthesizer with hundreds of sounds: choirs, evolving pads, strings |
 
 | Effects | |
@@ -109,7 +110,7 @@ sudo pacman -S stagerig-sounds          # Arch, Manjaro, EndeavourOS
 ```
 
 The package itself is small. Installing it downloads all six packs (about
-3.6 GB) from this page's release into `/usr/share/stagerig/instruments`, and
+4.7 GB) from this page's release into `/usr/share/stagerig/instruments`, and
 the plugins into `/usr/lib/stagerig`, where StageRig finds them by itself,
 and checks each one against its checksum. If the download
 stopped (no network, a full disk), `sudo stagerig-sounds` tries again.
@@ -162,6 +163,7 @@ have not), and the makers' own licence files.
 
 | Library | Made by | Licence |
 |---|---|---|
+| [Headroom Piano](https://github.com/sfzinstruments/BengtNilsson.HeadroomPiano) (a Yamaha C3) | Bengt Nilsson, mapped by kinwie | CC BY 4.0 |
 | [Accurate-Salamander Grand Piano](https://www.ir.isas.jaxa.jp/~cyamauch/AccurateSalamander/) | Alexander Holm (Salamander Grand Piano), remastered and retuned by C. Yamauchi | CC BY 3.0 |
 | [Upright Piano KW](https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html), [Old Piano FB](https://freepats.zenvoid.org/Piano/honky-tonk-piano.html), [FM Piano 1](https://freepats.zenvoid.org/ElectricPiano/synthesized-piano.html), [Button Accordion HN](https://freepats.zenvoid.org/Organ/accordion.html) | FreePats (accordion recorded by Jeff Stauffer) | CC0 |
 | [jRhodes3d](https://github.com/sfzinstruments/jlearman.jRhodes3d) | Jeff Learman | CC BY 4.0 |
@@ -171,6 +173,8 @@ have not), and the makers' own licence files.
 | [MTG Solo Saxophones](https://github.com/sfzinstruments/MTG.SoloSax) (soprano, tenor) | Music Technology Group, Universitat Pompeu Fabra; SFZ by kinwie | CC BY 4.0 |
 | [Acoustic Guitar](https://github.com/sfzinstruments/Discord-SFZ-GM-Bank) from the Discord SFZ GM Bank (a 2017 Martin HD28) | Jeff Learman | CC0 |
 | [Spanish Classical Guitar](https://freepats.zenvoid.org/Guitar/acoustic-guitar.html) | FreePats | CC0 |
+| [Naked Drums](https://github.com/sfzinstruments/WilkinsonAudio.NakedDrums) | Wilkinson Audio, SFZ by kinwie | CC BY 4.0 |
+| [Swirly Drums](https://github.com/sfzinstruments/karoryfer.swirly-drums) | Karoryfer Samples | CC0 |
 | [MuldjordKit](https://drumgizmo.org/wiki/doku.php?id=kits:muldjordkit) | Lars Muldjord / DrumGizmo, SFZ by FreePats | CC BY 4.0 |
 | [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/), [VCSL](https://github.com/sgossner/VCSL) | Versilian Studios | CC0 |
 

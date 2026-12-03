@@ -12,7 +12,7 @@ regions and samples as the original, or the build stops.
 """
 import os, re, sys, shutil, subprocess, codecs, wave
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from packs import PACKS, CREDITS
+from packs import PACKS, CREDITS, TO_FLAC
 
 CHECK, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 ONLY = sys.argv[3:]
@@ -84,6 +84,37 @@ def remap(sfz, keys):
     text = re.sub(r'\bkey=(\d+)', lambda m: 'key=%d' % keys.get(int(m.group(1)), int(m.group(1))), text)
     open(sfz, 'w', encoding='latin-1').write(text)
 
+def has_loop(f):
+    """True if a WAV carries loop points (a smpl chunk), which a FLAC copy may lose."""
+    with open(f, 'rb') as w:
+        if w.read(12)[8:12] != b'WAVE': return True
+        while True:
+            h = w.read(8)
+            if len(h) < 8: return False
+            n = int.from_bytes(h[4:], 'little')
+            if h[:4] == b'smpl': return int.from_bytes(w.read(n)[28:32], 'little') > 0   # loop count
+            w.seek(n + (n & 1), 1)
+
+def to_flac(dst):
+    """Losslessly packs a library's WAVs as FLAC, so the zip stays under GitHub's 2 GB a file.
+    WAVs with loop points stay WAV; the SFZ files are pointed at the new names."""
+    wavs = [os.path.join(d, f) for d, _, fs in os.walk(dst) for f in fs if f.lower().endswith('.wav')]
+    kept = {os.path.basename(f) for f in wavs if has_loop(f)}   # a name looped anywhere stays WAV everywhere
+    done = set()
+    for f in wavs:
+        if os.path.basename(f) in kept: continue
+        subprocess.run(['flac', '-s', '-8', '-f', '--keep-foreign-metadata', '-o', f[:-4] + '.flac', f], check=True)
+        os.remove(f); done.add(os.path.basename(f))
+    ref = re.compile(r'([^/\\=\s"]+)\.wav\b', re.I)
+    for d, _, fs in os.walk(dst):
+        for f in fs:
+            if not f.lower().endswith(('.sfz', '.sfzh', '.txt')): continue
+            p = os.path.join(d, f)
+            t = open(p, encoding='latin-1').read()
+            t2 = ref.sub(lambda m: m.group(1) + '.flac' if m.group(0) in done else m.group(0), t)
+            if t2 != t: open(p, 'w', encoding='latin-1').write(t2)
+    return len(done)
+
 INCLUDE = re.compile(r'(#include\s+")([^"]+?)\.sfz(")', re.I)
 
 def build(name, libs):
@@ -107,6 +138,7 @@ def build(name, libs):
             to = os.path.join(dst, os.path.relpath(f, root))
             os.makedirs(os.path.dirname(to), exist_ok=True)
             shutil.copy2(f, to)
+        if key in TO_FLAC: print('  %d recordings packed as FLAC' % to_flac(dst))
         for f in os.listdir(root):                      # the maker's licence and readme
             if os.path.isfile(os.path.join(root, f)) and DOCS.match(f) and not f.lower().endswith(AUDIO + ('.sfz',)):
                 shutil.copy2(os.path.join(root, f), os.path.join(dst, f))
@@ -145,6 +177,9 @@ def build(name, libs):
                 'moved to their General MIDI keys; and on sustained orchestral instruments an\n'
                 'offset= skips the silence or slow swell a sample starts with, so the note\n'
                 'speaks when the key is pressed. The samples themselves are unchanged.\n\n'
+                + (''.join('%s: its WAV recordings are stored as FLAC, which is lossless (the same\n'
+                           'sound, bit for bit, in less space); the looped ones stay WAV.\n\n' % CREDITS[k][0]
+                           for k in credits if k in TO_FLAC)) +
                 'Programs:\n' + ''.join('  %s  (%s)\n' % x for x in listing))
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(top) for f in fs)
     print('%s: %d programs, %.0f MB' % (name, len(listing), size / 1e6))

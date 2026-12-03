@@ -35,6 +35,10 @@ CREDITS = {
     'martin':   ('Acoustic Guitar from the Discord SFZ GM Bank (2017 Martin HD28)', 'Jeff Learman, for kinwie\'s Discord SFZ GM Bank',
                  'CC0 1.0', 'https://github.com/sfzinstruments/Discord-SFZ-GM-Bank'),
     'nylon':    ('Spanish Classical Guitar', 'FreePats (roberto@zenvoid.org)', 'CC0 1.0', 'https://freepats.zenvoid.org/Guitar/acoustic-guitar.html'),
+    'headroom': ('Headroom Piano (Yamaha C3)', 'Bengt Nilsson; SFZ mapping by kinwie', 'CC BY 4.0',
+                 'https://github.com/sfzinstruments/BengtNilsson.HeadroomPiano'),
+    'naked':    ('Naked Drums', 'Wilkinson Audio; SFZ by kinwie', 'CC BY 4.0', 'https://github.com/sfzinstruments/WilkinsonAudio.NakedDrums'),
+    'swirly':   ('Swirly Drums', 'Karoryfer Samples', 'CC0 1.0', 'https://github.com/sfzinstruments/karoryfer.swirly-drums'),
     'bigcat':   ('Karoryfer x bigcat cello', 'Karoryfer Samples and bigcat instruments; played by Kamila Borowiak', 'CC0 1.0',
                  'https://github.com/sfzinstruments/karoryfer-bigcat.cello'),
 }
@@ -44,6 +48,10 @@ CREDITS = {
 GM_MULDJORD = {48: 36, 49: 35, 50: 38, 51: 40, 52: 42, 53: 46, 54: 51, 55: 53, 56: 59, 57: 34,
                58: 49, 59: 57, 60: 52, 61: 50, 62: 47, 63: 43, 64: 41, 65: 37, 66: 31}
 
+# Libraries shipped as WAV whose recordings the pack carries as FLAC (lossless),
+# to keep the pack's zip under GitHub's 2 GB a file. Looped WAVs stay WAV.
+TO_FLAC = {'swirly'}
+
 L = LIBS + '/'
 PACKS = [
   ('StageRig Pianos', [
@@ -52,6 +60,9 @@ PACKS = [
         ('sfz_live/Accurate-SalamanderGrandPiano_treble1.5db.sfz', 'Bright Grand Piano', False),
         ('sfz_minimum/Accurate-SalamanderGrandPiano_flat.Recommended.sfz', 'Grand Piano - Lite', False)]),
     ('kw', L + 'upright-kw/x', 'Upright Piano KW', [('UprightPianoKW-20220221.sfz', 'Upright Piano', False)]),
+    ('headroom', L + 'headroom-piano/x/BengtNilsson.HeadroomPiano-master', 'Headroom Piano', [
+        ('Headroom Piano (NoFX).sfz', 'Yamaha Grand Piano', False),
+        ('Intimate Piano.sfz', 'Yamaha Grand Piano - Soft', False)]),
     ('fb', L + 'old-piano-fb/x/PianoFB SFZ+FLAC-20200401', 'Old Piano FB', [('PianoFB 20200401.sfz', 'Honky-tonk Piano', False)]),
   ]),
   ('StageRig Electric Pianos', [
@@ -83,6 +94,9 @@ PACKS = [
   ('StageRig Drums', [
     ('rusty', L + 'big-rusty-drums/x', 'Big Rusty Drums', [('Programs/01-full.sfz', 'Rock Drum Kit', False)]),
     ('muldjord', L + 'muldjord-kit/x/MuldjordKit SFZ+FLAC-20201018', 'MuldjordKit', [('MuldjordKit 20201018.sfz', 'Studio Drum Kit', False, GM_MULDJORD)]),
+    ('naked', L + 'naked-drums/x/WilkinsonAudio.NakedDrums-master/Wilkinson Audio/Naked Drums', 'Naked Drums', [
+        ('User/Naked Drums GM.sfz', 'Session Drum Kit', False)]),
+    ('swirly', L + 'swirly-drums/x', 'Swirly Drums', [('Programs/Full_kit.sfz', 'Brush Drum Kit', False)]),
   ]),
   ('StageRig Orchestra', [
     ('vsco', L + 'vsco2-ce/x/VSCO-2-CE-1.1.0', 'VSCO 2 CE', [

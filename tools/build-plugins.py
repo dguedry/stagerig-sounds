@@ -329,8 +329,16 @@ def sources():
             if not dest.exists():
                 print('  cloning', p['repo'], p['ref'])
                 with tempfile.TemporaryDirectory(dir=TOP / 'build') as tmp:
-                    subprocess.run(['git', 'clone', '-q', '--depth', '1', '--recurse-submodules', '--shallow-submodules',
-                                    '-b', p['ref'], 'https://github.com/%s.git' % p['repo'], stem], cwd=tmp, check=True)
+                    url = 'https://github.com/%s.git' % p['repo']
+                    if re.fullmatch(r'[0-9a-f]{40}', p['ref']):     # a commit, not a tag
+                        run = lambda *a: subprocess.run(['git', '-C', stem] + list(a), cwd=tmp, check=True)
+                        subprocess.run(['git', 'init', '-q', stem], cwd=tmp, check=True)
+                        run('fetch', '-q', '--depth', '1', url, p['ref'])
+                        run('checkout', '-q', 'FETCH_HEAD')
+                        run('submodule', '-q', 'update', '--init', '--recursive', '--depth', '1')
+                    else:
+                        subprocess.run(['git', 'clone', '-q', '--depth', '1', '--recurse-submodules', '--shallow-submodules',
+                                        '-b', p['ref'], url, stem], cwd=tmp, check=True)
                     subprocess.run(['tar', '--exclude=.git', '-czf', str(dest), stem], cwd=tmp, check=True)
         files.append(dest)
     out = DIST / SOURCE_ZIP

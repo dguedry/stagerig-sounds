@@ -81,6 +81,13 @@ PLUGINS = [
          sha256='fa3aec4978396e619ebbca1429f06f5465cf2c036302878d23824b826f8e74ae',
          take=[('setBfree/b_synth.lv2', 'lv2')],
          repo='pantherb/setBfree', ref='v0.8.17'),
+    dict(key='stringmachine', name='String Machine', version='0.1.0 (188082d)', maker='Jean Pierre Cimalando', licence='BSL-1.0',
+         kind='instrument', about='The 1970s string ensemble keyboard (the Solina sound), with its chorus',
+         # The maker's own Linux build, from the commit its "automatic" release was made from
+         url=GH + 'jpcima/string-machine/releases/download/automatic/string-machine-linux64.zip',
+         sha256='2e4e30b9c0232a2aaeffcf81cae4a92de5caa847a0d09cdb81b7a4ae2c27809b',
+         take=[('string-machine-linux64/string-machine.lv2', 'lv2')],
+         repo='jpcima/string-machine', ref='188082dd0beb9a3c341035604841c53675fe66c4'),
     dict(key='avldrums', name='AVL Drumkits', version='0.7.6', maker='Robin Gareus; drum samples by Glen MacArthur (AV Linux)', licence='GPL-2.0-or-later (samples CC-BY-SA 4.0)',
          kind='instrument', about='Two acoustic drum kits on the General MIDI keys',
          url=X42 + 'x42-avldrums-v0.7.6-x86_64.tar.gz',

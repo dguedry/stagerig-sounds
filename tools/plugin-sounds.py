@@ -28,6 +28,7 @@ TARGET = -24.0
 EXT = '.stagerig-sound'
 SURGE = PACK + '/SurgeXTData/patches_factory/'
 ZYN = 'LV2|http://zynaddsubfx.sourceforge.net'
+SM = 'LV2|http://jpcima.sdf1.org/lv2/string-machine-mk2|'
 SURGE_VST3 = 'VST3|' + PACK + '/vst3/Surge XT.vst3'
 DEXED = 'VST3|' + PACK + '/vst3/Dexed.vst3|' + PACK + '/DX7 cartridges/Yamaha DX7 factory/'
 
@@ -60,6 +61,10 @@ SOUNDS = [
      SURGE_VST3 + '|' + SURGE + 'Basses/Bass 1.fxp', None),
     ('Classic Synth Lead', 'Synths', 'A classic analog lead, from Surge XT',
      SURGE_VST3 + '|' + SURGE + 'Leads/Classic Lead 1.fxp', None),
+    ('String Machine', 'Strings', 'The 1970s string ensemble keyboard, its chorus and all, from String Machine',
+     SM + "015-Full 4'+8' 1", 'hall'),
+    ('Soft String Machine', 'Strings', 'The string machine softer and darker, for under a singer, from String Machine',
+     SM + "013-Soft 8' Mid", 'hall'),
     ('Acid Bass', 'Bass', 'The TB-303 squelch, from JC303',
      'VST3|' + PACK + '/vst3/JC303.vst3|', None),
     # The Yamaha DX7's own voices, the ones heard on a thousand records

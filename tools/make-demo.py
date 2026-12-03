@@ -40,16 +40,16 @@ HOME = os.path.expanduser('~')
 # (bank, ready sounds in it): the packs' best of each kind, so browsing the
 # demo's sounds is a tour of what the free packs can do.
 BANKS = [
-    ('Pianos', ['Concert Grand', 'Bright Grand', 'Upright Piano', 'Honky-tonk Piano',
+    ('Pianos', ['Concert Grand', 'Yamaha Grand', 'Soft Grand', 'Bright Grand', 'Upright Piano', 'Honky-tonk Piano',
                 'Piano and Strings', 'Piano with Bass Split']),
     ('Electric Pianos', ['Stage Rhodes', 'Rhodes with Vibrato', 'Wurlitzer', 'DX7 Electric Piano',
                          'CP-80 Electric Grand', 'Rhodes with Bass Split', 'Clavinet']),
     ('Organs', ['Hammond B3', 'Church Organ', 'DX7 Organ']),
-    ('Strings & Pads', ['String Section', 'DX7 Strings', 'Synth Strings', 'Warm Pad', 'Choir Aahs']),
+    ('Strings & Pads', ['String Section', 'String Machine', 'DX7 Strings', 'Synth Strings', 'Warm Pad', 'Choir Aahs']),
     ('Brass & Winds', ['Brass Section', 'Synth Brass', 'Tenor Sax', 'Alto Sax', 'Flute', 'Harmonica']),
     ('Mallets & Bells', ['Vibraphone', 'DX7 Bells', 'Marimba', 'Harp']),
     ('Synths', ['Classic Synth Lead', 'DX7 Synth Lead', 'Synth Bass', 'DX7 Bass', 'Acid Bass', 'Synth Choir']),
-    ('Band', ['Electric Bass', 'Upright Bass', 'Acoustic Guitar', 'Nylon Guitar', 'Studio Drums']),
+    ('Band', ['Electric Bass', 'Upright Bass', 'Acoustic Guitar', 'Nylon Guitar', 'Session Drums', 'Brush Drums']),
 ]
 
 # Sounds made here from other ready sounds' instruments: (name, bank, layers, effects from)
@@ -308,7 +308,7 @@ def main():
         song('Night Drive', 118, (A, MINOR),
              'Synths: a Surge XT pad to open, the DX7 bass for the groove, a string machine on the chorus, a lead on top. '
              'Try: MIDI mappings (bottom right), Learn MIDI, and turn a knob on your keyboard to make it the filter.',
-             [('Intro', 0, go('Warm Pad')), ('Groove', 16, go('DX7 Bass')), ('Chorus', 48, go('Synth Strings')),
+             [('Intro', 0, go('Warm Pad')), ('Groove', 16, go('DX7 Bass')), ('Chorus', 48, go('String Machine')),
               ('Lead', 80, go('Classic Synth Lead')), ('Fade', 112, go('Warm Pad'))],
              chart('Night Drive', 'Am', 118, 'Pad; DX7 bass; string machine; lead; pad', [
                  ('Intro', ['Am | F | C | G']),

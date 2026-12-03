@@ -1,0 +1,21 @@
+{
+ "slot": {
+  "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"String machine\" format=\"LV2\" category=\"Plugin\" manufacturer=\"Jean Pierre Cimalando\" version=\"\" file=\"http://jpcima.sdf1.org/lv2/string-machine-mk2\" uniqueId=\"74947d1a\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"0\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"74947d1a\"/>",
+  "state": "1846.7fFczAmNu7hZvMVZsElKyQlYw3xaxc1KrYmLuLGcxklam0RagMFZo4VYsz1Zx7xbgYWYjMEcgQWY9nPBgABbyUFc5.kbkMWYzAxNJj.a1IiNgAGbrkVYyQ0afvCZzQGb57xKpA2Xo0VXtLGYlEiKuI2Yuvlcx7xbzIWZtcVKsE1Xnklak0RaqIiOfriBIvlcxnCbuIGcfrkBIj.a1IiNykWah8FafHxXn81WjUFbzglHfriBIj.byUFc5XWXrUWYfTCLtLSNyXSN4XSMJjPWfvBHaoPBIvlcxnyb40lXuwFHhLFZu8EYkAGcnEiHfriBIj.byUFc5XWXrUWYfTSLtDCNw.SN3jCMJjPWfvBHaoPBIvlcxnyb40lXuwFHhLFZu8EYkAGcnIiHfriBIj.byUFc5XWXrUWYfTCLtLSNyXSN4XSMJjPWfvBHaoPBIvlcxnyb40lXuwFHhLFZu8UYtElXrUFYh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHig1ae01ajUFah.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHig1aeIWXzUVLh.xNJjPBvMWYzoicgwVckABMtjCNzHSMv.yMJjPWfvBHaoPBIvlcxnyb40lXuwFHhLFZu8kbgQWYxHBH6nPBI.2bkQmN1EFa0UFHv3xLv.CLv.CLwnPBcABKfrkBIj.a1IiNykWah8FafHRYtY2WgQGcgM1Zh.xNJjPBvMWYzoicgwVckABLt.CN3XiMwnPBcABKfrkBIj.a1IiNykWah8FafHRYtY2WjU1XgkmHfriBIj.byUFc5XWXrUWYfDCLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHk4lceg1arQlHfriBIj.byUFc5XWXrUWYfDCLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHk4lceIWYrUVXyUlHfriBIj.byUFc5XWXrUWYf.iKzfSL4XSNJjPWfvBHaoPBIvlcxnyb40lXuwFHhTla180b0MGcgklah.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHlwFcegFbeMVcz8lYl8EaucWYxIBH6nPBI.2bkQmN1EFa0UFHsHCLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHlwFcegFbeMVcz8lYl8UcvAWYxIBH6nPBI.2bkQmN1EFa0UFHv3RNzPCN3DSN3nPBcABKfrkBIj.a1IiNykWah8FafHhYrQ2WnM2Wh81ayQ2WkEmHfriBIj.byUFc5XWXrUWYf.iKwTyMzfiBIzEHr.xVJjPBrYmL5LWdsI1arAhHlwFceg1beMVcz8lYl8UYwIBH6nPBI.2bkQmN1EFa0UFHs.iKwTyMzfiBIzEHr.xVJjPBrYmL5LWdsI1arAhHlwFcewFbeMVcz8lYl8EaucWYxIBH6nPBI.2bkQmN1EFa0UFHx.iK2fyMyjSNxjiBIzEHr.xVJjPBrYmL5LWdsI1arAhHlwFcewFbeMVcz8lYl8UcvAWYxIBH6nPBI.2bkQmN1EFa0UFHs.iKwTyMzfiBIzEHr.xVJjPBrYmL5LWdsI1arAhHsE1bzUlbecVXo4lHfriBIj.byUFc5XWXrUWYfzBLtDSM2PCNJjPWfvBHaoPBIvlcxnyb40lXuwFHhzVZ380Ygklaew1a2Ulbh.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHskFdecVXo41W0AGbkImHfriBIj.byUFc5XWXrUWYfzhLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHh71bi8EYkQWctUlHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHxayM1Wk4FZg41Xk8EaucWYxIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHh71bi8UYtgVXtMVYeUGbvUlbh.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHuM2XegFbeMVcz8lYl8EaucWYxIBH6nPBI.2bkQmN1EFa0UFHsHCLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHuM2XegFbeMVcz8lYl8UcvAWYxIBH6nPBI.2bkQmN1EFa0UFHsHCLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHuM2XeA2cs8EYkAGcnIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHh71bi8Eb201WlIWYwUWYtMVdh.xNJjPBvMWYzoicgwVckABLtDiBIzEHr.xVJjPBrYmL5LWdsI1arAhHv8Fa4AGZu4Vdh.xNJjPBvMWYzoicgwVckARL13BLJjPWf3hBJ.",
+  "soundName": "013-Soft 8' Mid",
+  "enabled": true,
+  "gainDb": 0.0,
+  "transpose": 0,
+  "lowKey": 0,
+  "highKey": 127,
+  "lowVelocity": 1,
+  "highVelocity": 127,
+  "velocityCurve": 0.0,
+  "pan": 0.0,
+  "outChannel": 0,
+  "effects": []
+ },
+ "stableId": "lv2:http://jpcima.sdf1.org/lv2/string-machine-mk2",
+ "soundName": "013-Soft 8' Mid",
+ "peak": 0.382373958826065
+}
