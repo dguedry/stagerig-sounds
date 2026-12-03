@@ -147,7 +147,7 @@ The names are `pianos`, `electric-pianos`, `band`, `drums`, `orchestra`,
 
 `tools/build-packs.py` builds the packs, `tools/make-sounds.py` writes the
 ready sounds into them, and zipping each one into `dist/` with `SHA256SUMS`
-makes a release's downloads. `tools/build-plugins.py --sources` makes the
+makes a release's downloads (`tools/zip-packs.py "StageRig Pianos" ...` zips the ones that changed). `tools/build-plugins.py --sources` makes the
 Plugins pack and its source (`tools/plugins.py` pins each plugin's version
 and checksum) and adds its line to `SHA256SUMS`. Then `packaging/build.sh <version>` builds the
 `stagerig-sounds` package for apt, dnf and pacman into `dist/` (with docker,
