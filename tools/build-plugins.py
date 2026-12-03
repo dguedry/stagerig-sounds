@@ -232,9 +232,21 @@ def stage():
                         formats.add(folder.upper())
                         ids += ids_of(root, folder, m.name)
             licences(p, tree, root / 'licences' / p['key'])
+            # Its sound banks, where the maker publishes them apart from the plugin
+            for x in p.get('extras', []):
+                with tempfile.TemporaryDirectory(dir=TOP / 'build') as xt:
+                    got = download(dict(x, name=p['name']))
+                    unpack(got, Path(xt))
+                    for pattern, folder in x['take']:
+                        matches = sorted(glob.glob(str(Path(xt) / pattern)))
+                        if not matches:
+                            sys.exit('%s: nothing in %s matches %s' % (p['name'], got.name, pattern))
+                        for m in matches:
+                            shutil.copytree(m, root / folder, symlinks=False, dirs_exist_ok=True)
         listed.append(dict(name=p['name'], version=p['version'], kind=p['kind'], about=p['about'], maker=p['maker'],
                            licence=p['licence'], formats=sorted(formats), ids=ids,
-                           home='https://github.com/' + p['repo'], source='%s at %s' % (p['repo'], p['ref'])))
+                           home='https://github.com/' + p['repo'], source='%s at %s' % (p['repo'], p['ref']),
+                           **({'data': p['data']} if p.get('data') else {})))
     (root / 'plugins.json').write_text(json.dumps(dict(plugins=listed), indent=1, ensure_ascii=False) + '\n')
     lines = ['StageRig Plugins', '================', '',
              'Free plugins for StageRig, gathered by StageRig Sounds',

@@ -85,7 +85,38 @@ if [ "$(uname -m)" != x86_64 ] && [ "$REMOVE" = 0 ]; then
     [ -n "$(printf '%s' "$PACKS" | tr -d ' ')" ] || exit 0
 fi
 
+# Some plugins read their sound banks only from a fixed folder, not from beside
+# the plugin: OB-Xf from ~/.local/share/Surge Synth Team/OB-Xf (or
+# /usr/share/...), Odin 2 from ~/.local/share/odin2/Soundbanks. The pack carries
+# them in "Plugin data"; a link puts each where its plugin looks, unless that
+# place is taken already (a plugin installed some other way keeps its own).
+# StageRig makes the per-user ones for a system install. (Also in plugins.json.)
+data_links() { # what: each line "folder in the pack|where the plugin looks"
+    PD="$PLUGDEST/StageRig Plugins/Plugin data"
+    if [ "$MODE" = system ]; then
+        echo "$PD/Surge Synth Team/OB-Xf|/usr/share/Surge Synth Team/OB-Xf"
+    else
+        echo "$PD/Surge Synth Team/OB-Xf|${XDG_DATA_HOME:-$HOME/.local/share}/Surge Synth Team/OB-Xf"
+        echo "$PD/odin2/Factory Presets|$HOME/.local/share/odin2/Soundbanks/Factory Presets"
+    fi
+}
+link_data() {
+    data_links | while IFS='|' read -r from to; do
+        [ -d "$from" ] || continue
+        if [ -L "$to" ]; then
+            case "$(readlink "$to")" in "$PLUGDEST/StageRig Plugins/"*) rm -f "$to" ;; *) continue ;; esac
+        elif [ -e "$to" ]; then continue; fi
+        mkdir -p "$(dirname "$to")" && ln -s "$from" "$to" && say "Linked $to"
+    done
+}
+unlink_data() {
+    data_links | while IFS='|' read -r from to; do
+        if [ -L "$to" ] && [ "$(readlink "$to")" = "$from" ]; then rm -f "$to"; say "Removed the link $to"; fi
+    done
+}
+
 if [ "$REMOVE" = 1 ]; then
+    case " $PACKS " in *" plugins "*) unlink_data ;; esac
     for p in $PACKS; do
         f=$(folder_of "$p"); d=$(dest_of "$p")
         if [ -d "$d/$f" ]; then rm -rf "${d:?}/$f"; say "Removed $d/$f"; fi
@@ -114,6 +145,7 @@ for p in $PACKS; do
     have=$(cat "$(dest_of "$p")/$(folder_of "$p")/$STAMP" 2>/dev/null || true)
     if [ "$have" = "$want" ]; then say "$(folder_of "$p"): already up to date"; else todo="$todo $p"; fi
 done
+case " $PACKS " in *" plugins "*) [ -d "$PLUGDEST/StageRig Plugins" ] && link_data ;; esac
 [ -n "$todo" ] || { say "All the sounds are up to date."; exit 0; }
 
 free=$(df -Pk "$DEST" | awk 'NR == 2 { print int($4 / 1024 / 1024) }')
@@ -136,6 +168,8 @@ for p in $todo; do
     if [ "$MODE" = system ]; then chmod -R a+rX "$d/$folder"; fi
     rm -f "$TMP/$zip"
 done
+
+case " $todo " in *" plugins "*) link_data ;; esac
 
 say ""; say "Done."
 if [ -n "$(printf '%s\n' $PACKS | grep -vx plugins)" ]; then

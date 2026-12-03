@@ -36,20 +36,33 @@ PLUGINS = [
          repo='asb2m10/dexed', ref='v1.1.1',
          source=GH + 'asb2m10/dexed/releases/download/v1.1.1/dexed-source-c314161.tar.gz'),
     dict(key='ob-xf', name='OB-Xf', version='1.0.3', maker='The Surge Synth Team, after OB-Xd by Vadim Filatov', licence='GPL-3.0',
-         kind='instrument', about='The Oberheim OB-X: analog brass, strings and pads',
+         kind='instrument', about='The Oberheim OB-X: analog brass, strings and pads, with its 488 factory patches',
          url=GH + 'surge-synthesizer/OB-Xf/releases/download/v1.0.3/ob-xf-Linux-v1.0.3.zip',
          sha256='72b60c83cf6426337031df744c34a047104a9d95f1feaf6cd048ecfa39f74c96',
          take=[('obxf_products/OB-Xf.vst3', 'vst3')],
          repo='surge-synthesizer/OB-Xf', ref='v1.0.3',
-         source=GH + 'surge-synthesizer/OB-Xf/releases/download/v1.0.3/ob-xf-source-1223e6f.tar.gz'),
+         source=GH + 'surge-synthesizer/OB-Xf/releases/download/v1.0.3/ob-xf-source-1223e6f.tar.gz',
+         # Its 488 factory patches and its themes, published beside the plugin
+         extras=[dict(url=GH + 'surge-synthesizer/OB-Xf/releases/download/v1.0.3/ob-xf-assets-v1.0.3.zip',
+                      sha256='6d324e520694167f22dc97912088bafea52bb6e348916056482a5f79434c6ec0',
+                      take=[('Surge Synth Team/OB-Xf', 'Plugin data/Surge Synth Team/OB-Xf')])],
+         # OB-Xf reads them only from here: installing links the folder there, if it is not there already
+         data=[dict(folder='Plugin data/Surge Synth Team/OB-Xf', user='~/.local/share/Surge Synth Team/OB-Xf',
+                    system='/usr/share/Surge Synth Team/OB-Xf')]),
     dict(key='odin2', name='Odin 2', version='2.4.1', maker='TheWaveWarden', licence='GPL-3.0',
-         kind='instrument', about='A big analog-style synthesizer with rich factory sounds',
+         kind='instrument', about='A big analog-style synthesizer, with its 260 factory presets',
          # Filed under the "NightlyDevel" release, but its Odin2.so is byte for byte
          # the one in the maker's own 2.4.1 package (thewavewarden.com, on Dropbox)
          url=GH + 'TheWaveWarden/odin2/releases/download/NightlyDevel/Odin2.4.1Linux.zip',
          sha256='462c4fffda99ff91a6c362d8cf41616b50807778ae7a96471753046a799aed63',
          take=[('Odin2.vst3', 'vst3')],
-         repo='TheWaveWarden/odin2', ref='v2.4.1'),
+         repo='TheWaveWarden/odin2', ref='v2.4.1',
+         # Its 260 factory presets, which the maker's installer copies from its repository
+         extras=[dict(url='https://codeload.github.com/TheWaveWarden/odin2/tar.gz/refs/tags/v2.4.1', file='odin2-2.4.1.tar.gz',
+                      sha256='3acc6f28c19fbde70a503c2ef7ffb961bdc5ef8292ccbdfeb2894d490a5428e6',
+                      take=[('odin2-2.4.1/assets/Soundbanks/Factory Presets', 'Plugin data/odin2/Factory Presets')])],
+         # Odin 2 reads them only from each user's own folder (no system one)
+         data=[dict(folder='Plugin data/odin2/Factory Presets', user='~/.local/share/odin2/Soundbanks/Factory Presets')]),
     dict(key='monique', name='Monique', version='2024-08-07 (df7d339)', maker='Thomas Arndt; the Surge Synth Team', licence='GPL-3.0 or MIT',
          kind='instrument', about='An expressive monophonic synthesizer for leads and basses',
          url=GH + 'surge-synthesizer/monique-monosynth/releases/download/Nightly/MoniqueMonosynth-2024-08-07-df7d339-Linux.zip',

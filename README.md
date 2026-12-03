@@ -32,10 +32,10 @@ and *Church Organ*. In StageRig 0.1.106 or later they are under **+ Add
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
 Plugins pack.
 
-The Plugins pack brings 34 ready sounds of its own, made with its plugins: a
+The Plugins pack brings 44 ready sounds of its own, made with its plugins: a
 *Clavinet*, *Choir Aahs* and *Voice Oohs* (ZynAddSubFX), a *Hammond B3*
 (setBfree), a *Suitcase Electric Piano*, *Synth Choir*, *Warm Pad*, *Synth
-Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *String Machine* and *Soft String Machine* (String Machine), an
+Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *String Machine* and *Soft String Machine* (String Machine), ten from OB-Xf's own patches (*OB-X Brass*, *OB-X Strings*, *OB-X Pad* and more), an
 *Acid Bass* (JC303), and twenty of the Yamaha DX7's classic voices on Dexed:
 *DX7 Electric Piano* (E.PIANO 1), *Electric Grand*, *Clavinet*, *Harpsichord*,
 *Organ*, *Bass* (BASS 1), *Synth Bass*, *Brass* (BRASS 1), *Synth Brass*,
@@ -66,8 +66,8 @@ which the package recommends.
 |---|---|
 | **Surge XT** | A synthesizer with about 2,500 factory sounds: pads, leads, basses, keys (and **Surge XT Effects**) |
 | **Dexed** | The Yamaha DX7: FM electric pianos, bells, basses |
-| **OB-Xf** | The Oberheim OB-X: analog brass, strings, pads |
-| **Odin 2** | A big analog-style synthesizer |
+| **OB-Xf** | The Oberheim OB-X: analog brass, strings, pads, with its 488 factory patches |
+| **Odin 2** | A big analog-style synthesizer, with its 260 factory presets |
 | **Monique** | A monophonic synthesizer for leads and basses |
 | **RipplerX** | Physically modelled marimbas, bells, plucked and struck sounds |
 | **JC303** | The Roland TB-303 acid bass |
@@ -92,6 +92,11 @@ which the package recommends.
 | **ChowCentaur** | The Klon Centaur overdrive |
 | **x42 Equalizer, Compressor, Limiter, Tuner** | The everyday tools |
 | **Calf Studio Gear** | Classic effects and synths: reverb, chorus, phaser, rotary speaker, vintage delay, organ |
+
+OB-Xf and Odin 2 read their sound banks only from a folder of their own
+(`~/.local/share/Surge Synth Team/OB-Xf`, `~/.local/share/odin2/Soundbanks`),
+so the pack carries the banks in `Plugin data/` and installing links them
+there, unless that place is taken already.
 
 The pack's `CREDITS.txt` says who made each and under which licence (GPL,
 LGPL or MIT); `licences/` holds the texts, and **StageRig-Plugins-Source.zip**

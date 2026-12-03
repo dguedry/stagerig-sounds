@@ -33,6 +33,66 @@ SURGE_VST3 = 'VST3|' + PACK + '/vst3/Surge XT.vst3'
 DEXED = 'VST3|' + PACK + '/vst3/Dexed.vst3|' + PACK + '/DX7 cartridges/Yamaha DX7 factory/'
 
 
+OBXF_PATCHES = PACK + '/Plugin data/Surge Synth Team/OB-Xf/Patches/'
+OBXF_INIT = 'OB-Xf Init'      # an export of OB-Xf as it starts: the patches are put into its state
+
+
+def obxf(name, kind, about, patch, rev):
+    """One of OB-Xf's own factory patches (CC0), played by OB-Xf."""
+    return (name, kind, about + ', on OB-Xf', 'OBXF|' + patch, rev)
+
+
+# JUCE's MemoryBlock base64 (MemoryBlock::toBase64Encoding), as StageRig keeps a plugin's state
+B64 = ".ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+"
+
+def b64_decode(s):
+    n, _, body = s.partition('.')
+    out, pos = bytearray(int(n)), 0
+    for c in body:
+        v = B64.index(c)
+        for i in range(6):
+            if v >> i & 1 and (pos + i) // 8 < len(out): out[(pos + i) // 8] |= 1 << ((pos + i) % 8)
+        pos += 6
+    return bytes(out)
+
+def b64_encode(b):
+    bits, out = len(b) * 8, []
+    for pos in range(0, bits, 6):
+        out.append(B64[sum(1 << i for i in range(6) if pos + i < bits and b[(pos + i) // 8] >> ((pos + i) % 8) & 1)])
+    return '%d.%s' % (len(b), ''.join(out))
+
+def xml_chunk(data):
+    """JUCE's binary XML (AudioProcessor::copyXmlToBinary): its text, and what follows it."""
+    assert data[:4] == b'VC2!', 'not JUCE binary XML'
+    n = int.from_bytes(data[4:8], 'little')
+    return data[8:8 + n].decode('utf-8'), data[9 + n:]
+
+def to_chunk(text, rest=b''):
+    t = text.encode('utf-8')
+    return b'VC2!' + len(t).to_bytes(4, 'little') + t + b'\0' + rest
+
+
+def obxf_export(exports, patch):
+    """The export of OB-Xf as it starts, with one of its patch files in its state: OB-Xf
+    keeps its sound as <OB-Xf single-program-format="1"><program .../>, and a patch
+    file (.fxp) holds the same attributes on its <OB-Xf> element."""
+    e = json.load(open(out_file(exports, OBXF_INIT)))
+    data = open(OBXF_PATCHES + patch, 'rb').read()
+    i = data.index(b'VC2!')
+    ptext, _ = xml_chunk(data[i:])
+    attrs = re.search(r'<OB-Xf ([^>]*?)/?>', ptext).group(1)
+    attrs = re.sub(r'\s*ob-xf_version="[^"]*"', '', attrs).strip()
+    outer, orest = xml_chunk(b64_decode(e['slot']['state']))
+    inner, irest = xml_chunk(b64_decode(re.search(r'<IComponent>([^<]*)</IComponent>', outer).group(1)))
+    inner2, n = re.subn(r'<program [^>]*/>', lambda m: '<program ' + attrs + '/>', inner)
+    assert n == 1, 'OB-Xf state without one <program>'
+    outer2 = re.sub(r'<IComponent>[^<]*</IComponent>', lambda m: '<IComponent>' + b64_encode(to_chunk(inner2, irest)) + '</IComponent>', outer)
+    e = json.loads(json.dumps(e))
+    e['slot']['state'] = b64_encode(to_chunk(outer2, orest))
+    e['slot']['soundName'] = e['soundName'] = re.search(r'programName="([^"]*)"', attrs).group(1)
+    return e
+
+
 def dx7(name, kind, about, cart, voice, rev):
     """A DX7 voice from a factory cartridge (tools/dx7.py), played by Dexed."""
     return (name, kind, about + ', on Dexed', DEXED + cart + '.syx:%d' % voice, rev)
@@ -67,6 +127,17 @@ SOUNDS = [
      SM + "013-Soft 8' Mid", 'hall'),
     ('Acid Bass', 'Bass', 'The TB-303 squelch, from JC303',
      'VST3|' + PACK + '/vst3/JC303.vst3|', None),
+    # OB-Xf's own factory patches (CC0): the Oberheim OB-X's brass, strings and pads
+    obxf('OB-X Brass', 'Brass', 'The bright OB-X brass of eighties rock', 'Brass/Obright Original.fxp', 'room'),
+    obxf('OB-X Brass Section', 'Brass', 'Synth brass in big chords', 'Brass/Brass Section Chords.fxp', 'room'),
+    obxf('OB-X Strings', 'Strings', 'A large synth string section', 'Strings/String Section Large.fxp', 'hall'),
+    obxf('OB-X Soft Strings', 'Strings', 'Soft synth strings, for under a singer', 'Strings/Soft Strings.fxp', 'hall'),
+    obxf('OB-X Pad', 'Synths', 'The classic OB pad', 'Pads/OB One.fxp', 'hall'),
+    obxf('OB-X Warm Pad', 'Synths', 'A warm, slow pad', 'Pads/Warmth.fxp', 'hall'),
+    obxf('OB-X Keys', 'Pianos & Keys', 'Polysynth keys, the OB-X way', "Keys/It's an OB-X!.fxp", 'room'),
+    obxf('OB-X Electric Piano', 'Pianos & Keys', 'A synth electric piano, after the Roland JX', 'Keys/JX E. Piano 1.fxp', 'room'),
+    obxf('OB-X Bass', 'Bass', 'A fat OB-X synth bass', 'Basses/OBX Bass 1.fxp', None),
+    obxf('OB-X Lead', 'Synths', 'A unison rock lead', 'Leads/Rock Unison.fxp', None),
     # The Yamaha DX7's own voices, the ones heard on a thousand records
     dx7('DX7 Electric Piano', 'Pianos & Keys', 'E.PIANO 1, the DX7 electric piano of the eighties ballad', 'ROM1A Master', 11, 'room'),
     dx7('DX7 Electric Grand', 'Pianos & Keys', 'E.GRAND 1, the DX7 after a Yamaha CP-80', 'ROM3B Keyboard and Plucked', 2, 'room'),
@@ -101,7 +172,9 @@ def spec(exports):
     with open(path, 'w') as f:
         f.write('# StageRig Plugins ready sounds: EngineTest STAGERIG_TEST_EXPORT_SOUND=%s\n' % path)
         for name, _, _, line, _ in SOUNDS:
-            f.write('%s|%s\n' % (line, out_file(exports, name)))
+            if not line.startswith('OBXF|'):
+                f.write('%s|%s\n' % (line, out_file(exports, name)))
+        f.write('VST3|%s/vst3/OB-Xf.vst3||%s\n' % (PACK, out_file(exports, OBXF_INIT)))
     print(path)
 
 
@@ -121,8 +194,8 @@ def write(exports):
         json.dump(levels, open(LEVELS, 'w'), indent=1, sort_keys=True)
     here = os.path.join(PACK, 'Sounds')
     os.makedirs(here, exist_ok=True)
-    for name, kind, about, _, rev in SOUNDS:
-        e = json.load(open(out_file(exports, name)))
+    for name, kind, about, line, rev in SOUNDS:
+        e = obxf_export(exports, line[5:]) if line.startswith('OBXF|') else json.load(open(out_file(exports, name)))
         slot = e['slot']
         # The export names the plugin by where it was on the building computer; StageRig
         # finds a VST3 by its uniqueId and an LV2 by its URI, so only the bundle's name stays

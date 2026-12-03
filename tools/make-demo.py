@@ -45,11 +45,11 @@ BANKS = [
     ('Electric Pianos', ['Stage Rhodes', 'Rhodes with Vibrato', 'Wurlitzer', 'DX7 Electric Piano',
                          'CP-80 Electric Grand', 'Rhodes with Bass Split', 'Clavinet']),
     ('Organs', ['Hammond B3', 'Church Organ', 'DX7 Organ']),
-    ('Strings & Pads', ['String Section', 'String Machine', 'DX7 Strings', 'Synth Strings', 'Warm Pad', 'Choir Aahs']),
-    ('Brass & Winds', ['Brass Section', 'Synth Brass', 'Tenor Sax', 'Alto Sax', 'Flute', 'Harmonica']),
-    ('Mallets & Bells', ['Vibraphone', 'DX7 Bells', 'Marimba', 'Harp']),
-    ('Synths', ['Classic Synth Lead', 'DX7 Synth Lead', 'Synth Bass', 'DX7 Bass', 'Acid Bass', 'Synth Choir']),
-    ('Band', ['Electric Bass', 'Upright Bass', 'Acoustic Guitar', 'Nylon Guitar', 'Session Drums', 'Brush Drums']),
+    ('Strings & Pads', ['String Section', 'OB-X Strings', 'String Machine', 'DX7 Strings', 'Synth Strings', 'OB-X Pad', 'Warm Pad', 'Choir Aahs']),
+    ('Brass & Winds', ['Brass Section', 'OB-X Brass', 'Synth Brass', 'Tenor Sax', 'Alto Sax', 'Flute', 'Harmonica']),
+    ('Mallets & Bells', ['Vibraphone', 'DX7 Bells', 'Marimba', 'Steel Pan', 'Harp']),
+    ('Synths', ['Classic Synth Lead', 'OB-X Lead', 'DX7 Synth Lead', 'Synth Bass', 'DX7 Bass', 'Acid Bass', 'Synth Choir']),
+    ('Band', ['Electric Bass', 'Jazz Upright Bass', 'Jazz Guitar', 'Acoustic Guitar', 'Nylon Guitar', 'Session Drums', 'Brush Drums']),
 ]
 
 # Sounds made here from other ready sounds' instruments: (name, bank, layers, effects from)
