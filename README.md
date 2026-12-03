@@ -7,6 +7,9 @@ recordings, with nothing to pay and nobody to ask.
 
 StageRig plays them itself, in its built-in sampler. No plugin to install.
 
+*On video:* [Getting started with StageRig](https://youtu.be/G7FDVrumcHo) (7 min)
+shows the Sounds download, from StageRig's own window.
+
 And **StageRig Plugins**: 28 free synths and effects, from the Yamaha DX7 and
 the Oberheim OB-X to a Hammond with its Leslie, in one download that works the
 same on every Linux, whatever its own repositories carry.
