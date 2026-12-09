@@ -7,7 +7,7 @@ recordings, with nothing to pay and nobody to ask.
 
 StageRig plays them itself, in its built-in sampler. No plugin to install.
 
-*On video:* [Getting started with StageRig](https://youtu.be/Sr8G9v3juow) (7 min)
+*On video:* [Getting started with StageRig](https://youtu.be/dHlwBTGVBUM) (7 min)
 shows the Sounds download, from StageRig's own window.
 
 And **StageRig Plugins**: 28 free synths and effects, from the Yamaha DX7 and
