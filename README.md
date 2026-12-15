@@ -1,8 +1,8 @@
 # StageRig Sounds
 
 Free sampled instruments for [StageRig](https://stagerig.org), chosen and
-tested for playing live: 59 instruments in six packs, from a concert grand to
-a drum kit. Every one is free to use in your music, on stage and in
+tested for playing live: 86 instruments in seven packs, from a concert grand to
+a drum kit, a choir and a bagpipe. Every one is free to use in your music, on stage and in
 recordings, with nothing to pay and nobody to ask.
 
 StageRig plays them itself, in its built-in sampler. No plugin to install.
@@ -22,16 +22,18 @@ same on every Linux, whatever its own repositories carry.
 | **Electric Pianos** | [StageRig-Electric-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Electric-Pianos.zip) (120 MB) | Rhodes (and with vibrato), Wurlitzer, CP-80 electric grand, Pianet, FM electric piano |
 | **Band** | [StageRig-Band.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Band.zip) (1.4 GB) | Electric Bass, Upright Bass (plucked and bowed), Jazz Upright Bass (and bowed), Electric Guitar, Jazz Guitar, Acoustic Guitar, Nylon Guitar, Soprano, Alto, Tenor and Baritone Sax |
 | **Drums** | [StageRig-Drums.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Drums.zip) (1.8 GB) | Rock Drum Kit, Studio Drum Kit, Session Drum Kit, Brush Drum Kit, all on the General MIDI drum keys (kick on key 36, snare on 38), so drum pads and drum patterns play them |
-| **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Orchestra.zip) (600 MB) | Violins, Violas, Cellos (bowed and pizzicato), Solo Cello (bowed and pizzicato), Double Bass, Harp, Trumpet, French Horn, Trombone, Tuba, Flute, Oboe, Clarinet, Bassoon, Timpani |
+| **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Orchestra.zip) (830 MB) | Violins, Violas, Cellos (bowed and pizzicato), Solo Cello (bowed and pizzicato), Double Bass, Harp, Trumpet, French Horn, Trombone, Tuba, Flute, Oboe, Clarinet, Bassoon, Timpani, and a Mixed Choir (sopranos, altos, tenors and basses singing aah, ooh or oh) |
 | **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Organs-and-Mallets.zip) (310 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Steel Pan, Harmonica, Accordion |
+| **World and Percussion** | [StageRig-World-and-Percussion.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-World-and-Percussion.zip) (340 MB) | A Percussion Kit on the General MIDI percussion keys (tambourine, cowbell, bongos, congas, shakers, claves, triangles and more, to play beside a drum kit), Congas, Bongos, Cajon, Darbuka, Frame Drum, Slit Drum, Gong, Wind Chimes, Kalimba, Mbira, Balafon, Hand Bells, Glass Harp, Folk Harp, Dan Tranh, Psaltery, Strumstick, Ukulele, Banjo, Bagpipe, Recorder, Ocarina, Didgeridoo |
 | **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Plugins.zip) (560 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
 
 Each pack also has **ready sounds**: finished programs made from its
 instruments, with a reverb and set to one loudness, so changing from one to
-the next does not jump in level -- 59 in all, among them *Concert Grand*, *Yamaha Grand*, *Brush Drums*,
+the next does not jump in level -- 88 in all, among them *Concert Grand*, *Yamaha Grand*, *Brush Drums*,
 *Piano and Strings*, *Rhodes with Bass Split*, *String Section* (violins,
 violas, cellos and basses across the keyboard), *Brass Section*, *Woodwinds*
-and *Church Organ*. In StageRig 0.1.106 or later they are under **+ Add
+*Church Organ*, *Mixed Choir*, *Choir and Strings*, *Percussion Kit*, *Drums and Percussion*
+(the studio kit with the hand percussion above it), *Ukulele*, *Banjo* and *Bagpipe*. In StageRig 0.1.106 or later they are under **+ Add
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
 Plugins pack.
 
@@ -117,8 +119,8 @@ sudo dnf install stagerig-sounds        # Fedora
 sudo pacman -S stagerig-sounds          # Arch, Manjaro, EndeavourOS
 ```
 
-The package itself is small. Installing it downloads all six packs (about
-5.0 GB) from this page's release into `/usr/share/stagerig/instruments`, and
+The package itself is small. Installing it downloads all seven packs (about
+5.6 GB) from this page's release into `/usr/share/stagerig/instruments`, and
 the plugins into `/usr/lib/stagerig`, where StageRig finds them by itself,
 and checks each one against its checksum. If the download
 stopped (no network, a full disk), `sudo stagerig-sounds` tries again.
@@ -141,7 +143,7 @@ curl -fsSL https://github.com/dguedry/stagerig-sounds/releases/latest/download/i
 ```
 
 That puts every pack in `~/.local/share/sounds/sfz`, and the plugins in
-`~/.local/share/stagerig`, where StageRig finds them by itself (5.1 GB on
+`~/.local/share/stagerig`, where StageRig finds them by itself (6.0 GB on
 disk). For some packs only, name them:
 
 ```sh
@@ -149,7 +151,7 @@ curl -fsSL https://github.com/dguedry/stagerig-sounds/releases/latest/download/i
 ```
 
 The names are `pianos`, `electric-pianos`, `band`, `drums`, `orchestra`,
-`organs-and-mallets` and `plugins`. Running it again updates the packs that changed.
+`organs-and-mallets`, `world-and-percussion` and `plugins`. Running it again updates the packs that changed.
 
 ## Making a release
 
@@ -187,9 +189,13 @@ have not), and the makers' own licence files.
 | [jSteelDrum](https://github.com/sfzinstruments/jlearman.SteelDrum) | Jeff Learman | The Unlicense (public domain) |
 | [MuldjordKit](https://drumgizmo.org/wiki/doku.php?id=kits:muldjordkit) | Lars Muldjord / DrumGizmo, SFZ by FreePats | CC BY 4.0 |
 | [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/), [VCSL](https://github.com/sgossner/VCSL) | Versilian Studios | CC0 |
+| [epic-choir](https://github.com/thepok/epic-choir), made from [VocalSet](https://doi.org/10.5281/zenodo.1442513) | thepok; the singers of VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018) | CC BY 4.0 |
+| [Ukulele](https://freepats.zenvoid.org/GuitarFamily/ukulele.html), [Bagpipe](https://freepats.zenvoid.org/Ethnic/bagpipe.html) | FreePats (bagpipe recorded by Gilles Sadowski) | CC0 |
+| [ganjo](https://github.com/sfzinstruments/ganjo) (a six-string banjo) | itsclipping | CC0 |
 
 **If you release music made with them:** CC0 asks for nothing. The CC BY
-libraries ask for credit where it is reasonable to give it. For the Studio
+libraries ask for credit where it is reasonable to give it. For the Mixed Choir,
+that is *"Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0"*. For the Studio
 Drum Kit, DrumGizmo asks for *"Drum samples provided by DrumGizmo.org"* in
 an album's credits.
 

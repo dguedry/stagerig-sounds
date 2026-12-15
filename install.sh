@@ -14,7 +14,7 @@
 # after a download that stopped; "sudo stagerig-sounds --remove" takes them away.
 #
 # Run it again to update: a pack already there and unchanged is kept.
-# Packs: pianos electric-pianos band drums orchestra organs-and-mallets plugins
+# Packs: pianos electric-pianos band drums orchestra organs-and-mallets world-and-percussion plugins
 set -eu
 
 MODE=user                   # the package's copy says "system"
@@ -29,7 +29,7 @@ else DEST="${STAGERIG_SOUNDS_DEST:-$HOME/.local/share/sounds/sfz}"; fi
 # The plugins are programs, not sounds: they have a place of their own
 if [ "$MODE" = system ]; then PLUGDEST="${STAGERIG_PLUGINS_DEST:-/usr/lib/stagerig}"
 else PLUGDEST="${STAGERIG_PLUGINS_DEST:-$HOME/.local/share/stagerig}"; fi
-ALL="pianos electric-pianos band drums orchestra organs-and-mallets plugins"
+ALL="pianos electric-pianos band drums orchestra organs-and-mallets world-and-percussion plugins"
 STAMP=.stagerig-sounds.sha256
 
 say() { printf '%s\n' "$*"; }
@@ -67,6 +67,7 @@ name_of() { # pianos -> StageRig-Pianos
         drums) echo StageRig-Drums ;;
         orchestra) echo StageRig-Orchestra ;;
         organs-and-mallets) echo StageRig-Organs-and-Mallets ;;
+        world-and-percussion) echo StageRig-World-and-Percussion ;;
         plugins) echo StageRig-Plugins ;;
         *) die "there is no pack called '$1'. The packs are: $ALL" ;;
     esac

@@ -20,10 +20,10 @@ Requires:       cairo
 Recommends:     gtk2
 
 %description
-59 free sampled instruments in six packs -- pianos, electric pianos, band,
-drums, orchestra, organs and mallets -- and 59 ready sounds made from them,
-each a finished program with a reverb, set to one loudness. Installing this
-package downloads the packs (about 5.0 GB) into
+86 free sampled instruments in seven packs -- pianos, electric pianos, band,
+drums, orchestra and choir, organs and mallets, world and percussion -- and
+88 ready sounds made from them, each a finished program with a reverb, set
+to one loudness. Installing this package downloads the packs (about 5.6 GB) into
 /usr/share/stagerig/instruments and checks each one; removing it removes
 them. It also downloads StageRig Plugins (about 0.6 GB, on 64-bit PCs):
 28 free synths and effects -- Surge XT, Dexed, OB-Xf, Odin 2, setBfree,

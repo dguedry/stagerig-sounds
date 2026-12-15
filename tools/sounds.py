@@ -9,8 +9,8 @@ then says it needs that pack until it is installed. reverb is 'hall', 'room',
 all play at one loudness.
 """
 
-P, EP, BAND, DR, ORCH, OM = ('StageRig Pianos', 'StageRig Electric Pianos', 'StageRig Band', 'StageRig Drums',
-                             'StageRig Orchestra', 'StageRig Organs and Mallets')
+P, EP, BAND, DR, ORCH, OM, WP = ('StageRig Pianos', 'StageRig Electric Pianos', 'StageRig Band', 'StageRig Drums',
+                                 'StageRig Orchestra', 'StageRig Organs and Mallets', 'StageRig World and Percussion')
 
 GRAND = P + '/Accurate-Salamander Grand Piano/sfz_live/Grand Piano.sfz'
 BRIGHT = P + '/Accurate-Salamander Grand Piano/sfz_live/Bright Grand Piano.sfz'
@@ -53,6 +53,14 @@ HARPSI = VCSL + 'Chordophones/Zithers/Harpsichord.sfz'
 M = lambda n: VCSL + 'Idiophones/Struck Idiophones/' + n + '.sfz'
 HARMONICA = VCSL + 'Aerophones/Free Aerophones/Harmonica.sfz'
 ACCORDION = OM + '/Button Accordion HN/Accordion.sfz'
+
+CHOIR = lambda v: ORCH + '/epic-choir/Mixed Choir - ' + v + '.sfz'
+W = lambda n: WP + '/VCSL/' + n + '.sfz'
+PERC = W('Percussion Kit')
+SI, MB, PI = 'Idiophones/Struck Idiophones/', 'Membranophones/Struck Membranophones/', 'Idiophones/Plucked Idiophones/'
+UKULELE = WP + '/Ukulele/Ukulele.sfz'
+BANJO = WP + '/ganjo/Banjo.sfz'
+BAGPIPE = WP + '/Bagpipe/Bagpipe.sfz'
 
 ALL = (0, 127, 0.0)
 def one(f, r): return [(f,) + ALL], r
@@ -125,6 +133,12 @@ SOUNDS = [
     (ORCH, 'Flute', 'Woodwinds', 'A concert flute', *one(V('Flute'), 'hall')),
     (ORCH, 'Clarinet', 'Woodwinds', 'A clarinet', *one(V('Clarinet'), 'hall')),
     (ORCH, 'Timpani', 'Drums & Percussion', 'Orchestral timpani', *one(V('Timpani'), 'hall')),
+    (ORCH, 'Mixed Choir', 'Voices', 'Sopranos, altos, tenors and basses singing "aah" together (hold the mod wheel up for full voice)',
+     *one(CHOIR('Aah'), 'hall')),
+    (ORCH, 'Mixed Choir Oohs', 'Voices', 'The choir singing "ooh", soft and round', *one(CHOIR('Ooh'), 'hall')),
+    (ORCH, 'Mixed Choir Ohs', 'Voices', 'The choir singing "oh"', *one(CHOIR('Oh'), 'hall')),
+    (ORCH, 'Choir and Strings', 'Voices', 'The choir over the string section',
+     [(CHOIR('Aah'), 0, 127, 0.0), (V('Violins'), 55, 127, -6.0), (V('Cellos'), 0, 62, -6.0)], 'hall'),
     # Organs and mallets
     (OM, 'Church Organ', 'Organs', 'A pipe organ in a big church', *one(ORGAN, 'hall')),
     (OM, 'Renaissance Organ', 'Organs', 'A small chamber pipe organ', *one(RENORGAN, 'hall')),
@@ -136,6 +150,37 @@ SOUNDS = [
     (OM, 'Steel Pan', 'Mallets & Bells', 'A hand-made Trinidad steel drum (it plays from middle C up two octaves)', *one(STEELDRUM, 'room')),
     (OM, 'Accordion', 'Woodwinds', 'A button accordion', *one(ACCORDION, 'room')),
     (OM, 'Harmonica', 'Woodwinds', 'A Hohner harmonica in F', *one(HARMONICA, 'room')),
+    # World and percussion
+    (WP, 'Percussion Kit', 'Drums & Percussion',
+     'Tambourine, cowbell, bongos, congas, shakers, claves, triangles and more, on the General MIDI percussion keys, to play beside any drum kit',
+     *one(PERC, 'room')),
+    (WP, 'Drums and Percussion', 'Drums & Percussion', 'The studio drum kit with the hand percussion on the keys above it',
+     [(STUDIO, 0, 127, 0.0), (PERC, 54, 127, -2.0)], 'room'),
+    (WP, 'Congas', 'Drums & Percussion', 'Quinto, conga and tumba, open and muted, from middle C up', *one(W(MB + 'Congas'), 'room')),
+    (WP, 'Bongos', 'Drums & Percussion', 'High and low bongos, open, muted and rolled, from middle C up', *one(W(MB + 'Bongos'), 'room')),
+    (WP, 'Cajon', 'Drums & Percussion', 'A cajon: bass, slap and tip on middle C and the two keys above', *one(W(SI + 'Cajon'), 'room')),
+    (WP, 'Darbuka', 'Drums & Percussion', 'A darbuka, five strokes from middle C up', *one(W(MB + 'Darbuka'), 'room')),
+    (WP, 'Frame Drum', 'Drums & Percussion', 'Two frame drums, hand and stick, from middle C up', *one(W(MB + 'Frame Drum'), 'room')),
+    (WP, 'Slit Drum', 'Drums & Percussion', 'A wooden log drum, high and low, on middle C and the key above', *one(W(SI + 'Slit Drum'), 'room')),
+    (WP, 'Gong', 'Mallets & Bells', 'A big gong: struck, softer, and scraped, from middle C up', *one(W(SI + 'Gong'), 'hall')),
+    (WP, 'Wind Chimes', 'Mallets & Bells', 'Bar chimes swept up, down and at random, from middle C up', *one(W(SI + 'Wind Chimes'), 'hall')),
+    (WP, 'Kalimba', 'Mallets & Bells', 'A Kenyan thumb piano', *one(W(PI + 'Kalimba'), 'room')),
+    (WP, 'Mbira', 'Mallets & Bells', 'A Zimbabwean mbira, its buzz and all', *one(W(PI + 'Mbira'), 'room')),
+    (WP, 'Balafon', 'Mallets & Bells', 'A West African wooden xylophone', *one(W(SI + 'Balafon'), 'room')),
+    (WP, 'Hand Bells', 'Mallets & Bells', 'Nepalese hand bells', *one(W(SI + 'Hand Bells'), 'hall')),
+    (WP, 'Glass Harp', 'Mallets & Bells', 'Wine glasses played with a wet finger', *one(W('Idiophones/Friction Idiophones/Glass Harp'), 'hall')),
+    (WP, 'Folk Harp', 'Strings', 'A small lever harp', *one(W('Chordophones/Composite Chordophones/Folk Harp'), 'hall')),
+    (WP, 'Dan Tranh', 'Strings', 'The Vietnamese zither', *one(W('Chordophones/Zithers/Dan Tranh'), 'room')),
+    (WP, 'Psaltery', 'Strings', 'A plucked psaltery', *one(W('Chordophones/Zithers/Psaltery'), 'room')),
+    (WP, 'Strumstick', 'Guitars', 'A three-string strumstick, a dulcimer you hold like a guitar',
+     *one(W('Chordophones/Composite Chordophones/Strumstick'), 'room')),
+    (WP, 'Ukulele', 'Guitars', 'A tenor ukulele', *one(UKULELE, 'room')),
+    (WP, 'Banjo', 'Guitars', 'A six-string banjo', *one(BANJO, 'room')),
+    (WP, 'Bagpipe', 'Woodwinds', 'A bagpipe in G: its two drones on the lowest two octaves, the chanter from the F above middle C',
+     *one(BAGPIPE, 'room')),
+    (WP, 'Recorder', 'Woodwinds', 'An alto recorder', *one(W('Aerophones/Edge-blown Aerophones/Recorder'), 'room')),
+    (WP, 'Ocarina', 'Woodwinds', 'An ocarina', *one(W('Aerophones/Edge-blown Aerophones/Ocarina'), 'room')),
+    (WP, 'Didgeridoo', 'Woodwinds', 'A didgeridoo', *one(W('Aerophones/Lip Aerophones/Didgeridoo'), 'room')),
 ]
 
 # The reverbs, as StageRig describes them: Dragonfly's, or Calf's where a Linux

@@ -43,6 +43,12 @@ CREDITS = {
                  'https://github.com/sfzinstruments/karoryfer.shinyguitar'),
     'smolken':  ('Double bass (a 1958 Otto Rubner)', 'D. Smolken', 'CC0 1.0', 'https://github.com/sfzinstruments/dsmolken.double-bass'),
     'steeldrum': ('jSteelDrum', 'Jeff Learman', 'The Unlicense (public domain)', 'https://github.com/sfzinstruments/jlearman.SteelDrum'),
+    'ukulele':  ('Ukulele (a Flight tenor ukulele)', 'FreePats', 'CC0 1.0', 'https://freepats.zenvoid.org/GuitarFamily/ukulele.html'),
+    'bagpipe':  ('Bagpipe (in G, by Remy Dubois and Olle Geris)', 'Gilles Sadowski; FreePats', 'CC0 1.0', 'https://freepats.zenvoid.org/Ethnic/bagpipe.html'),
+    'ganjo':    ('ganjo (a six-string guitar banjo)', 'itsclipping', 'CC0 1.0', 'https://github.com/sfzinstruments/ganjo'),
+    'choir':    ('epic-choir v1.0, made from VocalSet', 'thepok; the singers of VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018)', 'CC BY 4.0',
+                 'https://github.com/thepok/epic-choir  (credit: "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), '
+                 'CC BY 4.0, https://doi.org/10.5281/zenodo.1442513")'),
     'bigcat':   ('Karoryfer x bigcat cello', 'Karoryfer Samples and bigcat instruments; played by Kamila Borowiak', 'CC0 1.0',
                  'https://github.com/sfzinstruments/karoryfer-bigcat.cello'),
 }
@@ -54,16 +60,25 @@ GM_MULDJORD = {48: 36, 49: 35, 50: 38, 51: 40, 52: 42, 53: 46, 54: 51, 55: 53, 5
 
 # Libraries shipped as WAV whose recordings the pack carries as FLAC (lossless),
 # to keep the pack's zip under GitHub's 2 GB a file. Looped WAVs stay WAV.
-TO_FLAC = {'swirly', 'shiny', 'smolken'}
+TO_FLAC = {'swirly', 'shiny', 'smolken', 'choir'}
 
 # Files the build adds to a library before it builds (path in the library: text).
+from percussion import kit_sfz
+CHOIR = lambda vowel: ('// StageRig Sounds: the four sections of epic-choir together, each in its own range\n' +
+                       ''.join('#include "%s_%s.sfz"\n' % (p, vowel) for p in 'SATB'))
 ADD = {
+    'choir': {'Choir Aahs.sfz': CHOIR('ah'), 'Choir Oohs.sfz': CHOIR('oo'), 'Choir Ohs.sfz': CHOIR('oh')},
+    'vcsl': {'StageRig Percussion Kit.sfz': kit_sfz(VCSL)},
     'shiny': {'Programs/stagerig.sfz': '// StageRig Sounds: the sample folder the Sforzando bank file sets, then the program\n'
                                        '#define $sample_dir ../Samples\n#include "main.sfz"\n'},
 }
 
 # What a pack's CREDITS.txt says was added to a library, beyond the usual changes.
 NOTES = {
+    'choir': 'Choir Aahs.sfz, Choir Oohs.sfz and Choir Ohs.sfz are added: each includes the soprano, alto,\n'
+             'tenor and bass programs of one vowel, so the four sections play together.',
+    'vcsl': 'StageRig Percussion Kit.sfz is added (made by tools/percussion.py): VCSL\'s hand percussion,\n'
+            'each sound copied from its own program onto its General MIDI percussion key.',
     'shiny': 'Programs/stagerig.sfz is added: it sets the sample folder, which Sforzando takes\n'
              'from the bank file (Shinyguitar.bank.xml), and loads main.sfz.',
 }
@@ -130,6 +145,8 @@ PACKS = [
     ('bigcat', L + 'bigcat-cello/x', 'Karoryfer x bigcat cello', [
         ('Programs/01- Bowed (velocity layer).sfz', 'Solo Cello', False),
         ('Programs/03- Plucked.sfz', 'Solo Cello - Pizzicato', False)]),
+    ('choir', L + 'epic-choir/x', 'epic-choir', [
+        ('Choir Aahs.sfz', 'Mixed Choir - Aah', False), ('Choir Oohs.sfz', 'Mixed Choir - Ooh', False), ('Choir Ohs.sfz', 'Mixed Choir - Oh', False)]),
   ]),
   ('StageRig Organs and Mallets', [
     ('vcsl', VCSL, 'VCSL', [
@@ -145,5 +162,32 @@ PACKS = [
     ('steeldrum', L + 'steeldrum/x/jlearman.SteelDrum-main', 'jSteelDrum', [('jSteelDrum.sfz', 'Steel Pan', False)]),
     ('accordion', L + 'button-accordion/x/Button Accordion HN SFZ+FLAC-20240329', 'Button Accordion HN', [
         ('PRESET Button Accordion HN tuned.sfz', 'Accordion', False)]),
+  ]),
+  ('StageRig World and Percussion', [
+    ('vcsl', VCSL, 'VCSL', [
+        ('StageRig Percussion Kit.sfz', 'Percussion Kit', False),
+        ('Membranophones/Struck Membranophones/Conga.sfz', 'Congas', False),
+        ('Membranophones/Struck Membranophones/Bongos.sfz', 'Bongos', False),
+        ('Idiophones/Struck Idiophones/Cajon.sfz', 'Cajon', False),
+        ('Membranophones/Struck Membranophones/Darbuka.sfz', 'Darbuka', False),
+        ('Membranophones/Struck Membranophones/Frame Drum.sfz', 'Frame Drum', False),
+        ('Idiophones/Struck Idiophones/Slit Drum.sfz', 'Slit Drum', False),
+        ('Idiophones/Struck Idiophones/Gong 1.sfz', 'Gong', False),
+        ('Idiophones/Struck Idiophones/Mark Trees.sfz', 'Wind Chimes', False),
+        ('Idiophones/Plucked Idiophones/Kalimba, Kenya.sfz', 'Kalimba', True),
+        ('Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B.sfz', 'Mbira', True),
+        ('Idiophones/Struck Idiophones/Balafon - Traditional Mallet.sfz', 'Balafon', True),
+        ('Idiophones/Struck Idiophones/Hand Bells, Nepalese.sfz', 'Hand Bells', True),
+        ('Idiophones/Friction Idiophones/Wine Glasses - Slow.sfz', 'Glass Harp', True),
+        ('Chordophones/Composite Chordophones/Folk Harp.sfz', 'Folk Harp', True),
+        ('Chordophones/Composite Chordophones/Strumstick.sfz', 'Strumstick', True),
+        ('Chordophones/Zithers/Dan Tranh - Normal.sfz', 'Dan Tranh', True),
+        ('Chordophones/Zithers/Psaltery, Bowed and Plucked - Pluck.sfz', 'Psaltery', True),
+        ('Aerophones/Edge-blown Aerophones/Baroque Alto Recorder - SusVib.sfz', 'Recorder', True),
+        ('Aerophones/Edge-blown Aerophones/Ocarina, Typical - SusVib.sfz', 'Ocarina', True),
+        ('Aerophones/Lip Aerophones/Didgeridoo.sfz', 'Didgeridoo', True)]),
+    ('ukulele', L + 'ukulele/x/Ukulele SFZ+FLAC-20260811', 'Ukulele', [('Ukulele 20260811.sfz', 'Ukulele', False)]),
+    ('ganjo', L + 'ganjo/x/ganjo-main', 'ganjo', [('ganjo.sfz', 'Banjo', False)]),
+    ('bagpipe', L + 'bagpipe/x/Bagpipe SFZ+FLAC-20260806', 'Bagpipe', [('Bagpipe 20260806.sfz', 'Bagpipe', False)]),
   ]),
 ]

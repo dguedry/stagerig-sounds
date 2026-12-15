@@ -5,7 +5,7 @@
 pkgname=stagerig-sounds
 pkgver=1.1
 pkgrel=1
-pkgdesc='Free sampled instruments and ready sounds for StageRig (downloads the packs, about 3.2 GB)'
+pkgdesc='Free sampled instruments and ready sounds for StageRig (downloads the packs, about 5.6 GB)'
 arch=('any')
 url='https://github.com/dguedry/stagerig-sounds'
 license=('GPL-3.0-or-later')
