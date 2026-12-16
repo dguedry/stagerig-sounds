@@ -25,7 +25,7 @@ same on every Linux, whatever its own repositories carry.
 | **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Orchestra.zip) (830 MB) | Violins, Violas, Cellos (bowed and pizzicato), Solo Cello (bowed and pizzicato), Double Bass, Harp, Trumpet, French Horn, Trombone, Tuba, Flute, Oboe, Clarinet, Bassoon, Timpani, and a Mixed Choir (sopranos, altos, tenors and basses singing aah, ooh or oh) |
 | **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Organs-and-Mallets.zip) (310 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Steel Pan, Harmonica, Accordion |
 | **World and Percussion** | [StageRig-World-and-Percussion.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-World-and-Percussion.zip) (340 MB) | A Percussion Kit on the General MIDI percussion keys (tambourine, cowbell, bongos, congas, shakers, claves, triangles and more, to play beside a drum kit), Congas, Bongos, Cajon, Darbuka, Frame Drum, Slit Drum, Gong, Wind Chimes, Kalimba, Mbira, Balafon, Hand Bells, Glass Harp, Folk Harp, Dan Tranh, Psaltery, Strumstick, Ukulele, Banjo, Bagpipe, Recorder, Ocarina, Didgeridoo |
-| **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Plugins.zip) (630 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
+| **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Plugins.zip) (646 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
 
 Each pack also has **ready sounds**: finished programs made from its
 instruments, with a reverb and set to one loudness, so changing from one to
@@ -106,6 +106,10 @@ which the package recommends.
 | **ChowMatrix** | A tree of delays: echoes, shimmer and space |
 | **ChowCentaur** | The Klon Centaur overdrive |
 | **x42 Equalizer, Compressor, Limiter, Tuner** | The everyday tools |
+| **x42 Autotune** | Live pitch correction for a voice, to a scale or to the notes you play |
+| **x42 Whirl** | setBfree's Leslie speaker on its own, for any organ or a guitar |
+| **QDelay** | Two delays with tape wobble, that can duck under what you play |
+| **ZL Equalizer 2** | A dynamic equalizer: tames a harsh or boomy note only when it sounds |
 | **Calf Studio Gear** | Classic effects and synths: reverb, chorus, phaser, rotary speaker, vintage delay, organ |
 
 OB-Xf and Odin 2 read their sound banks only from a folder of their own

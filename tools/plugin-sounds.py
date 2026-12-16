@@ -241,7 +241,7 @@ SOUNDS = [
     own('Juno Bass', 'Bass', 'The round Juno synth bass, on Ultramaster KR-106'),
     own('Juno Lead', 'Synths', 'A Juno lead, on Ultramaster KR-106'),
     # Dussek's modelled instruments
-    own('Modelled Grand Piano', 'Pianos & Keys', 'A grand piano with no samples in it: it loads at once, on Dussek', 'room'),
+    own('Modelled Grand Piano', 'Pianos & Keys', 'A grand piano with no samples in it: it loads in about a second, on Dussek', 'room'),
     own('Modelled Upright Piano', 'Pianos & Keys', 'An upright piano with no samples in it, on Dussek', 'room'),
     own('Modelled Harpsichord', 'Pianos & Keys', 'A Flemish harpsichord, on Dussek', 'room'),
     own('Modelled Clavichord', 'Pianos & Keys', 'A clavichord of about 1740: quiet, and it answers to touch, on Dussek', 'room'),
