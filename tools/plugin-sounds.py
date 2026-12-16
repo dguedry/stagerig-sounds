@@ -14,7 +14,8 @@ The plugin's state for each sound comes from StageRig itself: EngineTest with
 STAGERIG_TEST_EXPORT_SOUND=<spec> loads the plugin as on stage, chooses the
 sound (a program of its own, a Surge .fxp, a DX7 cartridge's voice, or its default;
 OB-Xf's and Odin 2's patch files are put into an export of the plugin as it starts) and writes the slot
-(see StageRig's Tests/EngineTest.cpp). Run it with LV2_PATH set to the pack's
+(see StageRig's Tests/EngineTest.cpp). The ones marked OWN| are not exported:
+tools/offline-sounds.py writes them without StageRig. Run it with LV2_PATH set to the pack's
 lv2 folder. Levels are kept in levels.json with the sampled sounds', and found
 the same way: EngineTest with STAGERIG_TEST_LEVELS=build/plugins.
 """
@@ -163,6 +164,11 @@ def odin_export(exports, preset):
     return e
 
 
+def own(name, kind, about, rev=None):
+    """A sound whose export tools/offline-sounds.py writes, without StageRig."""
+    return (name, kind, about, 'OWN|', rev)
+
+
 def dx7(name, kind, about, cart, voice, rev):
     """A DX7 voice from a factory cartridge (tools/dx7.py), played by Dexed."""
     return (name, kind, about + ', on Dexed', DEXED + cart + '.syx:%d' % voice, rev)
@@ -223,6 +229,40 @@ SOUNDS = [
     odin('Odin Lead', 'Synths', 'A singing synth lead with vibrato', 'Leads/Vibrato Lead.odin'),
     odin('Odin Pluck', 'Synths', 'A short synth pluck', 'Stabs/Pluck.odin'),
     odin('Odin Bells', 'Mallets & Bells', 'Airy synth bells', 'Chimes/Ethereal Bells.odin'),
+    # The Juno-106's own factory patches, on Ultramaster KR-106
+    own('Juno Strings', 'Strings', 'The Juno strings, chorus and all, on Ultramaster KR-106'),
+    own('Juno Moving Strings', 'Strings', 'Juno strings that shimmer slowly, on Ultramaster KR-106'),
+    own('Juno Pad', 'Synths', 'The warm Juno pad, on Ultramaster KR-106'),
+    own('Juno Choir', 'Voices', 'A soft Juno choir, on Ultramaster KR-106'),
+    own('Juno Brass', 'Brass', 'Juno-106 synth brass, on Ultramaster KR-106'),
+    own('Juno Electric Piano', 'Pianos & Keys', 'The Juno electric piano, on Ultramaster KR-106'),
+    own('Juno Clavinet', 'Pianos & Keys', 'The Juno clavinet, on Ultramaster KR-106'),
+    own('Juno Organ', 'Organs', 'The Juno organ, on Ultramaster KR-106'),
+    own('Juno Bass', 'Bass', 'The round Juno synth bass, on Ultramaster KR-106'),
+    own('Juno Lead', 'Synths', 'A Juno lead, on Ultramaster KR-106'),
+    # Dussek's modelled instruments
+    own('Modelled Grand Piano', 'Pianos & Keys', 'A grand piano with no samples in it: it loads at once, on Dussek', 'room'),
+    own('Modelled Upright Piano', 'Pianos & Keys', 'An upright piano with no samples in it, on Dussek', 'room'),
+    own('Modelled Harpsichord', 'Pianos & Keys', 'A Flemish harpsichord, on Dussek', 'room'),
+    own('Modelled Clavichord', 'Pianos & Keys', 'A clavichord of about 1740: quiet, and it answers to touch, on Dussek', 'room'),
+    own('Modelled Concert Harp', 'Guitars', 'A concert harp, on Dussek', 'hall'),
+    own('Modelled Celtic Harp', 'Guitars', 'A Celtic lever harp, on Dussek', 'hall'),
+    own('Modelled Vibraphone', 'Mallets & Bells', 'A vibraphone with its motor running, on Dussek', 'room'),
+    own('Modelled Marimba', 'Mallets & Bells', 'A marimba, on Dussek', 'room'),
+    # Aeolus's pipe organ, stops drawn (it has a church of its own: no reverb here)
+    own('Pipe Organ Full', 'Organs', 'The full organ: principals, mixtures and reeds, on Aeolus'),
+    own('Pipe Organ Principals', 'Organs', 'A hymn organ: the principals, 8, 4 and 2 foot, on Aeolus'),
+    own('Pipe Organ Flutes', 'Organs', 'Soft flutes, for a quiet verse, on Aeolus'),
+    own('Pipe Organ Celeste', 'Organs', 'String pipes with a slow celeste shimmer, on Aeolus'),
+    own('Pipe Organ Trumpet', 'Organs', 'The organ trumpet, for a fanfare or a tune, on Aeolus'),
+    # Six Sines' own factory patches (MIT): modern FM
+    own('Six Sines Electric Piano', 'Pianos & Keys', 'A modern FM electric piano, on Six Sines', 'room'),
+    own('Six Sines Organ', 'Organs', 'An FM organ, on Six Sines', 'room'),
+    own('Six Sines Marimba', 'Mallets & Bells', 'A bubbly FM marimba, on Six Sines', 'room'),
+    own('Six Sines Bell Pad', 'Synths', 'Bells that bloom into a pad, on Six Sines', 'hall'),
+    own('Six Sines Pad', 'Synths', 'A wide film-score pad, on Six Sines', 'hall'),
+    own('Six Sines Strings', 'Strings', 'FM strings, on Six Sines', 'hall'),
+    own('Six Sines Bass', 'Bass', 'A classic four-operator FM bass, on Six Sines'),
     # The Yamaha DX7's own voices, the ones heard on a thousand records
     dx7('DX7 Electric Piano', 'Pianos & Keys', 'E.PIANO 1, the DX7 electric piano of the eighties ballad', 'ROM1A Master', 11, 'room'),
     dx7('DX7 Electric Grand', 'Pianos & Keys', 'E.GRAND 1, the DX7 after a Yamaha CP-80', 'ROM3B Keyboard and Plucked', 2, 'room'),
@@ -257,7 +297,7 @@ def spec(exports):
     with open(path, 'w') as f:
         f.write('# StageRig Plugins ready sounds: EngineTest STAGERIG_TEST_EXPORT_SOUND=%s\n' % path)
         for name, _, _, line, _ in SOUNDS:
-            if not line.startswith(('OBXF|', 'ODIN|')):
+            if not line.startswith(('OBXF|', 'ODIN|', 'OWN|')):
                 f.write('%s|%s\n' % (line, out_file(exports, name)))
         f.write('VST3|%s/vst3/OB-Xf.vst3||%s\n' % (PACK, out_file(exports, OBXF_INIT)))
         f.write('VST3|%s/vst3/Odin2.vst3||%s\n' % (PACK, out_file(exports, ODIN_INIT)))
@@ -287,7 +327,7 @@ def write(exports):
         # The export names the plugin by where it was on the building computer; StageRig
         # finds a VST3 by its uniqueId and an LV2 by its URI, so only the bundle's name stays
         # (and nobody's home folder goes into a release)
-        slot['plugin'] = re.sub(r'file="([^"]*/)?([^"/]+\.(vst3|clap))"', r'file="\2"', slot['plugin'])
+        slot['plugin'] = re.sub(r'file="([^"]*/)?([^"/]+\.(vst3|clap)(\|[^"/]*)?)"', r'file="\2"', slot['plugin'])
         slot['plugin'] = re.sub(r'(fileTime|infoUpdateTime)="[0-9a-f]+"', r'\1="0"', slot['plugin'])
         assert os.path.expanduser('~') not in json.dumps(slot), name
         slot['gainDb'] = round(slot.get('gainDb', 0.0) + levels.get(name, 0.0), 1)

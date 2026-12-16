@@ -1,0 +1,16 @@
+{
+ "slot": {
+  "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Ultramaster KR-106\" format=\"VST3\" category=\"Instrument\" manufacturer=\"Kayrock\" version=\"2.5.13\" file=\"Ultramaster KR-106.vst3\" uniqueId=\"bcb5c0b5\" isInstrument=\"1\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"0\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"bcb5c0b5\"/>",
+  "state": "523.VMjLgHf....O+fWarAhckI2bo8la8HRLt.iHfTlai8FYo41Y8HRUTYTK3HxO9.BOVMEUy.Ea0cVZtMEcgQWY9vSRC8Vav8lak4Fc9LCL33xLt3hKt3hKt3hKt3hKt3hKt3hKhkCUpgTT2j1cnUTdOcDRxoVNt3hKt3hKt3hKt3hKt3hKt3hKt3hKPclPEA2SNI1LPsBUpgTT0LjKt3hKtbTSZoWNybWZGgyPt3hKt3hUwY0b4nmZIM0MC4hKt3hKt3hKt3hKt3hKt3hKt3hKt3hKtX1Jt3hKt3hKt3hKt3hKt3hYq3hKt3hKt3hKt3hKt3hKlshKt3hKt3hKt3hKt3hKt3hKt3hKtjyPt3hKt3hKt3hYq3hKt3hKt3hKt3hKt3hKlshKt3hK4LjKt3hKt3hKt3hKt3hKt3hKt3hKy7TS4wzT43hKt3xPD4hKt3BTt3hKlshKt3hK4LjKt3hKt3hKt3hKt3hKtjyPt3hKt3hKt3hctDjKtXlPD4hKtLyS1QTZTsTPt3hKt3hS3gDLR4hKt3hKt3hKt3hKt3hKt3hKt3hKt3FUUMTUDQEdqw1XmE0UYQTQFM1YAAkKAgDUjYWQwHVdAAkKAwjKtLlKt3hKt3hKt3hYRUUSTEETIckVwTjQisVTTgkdEYDOujzPu0Fbu4VYtQmO77hUSQ0LPwVcmklaSQWXzUlO..",
+  "enabled": true,
+  "gainDb": 0.0,
+  "lowKey": 0,
+  "highKey": 127,
+  "midiEffects": [],
+  "effects": [],
+  "stableId": "vst3:bcb5c0b5",
+  "soundName": "Lead I"
+ },
+ "stableId": "vst3:bcb5c0b5",
+ "soundName": "Lead I"
+}

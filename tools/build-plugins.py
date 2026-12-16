@@ -13,7 +13,7 @@ Sounds/ (tools/plugin-sounds.py), the demo setup in Demo/ (tools/make-demo.py),
 CREDITS.txt, and plugins.json (what
 StageRig's download dialog and anyone else can read: each plugin's name,
 version, kind, licence and formats, and in `ids` how StageRig names each of
-its plugins on every computer, "vst3:<hash>" or "lv2:<uri>", so a sound
+its plugins on every computer, "vst3:<hash>", "clap:<id>" or "lv2:<uri>", so a sound
 that uses one can be told it is free in this pack). The zip's line in dist/SHA256SUMS is
 written or replaced.
 
@@ -141,7 +141,9 @@ def unpack(archive, into):
 def licences(p, tree, dest):
     """The licence files the download carries; else the repository's own, at the version shipped."""
     found = [Path(f) for f in glob.glob(str(tree / '**' / '*'), recursive=True)
-             if Path(f).name in LICENCE_NAMES and Path(f).is_file() and '.lv2/' not in f and '.vst3/' not in f]
+             if Path(f).name in LICENCE_NAMES and Path(f).is_file() and '.lv2/' not in f and '.vst3/' not in f
+             and '/instruments/' not in f]
+    found.sort(key=lambda f: len(f.parts))      # the plugin's own before any deeper down (an instrument's, a library's)
     dest.mkdir(parents=True, exist_ok=True)
     for f in found[:3]:
         shutil.copy2(f, dest / f.name)
@@ -192,6 +194,13 @@ def ids_of(root, folder, name):
         found = [dict(id=l.split(' ', 1)[0], name=l.split(' ', 1)[1]) for l in r.stdout.splitlines() if l.startswith('vst3:')]
         if not found:
             sys.exit('%s: no VST3 class found (%s)' % (bundle, r.stderr.strip()[-300:]))
+        return found
+    if folder == 'clap':
+        r = subprocess.run([sys.executable, '-I', str(Path(__file__).with_name('clapids.py')), str(bundle)],
+                           capture_output=True, text=True, timeout=120)
+        found = [dict(id=l.split(' ', 1)[0], name=l.split(' ', 1)[1]) for l in r.stdout.splitlines() if l.startswith('clap:')]
+        if not found:
+            sys.exit('%s: no CLAP plugin found (%s)' % (bundle, r.stderr.strip()[-300:]))
         return found
     return []
 
@@ -259,6 +268,8 @@ def stage():
         for p in (q for q in PLUGINS if q['kind'] == kind):
             lines += ['%s %s' % (p['name'], p['version']), '  ' + p['about'], '  By ' + p['maker'],
                       '  Licence: ' + p['licence'], '  https://github.com/' + p['repo'], '']
+            if p.get('credit'):
+                lines[-1:-1] = ['  ' + l for l in p['credit']]
     lines += dx7_cartridges(root)
     (root / 'CREDITS.txt').write_text('\n'.join(lines))
     # The ready sounds made with these plugins (tools/plugin-sounds.py), in the pack's Sounds folder
@@ -351,7 +362,8 @@ def sources():
                     else:
                         subprocess.run(['git', 'clone', '-q', '--depth', '1', '--recurse-submodules', '--shallow-submodules',
                                         '-b', p['ref'], url, stem], cwd=tmp, check=True)
-                    subprocess.run(['tar', '--exclude=.git', '-czf', str(dest), stem], cwd=tmp, check=True)
+                    subprocess.run(['tar', '--exclude=.git'] + ['--exclude=%s/%s' % (stem, x) for x in p.get('leave_out', [])] +
+                                   ['-czf', str(dest), stem], cwd=tmp, check=True)
         files.append(dest)
     out = DIST / SOURCE_ZIP
     if out.exists():

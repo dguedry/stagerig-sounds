@@ -25,7 +25,7 @@ same on every Linux, whatever its own repositories carry.
 | **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Orchestra.zip) (830 MB) | Violins, Violas, Cellos (bowed and pizzicato), Solo Cello (bowed and pizzicato), Double Bass, Harp, Trumpet, French Horn, Trombone, Tuba, Flute, Oboe, Clarinet, Bassoon, Timpani, and a Mixed Choir (sopranos, altos, tenors and basses singing aah, ooh or oh) |
 | **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Organs-and-Mallets.zip) (310 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Steel Pan, Harmonica, Accordion |
 | **World and Percussion** | [StageRig-World-and-Percussion.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-World-and-Percussion.zip) (340 MB) | A Percussion Kit on the General MIDI percussion keys (tambourine, cowbell, bongos, congas, shakers, claves, triangles and more, to play beside a drum kit), Congas, Bongos, Cajon, Darbuka, Frame Drum, Slit Drum, Gong, Wind Chimes, Kalimba, Mbira, Balafon, Hand Bells, Glass Harp, Folk Harp, Dan Tranh, Psaltery, Strumstick, Ukulele, Banjo, Bagpipe, Recorder, Ocarina, Didgeridoo |
-| **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Plugins.zip) (560 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
+| **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Plugins.zip) (630 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
 
 Each pack also has **ready sounds**: finished programs made from its
 instruments, with a reverb and set to one loudness, so changing from one to
@@ -37,7 +37,7 @@ violas, cellos and basses across the keyboard), *Brass Section*, *Woodwinds*
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
 Plugins pack.
 
-The Plugins pack brings 58 ready sounds of its own, made with its plugins: a
+The Plugins pack brings 88 ready sounds of its own, made with its plugins: a
 *Clavinet*, *Choir Aahs* and *Voice Oohs* (ZynAddSubFX), a *Hammond B3*
 (setBfree), a *Suitcase Electric Piano*, *Synth Choir*, *Warm Pad*, *Synth
 Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *String Machine* and *Soft String Machine* (String Machine), ten picked from OB-Xf's own patches (*OB-X Brass*, *OB-X Strings*, *OB-X Pad* and more), fourteen picked from Odin 2's (*Odin Electric Piano*, *Odin Warm Pad*, *Odin Analog Bass* and more), an
@@ -45,7 +45,13 @@ Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *St
 *DX7 Electric Piano* (E.PIANO 1), *Electric Grand*, *Clavinet*, *Harpsichord*,
 *Organ*, *Bass* (BASS 1), *Synth Bass*, *Brass* (BRASS 1), *Synth Brass*,
 *Strings*, *Flute*, *Harmonica*, *Tubular Bells*, *Bells*, *Marimba*,
-*Vibraphone*, *Glockenspiel*, *Steel Drum*, *Koto* and *Synth Lead*.
+*Vibraphone*, *Glockenspiel*, *Steel Drum*, *Koto* and *Synth Lead*. Ten more
+are the Juno-106's (*Juno Strings*, *Juno Pad*, *Juno Bass*...), on Ultramaster
+KR-106; eight are modelled instruments with no samples in them (*Modelled Grand
+Piano*, *Modelled Clavichord*, *Modelled Celtic Harp*...), on Dussek; five are a
+pipe organ with different stops drawn (*Pipe Organ Full*, *Pipe Organ
+Flutes*...), on Aeolus; and seven are Six Sines' (*Six Sines Electric Piano*,
+*Six Sines Bell Pad*...).
 
 It also brings 35 DX7 cartridges for Dexed (1,120 voices), in `DX7 cartridges/`:
 Yamaha's eight factory ROMs, the twenty-four VRC voice cartridges and
@@ -64,7 +70,7 @@ Each is free software by its own makers, as they release it for Linux,
 unchanged; ZynAddSubFX and Calf, whose makers publish no Linux build, are
 built here from their source, with a small change so they find their sounds
 and pictures beside the plugin (`tools/source-builds/`). One format each
-(VST3, or LV2), so StageRig lists each once. Calf's editor windows need GTK 2,
+(VST3, LV2 or CLAP), so StageRig lists each once. Calf's editor windows need GTK 2,
 which the package recommends.
 
 | Instruments | |
@@ -73,6 +79,10 @@ which the package recommends.
 | **Dexed** | The Yamaha DX7: FM electric pianos, bells, basses |
 | **OB-Xf** | The Oberheim OB-X: analog brass, strings, pads, with its 488 factory patches |
 | **Odin 2** | A big analog-style synthesizer, with its 260 factory presets |
+| **Ultramaster KR-106** | The Roland Juno-6, Juno-60 and Juno-106: pads, strings and basses through that chorus, with the Junos' factory patches |
+| **Six Sines** | A modern FM synthesizer: glassy electric pianos, bells, basses, with 216 factory patches |
+| **Dussek** | Physically modelled pianos, harpsichords, a clavichord, harps and mallets, with no samples |
+| **Aeolus** | A pipe organ: three manuals, pedals and 54 stops to pull |
 | **Monique** | A monophonic synthesizer for leads and basses |
 | **RipplerX** | Physically modelled marimbas, bells, plucked and struck sounds |
 | **JC303** | The Roland TB-303 acid bass |
@@ -104,7 +114,7 @@ so the pack carries the banks in `Plugin data/` and installing links them
 there, unless that place is taken already.
 
 The pack's `CREDITS.txt` says who made each and under which licence (GPL,
-LGPL or MIT); `licences/` holds the texts, and **StageRig-Plugins-Source.zip**
+LGPL, AGPL or MIT); `licences/` holds the texts, and **StageRig-Plugins-Source.zip**
 in each release holds the source of every plugin at the version shipped.
 
 ## Installing

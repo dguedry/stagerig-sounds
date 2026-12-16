@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""The ready sounds on Ultramaster KR-106, Dussek, Aeolus and Six Sines, made
+without StageRig: writes their exports into tools/plugin-sound-exports, where
+plugin-sounds.py takes them from (its OWN| sounds).
+
+    xvfb-run -a python3 tools/offline-sounds.py <six-sines source folder> <kr106 source folder> [<wav folder>]
+
+It needs pedalboard, numpy and soundfile (pip), and the pack staged once
+(tools/build-plugins.py). Each VST3 is loaded, given its sound (a program of
+the KR-106's, Dussek's instrument, Aeolus's stops), and its state kept as a
+JUCE host keeps it, which is how StageRig does. Six Sines is a CLAP whose
+state is its patch file, so its patches are taken as they are, from its
+source. With a wav folder, each VST3 sound is also played there, the chord
+EngineTest's level probe plays, and "LEVEL <dB> <file>" printed for
+plugin-sounds.py --level (before the reverb)."""
+
+import importlib.util, json, math, os, re, struct, subprocess, sys, time
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parent
+PACK = TOOLS.parent / 'build' / 'plugins' / 'StageRig Plugins'
+EXPORTS = TOOLS / 'plugin-sound-exports'
+spec = importlib.util.spec_from_file_location('plugin_sounds', TOOLS / 'plugin-sounds.py')
+ps = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ps)
+
+KR106 = {'Juno Strings': 'B11 Strings', 'Juno Moving Strings': 'A15 Moving Strings', 'Juno Pad': 'A68 Synth Pad',
+         'Juno Choir': 'A17 Choir', 'Juno Brass': 'A11 Brass', 'Juno Electric Piano': 'A27 E Piano I',
+         'Juno Clavinet': 'A62 Clav.', 'Juno Organ': 'A21 Organ I', 'Juno Bass': 'A48 Synth Bass I', 'Juno Lead': 'A51 Lead I'}
+DUSSEK = {'Modelled Grand Piano': ('grand_a', 'Grand A'), 'Modelled Upright Piano': ('upright_a', 'Upright A'),
+          'Modelled Harpsichord': ('flemish', 'Harpsichord B'), 'Modelled Clavichord': ('clavichord', 'Clavichord'),
+          'Modelled Concert Harp': ('harp', 'Harp A'), 'Modelled Celtic Harp': ('leverharp', 'Harp B'),
+          'Modelled Vibraphone': ('vibraphone', 'Vibraphone'), 'Modelled Marimba': ('marimba', 'Marimba')}
+MASTER = 0.2        # the KR-106's master volume
+# (division, stop) as Aeolus names them; divisions 0-3 are Manual III, II, I and Pedal
+AEOLUS = {'Pipe Organ Full': [(2, 'Double Open Diapason\n16'), (2, 'Open Diapason\n8'), (2, 'Principal\n4'), (2, 'Twelfth\n2 2/3'),
+                              (2, 'Fifteenth\n2'), (2, 'Mixture\nIII'), (2, 'Trumpet\n8'), (1, 'Open Diapason\n8'), (1, 'Principal\n4')],
+          'Pipe Organ Principals': [(2, 'Open Diapason\n8'), (2, 'Principal\n4'), (2, 'Fifteenth\n2')],
+          'Pipe Organ Flutes': [(0, 'Stopt Diapason\n8'), (0, 'Flute Dolce\n4')],
+          'Pipe Organ Celeste': [(0, 'Suabile\n8'), (0, 'Celeste\n8'), (0, 'Violin\n8')],
+          'Pipe Organ Trumpet': [(2, 'Trumpet\n8'), (2, 'Open Diapason\n8')]}
+SIX_SINES = {'Six Sines Electric Piano': 'Keys/EP 4', 'Six Sines Organ': 'Keys/Organ', 'Six Sines Marimba': 'Mallets/Bubblegum Marimba',
+             'Six Sines Bell Pad': 'Bells/Bell Pad', 'Six Sines Pad': 'Pads/OST Pad', 'Six Sines Strings': 'Strings/Familiar Strings',
+             'Six Sines Bass': 'Bass/Classic 4op Bass'}
+
+
+def jhash(t):           # JUCE String::hashCode
+    r = 0
+    for ch in t: r = (31 * r + ord(ch)) & 0xffffffff
+    return '%x' % r
+
+
+def description(name, fmt, maker, version, file, uid):
+    return ('<?xml version="1.0" encoding="UTF-8"?> <PLUGIN name="%s" format="%s" category="Instrument" manufacturer="%s" version="%s" '
+            'file="%s" uniqueId="%s" isInstrument="1" fileTime="0" infoUpdateTime="0" numInputs="0" numOutputs="2" isShell="0" '
+            'hasARAExtension="0" uid="%s"/>' % (name, fmt, maker, version, file, uid, uid))
+
+
+def export(name, plugin, stable, state, sound):
+    slot = {'plugin': plugin, 'state': ps.b64_encode(state), 'enabled': True, 'gainDb': 0.0, 'lowKey': 0, 'highKey': 127,
+            'midiEffects': [], 'effects': [], 'stableId': stable, 'soundName': sound}
+    (EXPORTS / (name + '.json')).write_text(json.dumps({'slot': slot, 'stableId': stable, 'soundName': sound}, indent=1))
+
+
+def vst3(bundle, maker, version):
+    from pedalboard import load_plugin
+    out = subprocess.run([sys.executable, '-I', str(TOOLS / 'vst3ids.py'), str(PACK / 'vst3' / bundle)], capture_output=True, text=True)
+    stable, name = next(l for l in out.stdout.splitlines() if l.startswith('vst3:')).split(' ', 1)
+    return (load_plugin(str(PACK / 'vst3' / bundle), initialization_timeout=0.5),
+            description(name, 'VST3', maker, version, bundle, stable[5:]), stable)
+
+
+def component(state):
+    outer, _ = ps.xml_chunk(state)
+    return ps.b64_decode(re.search(r'<IComponent>([^<]*)</IComponent>', outer).group(1))
+
+
+def with_component(state, data):
+    """The state with `data` as the plugin's own part; its window's part goes, so the plugin sets that from this."""
+    outer, rest = ps.xml_chunk(state)
+    outer = re.sub(r'<IEditController>[^<]*</IEditController>', '', outer)
+    return ps.to_chunk(re.sub(r'<IComponent>[^<]*</IComponent>', lambda m: '<IComponent>' + ps.b64_encode(data) + '</IComponent>', outer), rest)
+
+
+def kr106_patches(source):
+    """The Juno-106 bank of the KR-106's KR106_Presets_JUCE.h: its numbers in the plugin's parameter order."""
+    text = (source / 'Source' / 'KR106_Presets_JUCE.h').read_text()
+    found = re.findall(r'\{"([^"]+)", \{([-0-9, ]+)\}\}', text)
+    assert len(found) == 256
+    return {name: [int(v) for v in values.split(',')] for name, values in found[128:]}
+
+
+def kr106_state(c, values):
+    """The KR-106's state with a patch in it, as its setCurrentProgram puts it there: a
+    count, then each parameter as a float. A slider's 0-127 is 0-1; a switch is its number."""
+    count, = struct.unpack_from('<i', c)
+    now = list(struct.unpack_from('<%df' % count, c, 4))
+    for i in list(range(3, 20)) + list(range(23, 29)) + list(range(32, 36)):   # what a patch sets: not the bender, arpeggio, hold or volume
+        now[i] = float(values[i]) if i == 9 or i >= 23 else values[i] / 127
+    t = values[5] / 127                     # vibrato depth: where the slider stands for that number (its dcoLfoDepth106_inverseTaper)
+    now[5] = t if t in (0, 1) else (5 * t - 1 + math.sqrt((1 - 5 * t) ** 2 + 20 * t * t)) / (10 * t)
+    now[6] = min(1.0, values[6] / 105)      # the Juno-106's pulse width stops at 105
+    now[29] = float(values[29])             # the octave switch
+    now[44] = MASTER                        # it is very loud as it comes
+    return c[:4] + struct.pack('<%df' % count, *now) + c[4 + 4 * count:]
+
+
+def play(p, name, folder):
+    import numpy as np, soundfile
+    from mido import Message
+    for _ in range(4):          # Dussek builds an instrument in the background and takes it as it plays
+        p([], duration=0.3, sample_rate=48000)
+        time.sleep(0.5)
+    keys = (48, 60, 64, 67)
+    a = p([Message('note_on', note=n, velocity=90, time=0.0) for n in keys] + [Message('note_off', note=n, time=3.0) for n in keys],
+          duration=5, sample_rate=48000, buffer_size=256)
+    power = (a ** 2).mean(axis=0)
+    total = np.concatenate([[0.0], np.cumsum(power[:int(1.5 * 48000)])])
+    w = int(0.4 * 48000)
+    best = (total[w:] - total[:-w]).max() / w
+    soundfile.write(os.path.join(folder, name + '.wav'), a.T, 48000, subtype='FLOAT')
+    say(name, best)
+
+
+def say(name, power):
+    print('LEVEL %.1f %s' % (10 * math.log10(power + 1e-20), PACK / 'Sounds' / (name + '.stagerig-sound')), flush=True)
+
+
+def main():
+    six = Path(sys.argv[1]) / 'resources' / 'factory_patches'
+    patches = kr106_patches(Path(sys.argv[2]))
+    folder = sys.argv[3] if len(sys.argv) > 3 else None
+
+    p, plugin, stable = vst3('Ultramaster KR-106.vst3', 'Kayrock', '2.5.13')
+    start = p.raw_state
+    for name, program in KR106.items():
+        state = with_component(start, kr106_state(component(start), patches[program]))
+        p.raw_state = state
+        export(name, plugin, stable, state, program[4:])
+        if folder: play(p, name, folder)
+
+    p, plugin, stable = vst3('dussek.vst3', 'Christian Friedrich Coors', '0.5.0')
+    start = p.raw_state
+    for name, (folder_name, label) in DUSSEK.items():
+        assert (PACK / 'vst3/dussek.vst3/Contents/Resources/instruments' / folder_name).is_dir(), folder_name
+        c = component(start)
+        assert c.count(b'\xfeinstrument\xfegrand_a\xfe') + c.count(b'\0instrument\0grand_a\0') == 1
+        c = c.replace(b'\0instrument\0grand_a\0', b'\0instrument\0' + folder_name.encode() + b'\0').replace(
+            b'\xfeinstrument\xfegrand_a\xfe', b'\xfeinstrument\xfe' + folder_name.encode() + b'\xfe')
+        state = with_component(start, c)
+        p.raw_state = state
+        export(name, plugin, stable, state, label)
+        if folder: play(p, name, folder)
+
+    p, plugin, stable = vst3('Aeolus.vst3', 'Arthur Benilov', '0.3.0')
+    start = p.raw_state
+    for name, stops in AEOLUS.items():
+        c = component(start)
+        end = c.index(b'\0')
+        organ = json.loads(c[:end])
+        for division, stop in stops:
+            next(s for s in organ['divisions'][division]['stops'] if s['name'] == stop)['enabled'] = True
+        next(v for v in organ['parameters'] if v['id'] == 'volume')['value'] = 0.2     # as loud as the rest, whatever is drawn
+        state = with_component(start, json.dumps(organ).encode() + c[end:])
+        p.raw_state = state
+        export(name, plugin, stable, state, name)
+        if folder: play(p, name, folder)
+
+    clap = 'org.baconpaul.six-sines'
+    plugin = description('Six Sines', 'CLAP', 'BaconPaul', '1.2.1', 'Six Sines.clap|' + clap, jhash(clap))
+    for name, patch in SIX_SINES.items():
+        export(name, plugin, 'clap:' + clap, (six / (patch + '.sxsnp')).read_bytes(), patch.split('/')[1])
+    sys.stdout.flush()
+    os._exit(0)         # some of these do not like being closed
+
+
+if __name__ == '__main__':
+    main()

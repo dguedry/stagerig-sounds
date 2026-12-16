@@ -7,7 +7,8 @@ puts the source of each, at the version below, beside the pack in a release.
 
 One format per plugin, so StageRig lists each plugin once: VST3 for the ones
 made with JUCE, LV2 for the rest (and for Dragonfly, whose LV2 the ready sounds
-name). `take` is (path in the download, folder in the pack); a path may be a
+name); VST3 for Dussek, which finds its instruments inside that bundle, and
+CLAP for Six Sines, the one format that tells StageRig what its patches are. `take` is (path in the download, folder in the pack); a path may be a
 glob. Linux x86_64 only, for now.
 
 A version changes here, with its sha256: build-plugins.py refuses a download
@@ -113,6 +114,47 @@ PLUGINS = [
          sha256='10c74d47d586929a74c092b0caa5234811d33267e47737272dbd093026035afc',
          take=[('x42-gmsynth/gmsynth.lv2', 'lv2')],
          repo='x42/gmsynth.lv2', ref='v0.6.4'),
+
+    dict(key='kr106', name='Ultramaster KR-106', version='2.5.13', maker='Kayrock Screenprinting, after the Ultramaster Group\'s KR-106', licence='GPL-3.0',
+         kind='instrument', about='The Roland Juno-6, Juno-60 and Juno-106: warm pads, strings and basses through that chorus, with the Junos\' factory patches',
+         url=GH + 'kayrockscreenprinting/ultramaster_kr106/releases/download/v2.5.13/KR106-Linux.zip',
+         file='KR106-Linux-2.5.13.zip',
+         sha256='a594943be8b98dc14a762203e92f4ca0e2703429fbab03cc9a1dc9790264ef64',
+         take=[('Ultramaster KR-106.vst3', 'vst3')],
+         repo='kayrockscreenprinting/ultramaster_kr106', ref='v2.5.13',
+         credit=['Its factory patches are the Juno-60\'s and Juno-106\'s own, by Roland Corporation,',
+                 'as the plugin carries them. Roland and Juno are trademarks of Roland Corporation.',
+                 'On request of a rights holder it is removed.']),
+    dict(key='dussek', name='Dussek', version='0.5.0', maker='Christian Friedrich Coors', licence='AGPL-3.0-or-later (instruments CC BY 4.0, Upright C CC BY-SA 4.0)',
+         kind='instrument', about='Physically modelled pianos, harpsichords, a clavichord, harps and mallets: no samples, so it loads at once',
+         url=GH + 'ccoors/dussek/releases/download/v0.5.0/dussek-0.5.0-linux.tar.gz',
+         sha256='12d09ac1d78012b5502e4ab3344f7ff8f8499be706cfd76a6e396053c51c1632',
+         take=[('dussek-0.5.0-linux/dussek.vst3', 'vst3'),
+               ('dussek-0.5.0-linux/THIRD-PARTY-NOTICES.txt', 'licences/dussek/THIRD-PARTY-NOTICES.txt')] +
+              # Dussek looks for its instruments in its bundle's Resources. Not the brass
+              # ones: they are for Weidinger, a second plugin its maker calls a preview
+              [('dussek-0.5.0-linux/instruments/' + i, 'vst3/dussek.vst3/Contents/Resources/instruments/' + i) for i in
+               '''balafon bells chimes clavichord crotales dantranh flemish french glockenspiel glockenspiel_b
+                  grand_a grand_b grand_c grand_d grand_e grand_f grand_g grand_h grand_i guitar handchimes harp
+                  harpsichord harpsichord_e harpsichord_f italian kalimba leverharp marimba mavembe mbira nyunga
+                  psaltery strumstick tongue_drum upright_a upright_b upright_c upright_d vibraphone xylophone'''.split()],
+         repo='ccoors/dussek', ref='v0.5.0',
+         credit=['Each instrument was measured from freely licensed recordings of a real one; who made',
+                 'them is in LICENSE.md in its folder, in dussek.vst3/Contents/Resources/instruments.']),
+    dict(key='aeolus', name='Aeolus', version='0.3.0', maker='Arthur Benilov, after Aeolus by Fons Adriaensen', licence='GPL-3.0',
+         kind='instrument', about='A pipe organ with three manuals, pedals and 54 stops to pull, in a church of its own',
+         url=GH + 'Archie3d/aeolus_plugin/releases/download/v0.3.0/Aeolus-vst3-linux-0.3.0.zip',
+         sha256='1746f87c18d705c42e9a878467d436f97e007b4312bae92910cf0da91e262670',
+         take=[('Aeolus.vst3', 'vst3')],
+         repo='Archie3d/aeolus_plugin', ref='v0.3.0',
+         leave_out=['asiosdk_2.3.3_2019-06-14']),     # Steinberg's, for Windows: not part of this build
+    dict(key='six-sines', name='Six Sines', version='1.2.1', maker='Paul Walker (baconpaul), with factory patches by Kinsey Dulcet and others', licence='MIT (the Linux build GPL-3.0)',
+         kind='instrument', about='A modern FM synthesizer: glassy electric pianos, bells, basses and pads, with its 216 factory patches',
+         url=GH + 'baconpaul/six-sines/releases/download/v1.2.1/six-sines-Linux-2026-07-20-18ecb36.zip',
+         sha256='9b5353eebfec3e462c80ed8c0f53c965e6262bb38537518159cce71de7eace41',
+         take=[('six-sines_assets/Six Sines.clap', 'clap'), ('six-sines_assets/LICENSE_GPL3', 'licences/six-sines/LICENSE_GPL3')],
+         repo='baconpaul/six-sines', ref='v1.2.1',
+         source=GH + 'baconpaul/six-sines/releases/download/v1.2.1/six-sines-source-18ecb36.tar.gz'),
 
     # Built here from source (tools/source-builds/<key>.sh, in an Ubuntu 22.04
     # container, after <key>.patch): their makers publish no Linux build, and
