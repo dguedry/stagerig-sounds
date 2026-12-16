@@ -224,8 +224,9 @@ stops.
 
 `tools/make-sounds.py` then writes the ready sounds (`tools/sounds.py` says
 what is in each) into each pack's `Sounds` folder. To set their levels,
-StageRig's EngineTest plays every one the same way
-(`STAGERIG_TEST_LEVELS=<build folder>`) and prints how loud it is;
+StageRig's EngineTest plays every one note by note over its keys
+(`STAGERIG_TEST_LEVELS=<build folder> STAGERIG_TEST_LEVELS_MATCH=1`) and
+prints how far each is from the rest, as the ear hears it;
 `make-sounds.py --level` turns each to the same loudness and keeps the
 change in `tools/levels.json`.
 

@@ -17,17 +17,16 @@ OB-Xf's and Odin 2's patch files are put into an export of the plugin as it star
 (see StageRig's Tests/EngineTest.cpp). The ones marked OWN| are not exported:
 tools/offline-sounds.py writes them without StageRig. Run it with LV2_PATH set to the pack's
 lv2 folder. Levels are kept in levels.json with the sampled sounds', and found
-the same way: EngineTest with STAGERIG_TEST_LEVELS=build/plugins.
+the same way (levels.py).
 """
 import json, os, re, struct, sys
 from xml.sax.saxutils import quoteattr
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sounds import REVERBS
+import levels as lv
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACK = os.path.join(TOP, 'build', 'plugins', 'StageRig Plugins')
-LEVELS = os.path.join(TOP, 'tools', 'levels.json')
-TARGET = -24.0
 EXT = '.stagerig-sound'
 SURGE = PACK + '/SurgeXTData/patches_factory/'
 ZYN = 'LV2|http://zynaddsubfx.sourceforge.net'
@@ -309,15 +308,8 @@ def reverb(kind):
 
 
 def write(exports):
-    levels = json.load(open(LEVELS)) if os.path.exists(LEVELS) else {}
-    if '--level' in sys.argv:
-        for line in open(sys.argv[sys.argv.index('--level') + 1], errors='replace'):
-            if line.startswith('LEVEL '):
-                _, db, path = line.rstrip('\n').split(' ', 2)
-                name = os.path.basename(path)[:-len(EXT)]
-                if '/StageRig Plugins/Sounds/' in path and float(db) > -150:
-                    levels[name] = round(max(-12.0, min(12.0, levels.get(name, 0.0) + TARGET - float(db))), 1)
-        json.dump(levels, open(LEVELS, 'w'), indent=1, sort_keys=True)
+    levels = (lv.take(sys.argv[sys.argv.index('--level') + 1], lambda path: '/StageRig Plugins/Sounds/' in path)
+              if '--level' in sys.argv else lv.read())
     here = os.path.join(PACK, 'Sounds')
     os.makedirs(here, exist_ok=True)
     for name, kind, about, line, rev in SOUNDS:
@@ -330,7 +322,7 @@ def write(exports):
         slot['plugin'] = re.sub(r'file="([^"]*/)?([^"/]+\.(vst3|clap)(\|[^"/]*)?)"', r'file="\2"', slot['plugin'])
         slot['plugin'] = re.sub(r'(fileTime|infoUpdateTime)="[0-9a-f]+"', r'\1="0"', slot['plugin'])
         assert os.path.expanduser('~') not in json.dumps(slot), name
-        slot['gainDb'] = round(slot.get('gainDb', 0.0) + levels.get(name, 0.0), 1)
+        lv.turn([slot], levels.get(name, 0.0))
         program = {'name': name, 'slots': [slot], 'effects': [reverb(rev)] if rev else [], 'mappings': []}
         sound = {'stagerigSound': 1, 'name': name, 'kind': kind, 'about': about, 'program': program}
         with open(os.path.join(here, name + EXT), 'w') as f:
