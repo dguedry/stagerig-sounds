@@ -4,7 +4,7 @@ A program is (file in the library, the name StageRig shows, trim[, keys]). The n
 what a player reads, and StageRig sorts it into a kind by its words ("Piano",
 "Organ", "Bass"); "Name - Style" groups styles under one instrument. trim=True
 skips the silence some samples start with (added as offset=, the audio is
-untouched). keys moves notes: {old key: new key}."""
+untouched); 'even' and 'even short' (for short notes) also set each note's level, start and tuning (even.py). keys moves notes: {old key: new key}."""
 
 LIBS = '~/WIP/stagerig-sounds/libraries'
 VCSL = '~/Downloads/VCSL-1.2.2-RC'
@@ -152,7 +152,15 @@ PACKS = [
         ('Trumpet - Slurred.sfz', 'Trumpet - Slurred', False), ('FHornSus.sfz', 'French Horn', True),
         ('TromboneSus.sfz', 'Trombone', True), ('TubaSus.sfz', 'Tuba', True), ('FluteSusVib.sfz', 'Flute', True),
         ('OboeSusVib.sfz', 'Oboe', True), ('ClarinetSus.sfz', 'Clarinet', True), ('BassoonSus.sfz', 'Bassoon', True),
-        ('Timpani.sfz', 'Timpani', False)]),
+        ('Timpani.sfz', 'Timpani', False),
+        ('SViolinVib.sfz', 'Solo Violin', 'even'), ('PiccoloSus.sfz', 'Piccolo', 'even'),
+        ('TrumpetStac.sfz', 'Trumpet - Short', 'even short'), ('FHornStac.sfz', 'French Horn - Short', 'even short'),
+        ('TromboneStac.sfz', 'Trombone - Short', 'even short'), ('TubaStac.sfz', 'Tuba - Short', 'even short'),
+        ('ViolinEnsSpic.sfz', 'Violins - Short', 'even short'), ('ViolaEnsSpic.sfz', 'Violas - Short', 'even short'),
+        ('CelloEnsSpic.sfz', 'Cellos - Short', 'even short'), ('ContrabassSpic.sfz', 'Double Bass - Short', 'even short'),
+        ('ViolinEnsTrem.sfz', 'Violins - Tremolo', 'even'), ('ViolaEnsTrem.sfz', 'Violas - Tremolo', 'even'),
+        ('CelloEnsTrem.sfz', 'Cellos - Tremolo', 'even'),
+        ('TrumpetHarmonMuteSus.sfz', 'Trumpet - Harmon Mute', 'even'), ('TrumpetStraightMuteSus.sfz', 'Trumpet - Straight Mute', 'even')]),
     ('bigcat', L + 'bigcat-cello/x', 'Karoryfer x bigcat cello', [
         ('Programs/01- Bowed (velocity layer).sfz', 'Solo Cello', False),
         ('Programs/03- Plucked.sfz', 'Solo Cello - Pizzicato', False)]),
@@ -169,7 +177,8 @@ PACKS = [
         ('Idiophones/Struck Idiophones/Xylophone - Medium Mallets.sfz', 'Xylophone', True),
         ('Idiophones/Struck Idiophones/Glockenspiel.sfz', 'Glockenspiel', True),
         ('Idiophones/Struck Idiophones/Tubular Bells 1.sfz', 'Tubular Bells', True),
-        ('Aerophones/Free Aerophones/Harmonica-Hohner-Special20-F - Normal.sfz', 'Harmonica', True)]),
+        ('Aerophones/Free Aerophones/Harmonica-Hohner-Special20-F - Normal.sfz', 'Harmonica', True),
+        ('Aerophones/Free Aerophones/Harmonica-Hohner-Special20-C - Normal.sfz', 'Harmonica - In C', 'even')]),
     ('steeldrum', L + 'steeldrum/x/jlearman.SteelDrum-main', 'jSteelDrum', [('jSteelDrum.sfz', 'Steel Pan', False)]),
     ('accordion', L + 'button-accordion/x/Button Accordion HN SFZ+FLAC-20240329', 'Button Accordion HN', [
         ('PRESET Button Accordion HN tuned.sfz', 'Accordion', False)]),

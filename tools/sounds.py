@@ -52,6 +52,7 @@ RENORGAN = VCSL + 'Aerophones/Edge-blown Aerophones/Renaissance Organ.sfz'
 HARPSI = VCSL + 'Chordophones/Zithers/Harpsichord.sfz'
 M = lambda n: VCSL + 'Idiophones/Struck Idiophones/' + n + '.sfz'
 HARMONICA = VCSL + 'Aerophones/Free Aerophones/Harmonica.sfz'
+HARMONICA_C = VCSL + 'Aerophones/Free Aerophones/Harmonica - In C.sfz'
 ACCORDION = OM + '/Button Accordion HN/Accordion.sfz'
 
 CHOIR = lambda v: ORCH + '/epic-choir/Mixed Choir - ' + v + '.sfz'
@@ -117,6 +118,12 @@ SOUNDS = [
     (ORCH, 'Cellos', 'Strings', 'A cello section', *one(V('Cellos'), 'hall')),
     (ORCH, 'Pizzicato Strings', 'Strings', 'Plucked violins and cellos',
      [(V('Violins - Pizzicato'), 55, 127, 0.0), (V('Cellos - Pizzicato'), 0, 62, 0.0)], 'hall'),
+    (ORCH, 'Short Strings', 'Strings', 'The string section in short, bouncing notes, for stabs and rhythms',
+     [(V('Violins - Short'), 55, 127, 0.0), (V('Violas - Short'), 48, 76, -1.5), (V('Cellos - Short'), 0, 62, 4.4),
+      (V('Double Bass - Short'), 0, 47, 3.6)], 'hall'),
+    (ORCH, 'Tremolo Strings', 'Strings', 'Violins, violas and cellos trembling, for tension and big endings',
+     [(V('Violins - Tremolo'), 55, 127, 5.7), (V('Violas - Tremolo'), 48, 76, -0.6), (V('Cellos - Tremolo'), 0, 62, 0.0)], 'hall'),
+    (ORCH, 'Solo Violin', 'Strings', 'One violin, with vibrato', *one(V('Solo Violin'), 'hall')),
     (ORCH, 'Harp', 'Strings', 'A concert harp', *one(V('Harp'), 'hall')),
     (ORCH, 'Solo Cello', 'Strings', 'One cello, close and expressive', *one(CELLO, 'hall')),
     (ORCH, 'Solo Cello Pizzicato', 'Strings', 'One cello, plucked', *one(CELLO_PIZZ, 'room')),
@@ -125,12 +132,18 @@ SOUNDS = [
     (ORCH, 'Brass Section', 'Brass', 'Trumpet, horn, trombone and tuba across the keyboard',
      [(V('Trumpet'), 58, 127, 0.0), (V('French Horn'), 46, 79, -2.0), (V('Trombone'), 36, 65, 0.0),
       (V('Tuba'), 0, 47, -2.0)], 'hall'),
+    (ORCH, 'Short Brass', 'Brass', 'Trumpet, horn, trombone and tuba in short, punched notes',
+     [(V('Trumpet - Short'), 58, 127, 6.6), (V('French Horn - Short'), 46, 79, -2.0), (V('Trombone - Short'), 36, 65, 6.6),
+      (V('Tuba - Short'), 0, 47, 5.2)], 'hall'),
+    (ORCH, 'Harmon Mute Trumpet', 'Brass', 'A trumpet with the soft, close mute of a jazz ballad', *one(V('Trumpet - Harmon Mute'), 'plate')),
+    (ORCH, 'Straight Mute Trumpet', 'Brass', 'A trumpet with the bright, biting mute of a big band', *one(V('Trumpet - Straight Mute'), 'plate')),
     (ORCH, 'French Horn', 'Brass', 'A French horn', *one(V('French Horn'), 'hall')),
     (ORCH, 'Trumpet', 'Brass', 'A trumpet', *one(V('Trumpet'), 'hall')),
     (ORCH, 'Woodwinds', 'Woodwinds', 'Flute, oboe, clarinet and bassoon across the keyboard',
      [(V('Flute'), 67, 127, 0.0), (V('Oboe'), 58, 81, -2.0), (V('Clarinet'), 48, 72, -2.0),
       (V('Bassoon'), 0, 55, 0.0)], 'hall'),
     (ORCH, 'Flute', 'Woodwinds', 'A concert flute', *one(V('Flute'), 'hall')),
+    (ORCH, 'Piccolo', 'Woodwinds', 'A piccolo', *one(V('Piccolo'), 'hall')),
     (ORCH, 'Clarinet', 'Woodwinds', 'A clarinet', *one(V('Clarinet'), 'hall')),
     (ORCH, 'Timpani', 'Drums & Percussion', 'Orchestral timpani', *one(V('Timpani'), 'hall')),
     (ORCH, 'Mixed Choir', 'Voices', 'Sopranos, altos, tenors and basses singing "aah" together (hold the mod wheel up for full voice)',
@@ -150,6 +163,7 @@ SOUNDS = [
     (OM, 'Steel Pan', 'Mallets & Bells', 'A hand-made Trinidad steel drum (it plays from middle C up two octaves)', *one(STEELDRUM, 'room')),
     (OM, 'Accordion', 'Woodwinds', 'A button accordion', *one(ACCORDION, 'room')),
     (OM, 'Harmonica', 'Woodwinds', 'A Hohner harmonica in F', *one(HARMONICA, 'room')),
+    (OM, 'Harmonica in C', 'Woodwinds', 'A Hohner harmonica in C', *one(HARMONICA_C, 'room')),
     # World and percussion
     (WP, 'Percussion Kit', 'Drums & Percussion',
      'Tambourine, cowbell, bongos, congas, shakers, claves, triangles and more, on the General MIDI percussion keys, to play beside any drum kit',

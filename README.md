@@ -1,7 +1,7 @@
 # StageRig Sounds
 
 Free sampled instruments for [StageRig](https://stagerig.org), chosen and
-tested for playing live: 87 instruments in seven packs, from a concert grand to
+tested for playing live: 103 instruments in seven packs, from a concert grand to
 a drum kit, a choir and a bagpipe. Every one is free to use in your music, on stage and in
 recordings, with nothing to pay and nobody to ask.
 
@@ -22,16 +22,16 @@ same on every Linux, whatever its own repositories carry.
 | **Electric Pianos** | [StageRig-Electric-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Electric-Pianos.zip) (120 MB) | Rhodes (and with vibrato), Wurlitzer, CP-80 electric grand, Pianet, FM electric piano |
 | **Band** | [StageRig-Band.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Band.zip) (1.4 GB) | Electric Bass, Upright Bass (plucked and bowed), Jazz Upright Bass (and bowed), Electric Guitar, Jazz Guitar, Acoustic Guitar, Nylon Guitar, Soprano, Alto, Tenor and Baritone Sax |
 | **Drums** | [StageRig-Drums.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Drums.zip) (1.8 GB) | Rock Drum Kit, Studio Drum Kit, Session Drum Kit, Brush Drum Kit, all on the General MIDI drum keys (kick on key 36, snare on 38), so drum pads and drum patterns play them |
-| **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Orchestra.zip) (830 MB) | Violins, Violas, Cellos (bowed and pizzicato), Solo Cello (bowed and pizzicato), Double Bass, Harp, Trumpet (and a slurring one, up to C7, for solos and lip trills), French Horn, Trombone, Tuba, Flute, Oboe, Clarinet, Bassoon, Timpani, and a Mixed Choir (sopranos, altos, tenors and basses singing aah, ooh or oh) |
-| **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Organs-and-Mallets.zip) (310 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Steel Pan, Harmonica, Accordion |
+| **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Orchestra.zip) (1.1 GB) | Violins and Cellos (bowed, pizzicato, short, tremolo), Violas (bowed, short, tremolo), Double Bass (bowed, short), Solo Violin, Solo Cello (bowed and pizzicato), Harp, Trumpet (and a slurring one, up to C7, for solos and lip trills; with a harmon or a straight mute), French Horn, Trombone, Tuba (all four brass in short notes too), Flute, Piccolo, Oboe, Clarinet, Bassoon, Timpani, and a Mixed Choir (sopranos, altos, tenors and basses singing aah, ooh or oh) |
+| **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Organs-and-Mallets.zip) (320 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Steel Pan, Harmonica (in F and in C), Accordion |
 | **World and Percussion** | [StageRig-World-and-Percussion.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-World-and-Percussion.zip) (340 MB) | A Percussion Kit on the General MIDI percussion keys (tambourine, cowbell, bongos, congas, shakers, claves, triangles and more, to play beside a drum kit), Congas, Bongos, Cajon, Darbuka, Frame Drum, Slit Drum, Gong, Wind Chimes, Kalimba, Mbira, Balafon, Hand Bells, Glass Harp, Folk Harp, Dan Tranh, Psaltery, Strumstick, Ukulele, Banjo, Bagpipe, Recorder, Ocarina, Didgeridoo |
 | **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Plugins.zip) (646 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
 
 Each pack also has **ready sounds**: finished programs made from its
 instruments, with a reverb and set to one loudness, so changing from one to
-the next does not jump in level -- 88 in all, among them *Concert Grand*, *Yamaha Grand*, *Brush Drums*,
+the next does not jump in level -- 96 in all, among them *Concert Grand*, *Yamaha Grand*, *Brush Drums*,
 *Piano and Strings*, *Rhodes with Bass Split*, *String Section* (violins,
-violas, cellos and basses across the keyboard), *Brass Section*, *Woodwinds*
+violas, cellos and basses across the keyboard), *Brass Section*, *Short Strings*, *Short Brass*, *Solo Violin*, *Woodwinds*,
 *Church Organ*, *Mixed Choir*, *Choir and Strings*, *Percussion Kit*, *Drums and Percussion*
 (the studio kit with the hand percussion above it), *Ukulele*, *Banjo* and *Bagpipe*. In StageRig 0.1.106 or later they are under **+ Add
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the

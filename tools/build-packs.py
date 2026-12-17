@@ -13,6 +13,7 @@ regions and samples as the original, or the build stops.
 import os, re, sys, shutil, subprocess, codecs, wave
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from packs import PACKS, CREDITS, TO_FLAC, NOTES, ADD
+from even import even
 
 CHECK, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 ONLY = sys.argv[3:]
@@ -128,6 +129,8 @@ def build(name, libs):
     top = os.path.join(OUT, name)
     if os.path.exists(top): shutil.rmtree(top)
     credits, listing = [], []
+    added = [key for key, _, _, ps in libs if any(p[0] in ADD.get(key, {}) for p in ps)]     # libraries with a program of ours in this pack
+    evened = [p[1] for _, _, _, ps in libs for p in ps if p[2] in ('even', 'even short')]
     for key, root, folder, programs in libs:
         root = os.path.realpath(os.path.expanduser(root))
         for rel, text in ADD.get(key, {}).items():
@@ -170,7 +173,8 @@ def build(name, libs):
             src, old = os.path.join(root, rel), os.path.join(dst, rel)
             new = os.path.join(os.path.dirname(old), show + '.sfz')
             os.rename(old, new)
-            t = trim(new) if do_trim else 0
+            t = trim(new) if do_trim is True else 0
+            if do_trim in ('even', 'even short'): print('  evened by up to %.0f dB:' % even(new, do_trim == 'even short'), show)
             if keys: remap(new, keys[0])
             a, b = check(src), check(new)
             ok = a[0] and b[0] and a == b
@@ -193,7 +197,9 @@ def build(name, libs):
                 + (''.join('%s: its WAV recordings are stored as FLAC, which is lossless (the same\n'
                            'sound, bit for bit, in less space); the looped ones stay WAV.\n\n' % CREDITS[k][0]
                            for k in credits if k in TO_FLAC))
-                + ''.join('%s: %s\n\n' % (CREDITS[k][0], NOTES[k]) for k in credits if k in NOTES) +
+                + ('These programs also have each note\'s level, start and tuning evened out (the .sfz\n'
+                   'files only; the recordings are as they were): %s.\n\n' % ', '.join(evened) if evened else '')
+                + ''.join('%s: %s\n\n' % (CREDITS[k][0], NOTES[k]) for k in credits if k in NOTES and k in added) +
                 'Programs:\n' + ''.join('  %s  (%s)\n' % x for x in listing))
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(top) for f in fs)
     print('%s: %d programs, %.0f MB' % (name, len(listing), size / 1e6))
