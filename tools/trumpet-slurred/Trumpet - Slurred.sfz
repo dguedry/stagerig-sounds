@@ -1,0 +1,104 @@
+// StageRig Sounds: the VSCO 2 CE solo trumpet (CC0), as one player has it: a note played while another is held is
+// slurred, past the tongued start of its sample; the samples are evened out in loudness; and a note
+// ends when the key does, so a lip trill is two notes and not a blur. One note at a time: for StageRig's Voice.
+<control>
+<global>
+ampeg_dynamic=1
+// tongued
+<group> trigger=first ampeg_attack=0.001 ampeg_release=0.18
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A#3_v1_rr1.wav lokey=69 hikey=71 pitch_keycenter=70 lovel=0 hivel=62 volume=12.2
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A2_v1_rr1.wav lokey=55 hikey=58 pitch_keycenter=57 lovel=0 hivel=62 volume=16.8
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A4_v1_rr1.wav lokey=79 hikey=82 pitch_keycenter=81 lovel=0 hivel=62 volume=11.9
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C3_v1_rr1.wav lokey=59 hikey=61 pitch_keycenter=60 lovel=0 hivel=62 volume=16.9
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C5_v1_rr1.wav lokey=83 hikey=84 pitch_keycenter=84 lovel=0 hivel=62 volume=10.8 offset=1915
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_D#3_v1_rr1.wav lokey=62 hikey=63 pitch_keycenter=63 lovel=0 hivel=62 volume=16.6
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_D4_v1_rr1.wav lokey=72 hikey=75 pitch_keycenter=74 lovel=0 hivel=62 volume=15.1
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F2_v1_rr1.wav lokey=52 hikey=54 pitch_keycenter=53 lovel=0 hivel=62 volume=17.0
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F3_v1_rr1.wav lokey=64 hikey=65 pitch_keycenter=65 lovel=0 hivel=62 volume=11.7
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F4_v1_rr1.wav lokey=76 hikey=78 pitch_keycenter=77 lovel=0 hivel=62 volume=16.2
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_G3_v1_rr1.wav lokey=66 hikey=68 pitch_keycenter=67 lovel=0 hivel=62 volume=21.1
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A#3_v2_rr1.wav lokey=69 hikey=71 pitch_keycenter=70 lovel=63 hivel=127 volume=8.3
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A2_v2_rr1.wav lokey=55 hikey=58 pitch_keycenter=57 lovel=63 hivel=127 volume=17.1
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A4_v2_rr1.wav lokey=79 hikey=82 pitch_keycenter=81 lovel=63 hivel=127 volume=4.8
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C3_v2_rr1.wav lokey=59 hikey=61 pitch_keycenter=60 lovel=63 hivel=127 volume=13.3
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C5_v2_rr1.wav lokey=83 hikey=84 pitch_keycenter=84 lovel=63 hivel=127 volume=5.0 offset=1633
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_D#3_v2_rr1.wav lokey=62 hikey=63 pitch_keycenter=63 lovel=63 hivel=127 volume=11.0
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_D4_v2_rr1.wav lokey=72 hikey=75 pitch_keycenter=74 lovel=63 hivel=127 volume=3.8
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F2_v2_rr1.wav lokey=52 hikey=54 pitch_keycenter=53 lovel=63 hivel=127 volume=11.7
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F3_v2_rr1.wav lokey=64 hikey=65 pitch_keycenter=65 lovel=63 hivel=127 volume=5.6
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F4_v2_rr1.wav lokey=76 hikey=78 pitch_keycenter=77 lovel=63 hivel=127 volume=5.4
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_G3_v2_rr1.wav lokey=66 hikey=68 pitch_keycenter=67 lovel=63 hivel=127 volume=7.9
+// above C6: University of Iowa Electronic Music Studios (free for any use), real notes to D6, made from them above
+<region> sample=Brass/Trumpet/high/Trumpet 85 mf.wav lokey=85 hikey=85 pitch_keycenter=85 lovel=0 hivel=62 volume=-5.8 tune=15
+<region> sample=Brass/Trumpet/high/Trumpet 86 mf.wav lokey=86 hikey=86 pitch_keycenter=86 lovel=0 hivel=62 volume=-5.8 tune=10
+<region> sample=Brass/Trumpet/high/Trumpet 87 mf.wav lokey=87 hikey=87 pitch_keycenter=87 lovel=0 hivel=62 volume=-5.9 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 88 mf.wav lokey=88 hikey=88 pitch_keycenter=88 lovel=0 hivel=62 volume=-6.1 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 89 mf.wav lokey=89 hikey=89 pitch_keycenter=89 lovel=0 hivel=62 volume=-6.1 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 90 mf.wav lokey=90 hikey=90 pitch_keycenter=90 lovel=0 hivel=62 volume=-6.4 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 91 mf.wav lokey=91 hikey=91 pitch_keycenter=91 lovel=0 hivel=62 volume=-6.5 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 92 mf.wav lokey=92 hikey=92 pitch_keycenter=92 lovel=0 hivel=62 volume=-6.1 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 93 mf.wav lokey=93 hikey=93 pitch_keycenter=93 lovel=0 hivel=62 volume=-6.3 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 94 mf.wav lokey=94 hikey=94 pitch_keycenter=94 lovel=0 hivel=62 volume=-6.9 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 95 mf.wav lokey=95 hikey=95 pitch_keycenter=95 lovel=0 hivel=62 volume=-6.8 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 96 mf.wav lokey=96 hikey=96 pitch_keycenter=96 lovel=0 hivel=62 volume=-7.4 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 85 ff.wav lokey=85 hikey=85 pitch_keycenter=85 lovel=63 hivel=127 volume=-6.1 tune=10
+<region> sample=Brass/Trumpet/high/Trumpet 86 ff.wav lokey=86 hikey=86 pitch_keycenter=86 lovel=63 hivel=127 volume=-5.4 tune=10
+<region> sample=Brass/Trumpet/high/Trumpet 87 ff.wav lokey=87 hikey=87 pitch_keycenter=87 lovel=63 hivel=127 volume=-5.5 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 88 ff.wav lokey=88 hikey=88 pitch_keycenter=88 lovel=63 hivel=127 volume=-5.3 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 89 ff.wav lokey=89 hikey=89 pitch_keycenter=89 lovel=63 hivel=127 volume=-5.6 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 90 ff.wav lokey=90 hikey=90 pitch_keycenter=90 lovel=63 hivel=127 volume=-5.9 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 91 ff.wav lokey=91 hikey=91 pitch_keycenter=91 lovel=63 hivel=127 volume=-5.8 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 92 ff.wav lokey=92 hikey=92 pitch_keycenter=92 lovel=63 hivel=127 volume=-6.7 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 93 ff.wav lokey=93 hikey=93 pitch_keycenter=93 lovel=63 hivel=127 volume=-6.3 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 94 ff.wav lokey=94 hikey=94 pitch_keycenter=94 lovel=63 hivel=127 volume=-6.6 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 95 ff.wav lokey=95 hikey=95 pitch_keycenter=95 lovel=63 hivel=127 volume=-6.8 tune=0
+<region> sample=Brass/Trumpet/high/Trumpet 96 ff.wav lokey=96 hikey=96 pitch_keycenter=96 lovel=63 hivel=127 volume=-7.0 tune=0
+// slurred
+<group> trigger=legato ampeg_attack=0.02 ampeg_release=0.08
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A#3_v1_rr1.wav lokey=69 hikey=71 pitch_keycenter=70 lovel=0 hivel=62 volume=12.2 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A2_v1_rr1.wav lokey=55 hikey=58 pitch_keycenter=57 lovel=0 hivel=62 volume=16.8 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A4_v1_rr1.wav lokey=79 hikey=82 pitch_keycenter=81 lovel=0 hivel=62 volume=11.9 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C3_v1_rr1.wav lokey=59 hikey=61 pitch_keycenter=60 lovel=0 hivel=62 volume=16.9 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C5_v1_rr1.wav lokey=83 hikey=84 pitch_keycenter=84 lovel=0 hivel=62 volume=10.8 offset=8971
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_D#3_v1_rr1.wav lokey=62 hikey=63 pitch_keycenter=63 lovel=0 hivel=62 volume=16.6 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_D4_v1_rr1.wav lokey=72 hikey=75 pitch_keycenter=74 lovel=0 hivel=62 volume=15.1 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F2_v1_rr1.wav lokey=52 hikey=54 pitch_keycenter=53 lovel=0 hivel=62 volume=17.0 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F3_v1_rr1.wav lokey=64 hikey=65 pitch_keycenter=65 lovel=0 hivel=62 volume=11.7 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F4_v1_rr1.wav lokey=76 hikey=78 pitch_keycenter=77 lovel=0 hivel=62 volume=16.2 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_G3_v1_rr1.wav lokey=66 hikey=68 pitch_keycenter=67 lovel=0 hivel=62 volume=21.1 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A#3_v2_rr1.wav lokey=69 hikey=71 pitch_keycenter=70 lovel=63 hivel=127 volume=8.3 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A2_v2_rr1.wav lokey=55 hikey=58 pitch_keycenter=57 lovel=63 hivel=127 volume=17.1 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A4_v2_rr1.wav lokey=79 hikey=82 pitch_keycenter=81 lovel=63 hivel=127 volume=4.8 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C3_v2_rr1.wav lokey=59 hikey=61 pitch_keycenter=60 lovel=63 hivel=127 volume=13.3 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C5_v2_rr1.wav lokey=83 hikey=84 pitch_keycenter=84 lovel=63 hivel=127 volume=5.0 offset=8689
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_D#3_v2_rr1.wav lokey=62 hikey=63 pitch_keycenter=63 lovel=63 hivel=127 volume=11.0 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_D4_v2_rr1.wav lokey=72 hikey=75 pitch_keycenter=74 lovel=63 hivel=127 volume=3.8 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F2_v2_rr1.wav lokey=52 hikey=54 pitch_keycenter=53 lovel=63 hivel=127 volume=11.7 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F3_v2_rr1.wav lokey=64 hikey=65 pitch_keycenter=65 lovel=63 hivel=127 volume=5.6 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F4_v2_rr1.wav lokey=76 hikey=78 pitch_keycenter=77 lovel=63 hivel=127 volume=5.4 offset=7056
+<region> sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_G3_v2_rr1.wav lokey=66 hikey=68 pitch_keycenter=67 lovel=63 hivel=127 volume=7.9 offset=7056
+// above C6: University of Iowa Electronic Music Studios (free for any use), real notes to D6, made from them above
+<region> sample=Brass/Trumpet/high/Trumpet 85 mf.wav lokey=85 hikey=85 pitch_keycenter=85 lovel=0 hivel=62 volume=-5.8 tune=15 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 86 mf.wav lokey=86 hikey=86 pitch_keycenter=86 lovel=0 hivel=62 volume=-5.8 tune=10 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 87 mf.wav lokey=87 hikey=87 pitch_keycenter=87 lovel=0 hivel=62 volume=-5.9 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 88 mf.wav lokey=88 hikey=88 pitch_keycenter=88 lovel=0 hivel=62 volume=-6.1 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 89 mf.wav lokey=89 hikey=89 pitch_keycenter=89 lovel=0 hivel=62 volume=-6.1 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 90 mf.wav lokey=90 hikey=90 pitch_keycenter=90 lovel=0 hivel=62 volume=-6.4 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 91 mf.wav lokey=91 hikey=91 pitch_keycenter=91 lovel=0 hivel=62 volume=-6.5 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 92 mf.wav lokey=92 hikey=92 pitch_keycenter=92 lovel=0 hivel=62 volume=-6.1 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 93 mf.wav lokey=93 hikey=93 pitch_keycenter=93 lovel=0 hivel=62 volume=-6.3 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 94 mf.wav lokey=94 hikey=94 pitch_keycenter=94 lovel=0 hivel=62 volume=-6.9 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 95 mf.wav lokey=95 hikey=95 pitch_keycenter=95 lovel=0 hivel=62 volume=-6.8 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 96 mf.wav lokey=96 hikey=96 pitch_keycenter=96 lovel=0 hivel=62 volume=-7.4 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 85 ff.wav lokey=85 hikey=85 pitch_keycenter=85 lovel=63 hivel=127 volume=-6.1 tune=10 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 86 ff.wav lokey=86 hikey=86 pitch_keycenter=86 lovel=63 hivel=127 volume=-5.4 tune=10 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 87 ff.wav lokey=87 hikey=87 pitch_keycenter=87 lovel=63 hivel=127 volume=-5.5 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 88 ff.wav lokey=88 hikey=88 pitch_keycenter=88 lovel=63 hivel=127 volume=-5.3 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 89 ff.wav lokey=89 hikey=89 pitch_keycenter=89 lovel=63 hivel=127 volume=-5.6 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 90 ff.wav lokey=90 hikey=90 pitch_keycenter=90 lovel=63 hivel=127 volume=-5.9 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 91 ff.wav lokey=91 hikey=91 pitch_keycenter=91 lovel=63 hivel=127 volume=-5.8 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 92 ff.wav lokey=92 hikey=92 pitch_keycenter=92 lovel=63 hivel=127 volume=-6.7 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 93 ff.wav lokey=93 hikey=93 pitch_keycenter=93 lovel=63 hivel=127 volume=-6.3 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 94 ff.wav lokey=94 hikey=94 pitch_keycenter=94 lovel=63 hivel=127 volume=-6.6 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 95 ff.wav lokey=95 hikey=95 pitch_keycenter=95 lovel=63 hivel=127 volume=-6.8 tune=0 offset=7056
+<region> sample=Brass/Trumpet/high/Trumpet 96 ff.wav lokey=96 hikey=96 pitch_keycenter=96 lovel=63 hivel=127 volume=-7.0 tune=0 offset=7056

@@ -62,11 +62,16 @@ GM_MULDJORD = {48: 36, 49: 35, 50: 38, 51: 40, 52: 42, 53: 46, 54: 51, 55: 53, 5
 # to keep the pack's zip under GitHub's 2 GB a file. Looped WAVs stay WAV.
 TO_FLAC = {'swirly', 'shiny', 'smolken', 'choir'}
 
-# Files the build adds to a library before it builds (path in the library: text).
+# Files the build adds to a library before it builds
+# (path in the library: its text, or the file to copy).
 from percussion import kit_sfz
 CHOIR = lambda vowel: ('// StageRig Sounds: the four sections of epic-choir together, each in its own range\n' +
                        ''.join('#include "%s_%s.sfz"\n' % (p, vowel) for p in 'SATB'))
+from pathlib import Path
+_HERE, _HIGH = Path(__file__).resolve().parent, Path(LIBS).expanduser() / 'iowa-trumpet/high'
 ADD = {
+    'vsco': {'Trumpet - Slurred.sfz': _HERE / 'trumpet-slurred/Trumpet - Slurred.sfz',
+             **{'Brass/Trumpet/high/Trumpet %d %s.wav' % (k, d): _HIGH / ('Trumpet %d %s.wav' % (k, d)) for k in range(85, 97) for d in ('mf', 'ff')}},
     'choir': {'Choir Aahs.sfz': CHOIR('ah'), 'Choir Oohs.sfz': CHOIR('oo'), 'Choir Ohs.sfz': CHOIR('oh')},
     'vcsl': {'StageRig Percussion Kit.sfz': kit_sfz(VCSL)},
     'shiny': {'Programs/stagerig.sfz': '// StageRig Sounds: the sample folder the Sforzando bank file sets, then the program\n'
@@ -75,6 +80,11 @@ ADD = {
 
 # What a pack's CREDITS.txt says was added to a library, beyond the usual changes.
 NOTES = {
+    'vsco': 'Trumpet - Slurred.sfz is added: the same trumpet, evened out in loudness, with notes\n'
+            'slurred when a key is pressed while another is held. Its notes above C6 (Brass/Trumpet/high) are\n'
+            'from the University of Iowa Electronic Music Studios, free to use for any project\n'
+            '(https://theremin.music.uiowa.edu/MIS.html): C#6 and D6 are its recordings, the notes\n'
+            'above them are made from its D6.',
     'choir': 'Choir Aahs.sfz, Choir Oohs.sfz and Choir Ohs.sfz are added: each includes the soprano, alto,\n'
              'tenor and bass programs of one vowel, so the four sections play together.',
     'vcsl': 'StageRig Percussion Kit.sfz is added (made by tools/percussion.py): VCSL\'s hand percussion,\n'
@@ -138,7 +148,8 @@ PACKS = [
         ('ViolinEnsSusVib.sfz', 'Violins', True), ('ViolinEnsPizz.sfz', 'Violins - Pizzicato', True),
         ('ViolaEnsSusVib.sfz', 'Violas', True), ('CelloEnsSusVib.sfz', 'Cellos', True),
         ('CelloEnsPizz.sfz', 'Cellos - Pizzicato', True), ('ContrabassSusVB.sfz', 'Double Bass', True),
-        ('Harp.sfz', 'Harp', True), ('TrumpetSusVib.sfz', 'Trumpet', True), ('FHornSus.sfz', 'French Horn', True),
+        ('Harp.sfz', 'Harp', True), ('TrumpetSusVib.sfz', 'Trumpet', True),
+        ('Trumpet - Slurred.sfz', 'Trumpet - Slurred', False), ('FHornSus.sfz', 'French Horn', True),
         ('TromboneSus.sfz', 'Trombone', True), ('TubaSus.sfz', 'Tuba', True), ('FluteSusVib.sfz', 'Flute', True),
         ('OboeSusVib.sfz', 'Oboe', True), ('ClarinetSus.sfz', 'Clarinet', True), ('BassoonSus.sfz', 'Bassoon', True),
         ('Timpani.sfz', 'Timpani', False)]),

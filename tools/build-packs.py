@@ -131,7 +131,11 @@ def build(name, libs):
     for key, root, folder, programs in libs:
         root = os.path.realpath(os.path.expanduser(root))
         for rel, text in ADD.get(key, {}).items():
-            with open(os.path.join(root, rel), 'w') as f: f.write(text)
+            to = os.path.join(root, rel)
+            os.makedirs(os.path.dirname(to), exist_ok=True)
+            if isinstance(text, str):
+                with open(to, 'w') as f: f.write(text)
+            else: shutil.copy2(text, to)
         dst = os.path.join(top, folder)
         files = set()
         for rel, show, *_ in programs:
