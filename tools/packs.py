@@ -69,9 +69,11 @@ CHOIR = lambda vowel: ('// StageRig Sounds: the four sections of epic-choir toge
                        ''.join('#include "%s_%s.sfz"\n' % (p, vowel) for p in 'SATB'))
 from pathlib import Path
 _HERE, _HIGH = Path(__file__).resolve().parent, Path(LIBS).expanduser() / 'iowa-trumpet/high'
+_HELD = Path(LIBS).expanduser() / 'iowa-trumpet/held'      # made by trumpet-slurred/make-held-notes.py
 ADD = {
     'vsco': {'Trumpet - Slurred.sfz': _HERE / 'trumpet-slurred/Trumpet - Slurred.sfz',
-             **{'Brass/Trumpet/high/Trumpet %d %s.wav' % (k, d): _HIGH / ('Trumpet %d %s.wav' % (k, d)) for k in range(85, 97) for d in ('mf', 'ff')}},
+             **{'Brass/Trumpet/high/Trumpet %d %s.wav' % (k, d): _HIGH / ('Trumpet %d %s.wav' % (k, d)) for k in range(85, 97) for d in ('mf', 'ff')},
+             **{'Brass/Trumpet/held/' + p.name: p for p in sorted(_HELD.glob('*.wav'))}},
     'choir': {'Choir Aahs.sfz': CHOIR('ah'), 'Choir Oohs.sfz': CHOIR('oo'), 'Choir Ohs.sfz': CHOIR('oh')},
     'vcsl': {'StageRig Percussion Kit.sfz': kit_sfz(VCSL)},
     'shiny': {'Programs/stagerig.sfz': '// StageRig Sounds: the sample folder the Sforzando bank file sets, then the program\n'
@@ -81,10 +83,11 @@ ADD = {
 # What a pack's CREDITS.txt says was added to a library, beyond the usual changes.
 NOTES = {
     'vsco': 'Trumpet - Slurred.sfz is added: the same trumpet, evened out in loudness, with notes\n'
-            'slurred when a key is pressed while another is held. Its notes above C6 (Brass/Trumpet/high) are\n'
+            'slurred when a key is pressed while another is held. Its notes above C6 are\n'
             'from the University of Iowa Electronic Music Studios, free to use for any project\n'
             '(https://theremin.music.uiowa.edu/MIS.html): C#6 and D6 are its recordings, the notes\n'
-            'above them are made from its D6.',
+            'above them are made from its D6. A held note keeps its level: the recordings it plays\n'
+            '(Brass/Trumpet/held) are those of both, with the fade of the breath taken out and a sustain loop.',
     'choir': 'Choir Aahs.sfz, Choir Oohs.sfz and Choir Ohs.sfz are added: each includes the soprano, alto,\n'
              'tenor and bass programs of one vowel, so the four sections play together.',
     'vcsl': 'StageRig Percussion Kit.sfz is added (made by tools/percussion.py): VCSL\'s hand percussion,\n'
