@@ -281,4 +281,10 @@ PLUGINS = [
          sha256='2484e7c6037c1e2d2409e5c6cc37c7ae4bbeadc8ec5ab6d1fbbb4084002a5963',
          take=[('VST3/ZL Equalizer 2.vst3', 'vst3')],
          repo='ZL-Audio/ZLEqualizer', ref='1.4.2'),
+    dict(key='snaptune', name='SnapTune', version='2.6.0', maker='Nicolas Fernandez', licence='AGPL-3.0',
+         kind='effect', about='Pitch correction for a voice, from the hard-tuned effect to natural, with a live mode that adds almost no delay',
+         url=GH + 'NicoFerni/snaptune/releases/download/v2.6.0/SnapTune-2.6.0-Linux.tar.gz',
+         sha256='553cd642d6c11d4032cfc20488b04a189bbefb3ef55eb7fbb4028b9557f8fc78',
+         take=[('SnapTune-2.6.0-Linux/SnapTune.vst3', 'vst3')],
+         repo='NicoFerni/snaptune', ref='v2.6.0'),
 ]

@@ -108,6 +108,7 @@ which the package recommends.
 | **x42 Equalizer, Compressor, Limiter, Tuner** | The everyday tools |
 | **x42 Autotune** | Live pitch correction for a voice, to a scale or to the notes you play |
 | **x42 Whirl** | setBfree's Leslie speaker on its own, for any organ or a guitar |
+| **SnapTune** | Pitch correction for a voice, from the hard-tuned effect to natural, with a low-delay live mode |
 | **QDelay** | Two delays with tape wobble, that can duck under what you play |
 | **ZL Equalizer 2** | A dynamic equalizer: tames a harsh or boomy note only when it sounds |
 | **Calf Studio Gear** | Classic effects and synths: reverb, chorus, phaser, rotary speaker, vintage delay, organ |
