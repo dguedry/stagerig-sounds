@@ -70,10 +70,14 @@ CHOIR = lambda vowel: ('// StageRig Sounds: the four sections of epic-choir toge
 from pathlib import Path
 _HERE, _HIGH = Path(__file__).resolve().parent, Path(LIBS).expanduser() / 'iowa-trumpet/high'
 _HELD = Path(LIBS).expanduser() / 'iowa-trumpet/held'      # made by trumpet-slurred/make-held-notes.py
+_HITS = Path(LIBS).expanduser() / 'orchestra-hit'          # made by orchestra-hit/make.py
+HITS = ('Orchestra Hit', 'Orchestra Hit - Major', 'Orchestra Hit - Open', 'Orchestra Hit - Petrushka')
 ADD = {
     'vsco': {'Trumpet - Slurred.sfz': _HERE / 'trumpet-slurred/Trumpet - Slurred.sfz',
              **{'Brass/Trumpet/high/Trumpet %d %s.wav' % (k, d): _HIGH / ('Trumpet %d %s.wav' % (k, d)) for k in range(85, 97) for d in ('mf', 'ff')},
-             **{'Brass/Trumpet/held/' + p.name: p for p in sorted(_HELD.glob('*.wav'))}},
+             **{'Brass/Trumpet/held/' + p.name: p for p in sorted(_HELD.glob('*.wav'))},
+             **{h + '.sfz': _HERE / 'orchestra-hit' / (h + '.sfz') for h in HITS},
+             **{'Hits/' + p.name: p for p in sorted(_HITS.glob('*.flac'))}},
     'choir': {'Choir Aahs.sfz': CHOIR('ah'), 'Choir Oohs.sfz': CHOIR('oo'), 'Choir Ohs.sfz': CHOIR('oh')},
     'vcsl': {'StageRig Percussion Kit.sfz': kit_sfz(VCSL)},
     'shiny': {'Programs/stagerig.sfz': '// StageRig Sounds: the sample folder the Sforzando bank file sets, then the program\n'
@@ -87,7 +91,10 @@ NOTES = {
             'from the University of Iowa Electronic Music Studios, free to use for any project\n'
             '(https://theremin.music.uiowa.edu/MIS.html): C#6 and D6 are its recordings, the notes\n'
             'above them are made from its D6. A held note keeps its level: the recordings it plays\n'
-            '(Brass/Trumpet/held) are those of both, with the fade of the breath taken out and a sustain loop.',
+            '(Brass/Trumpet/held) are those of both, with the fade of the breath taken out and a sustain loop.\n'
+            'Orchestra Hit.sfz and its Major, Open and Petrushka kin are added, with their recordings (Hits):\n'
+            'one stab of the whole orchestra for every key, mixed from this library\'s short strings and brass,\n'
+            'timpani, bassoon, flute and piccolo by tools/orchestra-hit/make.py. The chords are our own.',
     'choir': 'Choir Aahs.sfz, Choir Oohs.sfz and Choir Ohs.sfz are added: each includes the soprano, alto,\n'
              'tenor and bass programs of one vowel, so the four sections play together.',
     'vcsl': 'StageRig Percussion Kit.sfz is added (made by tools/percussion.py): VCSL\'s hand percussion,\n'
@@ -156,6 +163,7 @@ PACKS = [
         ('TromboneSus.sfz', 'Trombone', True), ('TubaSus.sfz', 'Tuba', True), ('FluteSusVib.sfz', 'Flute', True),
         ('OboeSusVib.sfz', 'Oboe', True), ('ClarinetSus.sfz', 'Clarinet', True), ('BassoonSus.sfz', 'Bassoon', True),
         ('Timpani.sfz', 'Timpani', False),
+        *[(h + '.sfz', h, False) for h in HITS],
         ('SViolinVib.sfz', 'Solo Violin', 'even'), ('PiccoloSus.sfz', 'Piccolo', 'even'),
         ('TrumpetStac.sfz', 'Trumpet - Short', 'even short'), ('FHornStac.sfz', 'French Horn - Short', 'even short'),
         ('TromboneStac.sfz', 'Trombone - Short', 'even short'), ('TubaStac.sfz', 'Tuba - Short', 'even short'),

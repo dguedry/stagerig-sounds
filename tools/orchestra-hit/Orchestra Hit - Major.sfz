@@ -1,0 +1,41 @@
+// StageRig Sounds: one stab of the whole orchestra on every key: the same stab with a major third.
+// Mixed from VSCO 2 CE's short strings and brass, timpani and winds (CC0) by tools/orchestra-hit/make.py. A tap plays the whole hit.
+<global> loop_mode=one_shot amp_veltrack=80 ampeg_attack=0.001
+<group>
+<region> sample=Hits/hit major 36 C2.flac lokey=0 hikey=36 pitch_keycenter=36
+<region> sample=Hits/hit major 37 C#2.flac lokey=37 hikey=37 pitch_keycenter=37
+<region> sample=Hits/hit major 38 D2.flac lokey=38 hikey=38 pitch_keycenter=38
+<region> sample=Hits/hit major 39 D#2.flac lokey=39 hikey=39 pitch_keycenter=39
+<region> sample=Hits/hit major 40 E2.flac lokey=40 hikey=40 pitch_keycenter=40
+<region> sample=Hits/hit major 41 F2.flac lokey=41 hikey=41 pitch_keycenter=41
+<region> sample=Hits/hit major 42 F#2.flac lokey=42 hikey=42 pitch_keycenter=42
+<region> sample=Hits/hit major 43 G2.flac lokey=43 hikey=43 pitch_keycenter=43
+<region> sample=Hits/hit major 44 G#2.flac lokey=44 hikey=44 pitch_keycenter=44
+<region> sample=Hits/hit major 45 A2.flac lokey=45 hikey=45 pitch_keycenter=45
+<region> sample=Hits/hit major 46 A#2.flac lokey=46 hikey=46 pitch_keycenter=46
+<region> sample=Hits/hit major 47 B2.flac lokey=47 hikey=47 pitch_keycenter=47
+<region> sample=Hits/hit major 48 C3.flac lokey=48 hikey=48 pitch_keycenter=48
+<region> sample=Hits/hit major 49 C#3.flac lokey=49 hikey=49 pitch_keycenter=49
+<region> sample=Hits/hit major 50 D3.flac lokey=50 hikey=50 pitch_keycenter=50
+<region> sample=Hits/hit major 51 D#3.flac lokey=51 hikey=51 pitch_keycenter=51
+<region> sample=Hits/hit major 52 E3.flac lokey=52 hikey=52 pitch_keycenter=52
+<region> sample=Hits/hit major 53 F3.flac lokey=53 hikey=53 pitch_keycenter=53
+<region> sample=Hits/hit major 54 F#3.flac lokey=54 hikey=54 pitch_keycenter=54
+<region> sample=Hits/hit major 55 G3.flac lokey=55 hikey=55 pitch_keycenter=55
+<region> sample=Hits/hit major 56 G#3.flac lokey=56 hikey=56 pitch_keycenter=56
+<region> sample=Hits/hit major 57 A3.flac lokey=57 hikey=57 pitch_keycenter=57
+<region> sample=Hits/hit major 58 A#3.flac lokey=58 hikey=58 pitch_keycenter=58
+<region> sample=Hits/hit major 59 B3.flac lokey=59 hikey=59 pitch_keycenter=59
+<region> sample=Hits/hit major 60 C4.flac lokey=60 hikey=60 pitch_keycenter=60
+<region> sample=Hits/hit major 61 C#4.flac lokey=61 hikey=61 pitch_keycenter=61
+<region> sample=Hits/hit major 62 D4.flac lokey=62 hikey=62 pitch_keycenter=62
+<region> sample=Hits/hit major 63 D#4.flac lokey=63 hikey=63 pitch_keycenter=63
+<region> sample=Hits/hit major 64 E4.flac lokey=64 hikey=64 pitch_keycenter=64
+<region> sample=Hits/hit major 65 F4.flac lokey=65 hikey=65 pitch_keycenter=65
+<region> sample=Hits/hit major 66 F#4.flac lokey=66 hikey=66 pitch_keycenter=66
+<region> sample=Hits/hit major 67 G4.flac lokey=67 hikey=67 pitch_keycenter=67
+<region> sample=Hits/hit major 68 G#4.flac lokey=68 hikey=68 pitch_keycenter=68
+<region> sample=Hits/hit major 69 A4.flac lokey=69 hikey=69 pitch_keycenter=69
+<region> sample=Hits/hit major 70 A#4.flac lokey=70 hikey=70 pitch_keycenter=70
+<region> sample=Hits/hit major 71 B4.flac lokey=71 hikey=71 pitch_keycenter=71
+<region> sample=Hits/hit major 72 C5.flac lokey=72 hikey=127 pitch_keycenter=72
