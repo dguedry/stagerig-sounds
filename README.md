@@ -79,6 +79,11 @@ StageRig Piano's Sparkle knob turns; offered to its maker as
 Grand K, made from its Grand A. One format each
 (VST3, LV2 or CLAP), so StageRig lists each once. Calf's editor windows need GTK 2,
 which the package recommends.
+The x42 plugins with a window (setBfree, AVL Drumkits, and x42's Equalizer,
+Compressor, Limiter, Tuner, Autotune and Whirl) are built here from their
+source too (`tools/source-builds/x42.sh`): the downloads on x42-plugins.com
+show "Unregistered Version" over the window and ignore clicks until a licence
+is bought there. The source build is the same plugin without that check.
 
 | Instruments | |
 |---|---|
