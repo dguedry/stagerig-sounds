@@ -104,12 +104,16 @@ PLUGINS = [
          kind='instrument', about='Two acoustic drum kits on the General MIDI keys',
          build='x42', take=[('avldrums.lv2', 'lv2')],
          repo='x42/avldrums.lv2', ref='v0.7.6'),
-    dict(key='gmsynth', name='x42 General MIDI Synth', version='0.6.4', maker='Robin Gareus; sounds from the FluidR3 GM SoundFont by Frank Wen', licence='GPL-2.0-or-later (SoundFont MIT)',
+    dict(key='gmsynth', name='x42 General MIDI Synth', version='0.6.4', maker='Robin Gareus; sounds from GeneralUser GS 2.0.2 by S. Christian Collins', licence='GPL-2.0-or-later (GeneralUser GS: its own licence, free to use, modify and pass on)',
          kind='instrument', about='All 128 General MIDI instruments and drums: for backing tracks and MIDI files',
          url=X42 + 'x42-gmsynth-v0.6.4-x86_64.tar.gz',
          sha256='10c74d47d586929a74c092b0caa5234811d33267e47737272dbd093026035afc',
          take=[('x42-gmsynth/gmsynth.lv2', 'lv2')],
-         repo='x42/gmsynth.lv2', ref='v0.6.4'),
+         repo='x42/gmsynth.lv2', ref='v0.6.4',
+         # Its sounds are GeneralUser GS (gmsynth.lv2/GeneralUser_LV2.sf2), not FluidR3 as this said before 1.21
+         credit=['Its sounds are GeneralUser GS 2.0.2 by S. Christian Collins (schristiancollins.com/generaluser),',
+                 'which may be used without restriction for music, private or commercial, and passed on',
+                 'or changed in software; its licence is in sf2/README of the plugin\'s source.']),
 
     dict(key='kr106', name='Ultramaster KR-106', version='2.5.13', maker='Kayrock Screenprinting, after the Ultramaster Group\'s KR-106', licence='GPL-3.0',
          kind='instrument', about='The Roland Juno-6, Juno-60 and Juno-106: warm pads, strings and basses through that chorus, with the Junos\' factory patches',
