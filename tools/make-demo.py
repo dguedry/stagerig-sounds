@@ -40,7 +40,7 @@ HOME = os.path.expanduser('~')
 # (bank, ready sounds in it): the packs' best of each kind, so browsing the
 # demo's sounds is a tour of what the free packs can do.
 BANKS = [
-    ('Pianos', ['Concert Grand', 'Yamaha Grand', 'Soft Grand', 'Bright Grand', 'Upright Piano', 'Honky-tonk Piano',
+    ('Pianos', ['StageRig Piano', 'Concert Grand', 'Yamaha Grand', 'Soft Grand', 'Bright Grand', 'Upright Piano', 'Honky-tonk Piano',
                 'Piano and Strings', 'Piano with Bass Split']),
     ('Electric Pianos', ['Stage Rhodes', 'Rhodes with Vibrato', 'Wurlitzer', 'DX7 Electric Piano',
                          'CP-80 Electric Grand', 'Rhodes with Bass Split', 'Clavinet']),
@@ -56,8 +56,11 @@ BANKS = [
 # A layer: (ready sound, its slot, low key, high key, gain change)
 MADE = [
     # Build It Up: its parts turn these layers on and off
-    ('Build It Up', 'Songs', [('Concert Grand', 0, 0, 127, 0.0), ('Synth Bass', 0, 0, 47, -2.0),
-                              ('Warm Pad', 0, 0, 127, -6.0), ('Choir Aahs', 0, 48, 127, -6.0)], 'Concert Grand'),
+    ('Build It Up', 'Songs', [('StageRig Piano', 0, 0, 127, 0.0), ('Synth Bass', 0, 0, 47, -2.0),
+                              ('Warm Pad', 0, 0, 127, -6.0), ('Choir Aahs', 0, 48, 127, -6.0)], 'StageRig Piano'),
+    # Sunday Morning's chorus: the same piano as its verses, with Piano and Strings' violins and cellos under it
+    ('StageRig Piano and Strings', 'Songs', [('StageRig Piano', 0, 0, 127, 0.0), ('Piano and Strings', 1, 55, 127, 0.0),
+                                             ('Piano and Strings', 2, 0, 66, 0.0)], 'StageRig Piano'),
     # Eighties Ballad: the DX7 piano with the DX7 strings under it, the strings off in the verses
     ('DX7 Piano and Strings', 'Songs', [('DX7 Electric Piano', 0, 0, 127, 0.0), ('DX7 Strings', 0, 0, 127, -8.0)],
      'DX7 Electric Piano'),
@@ -249,9 +252,9 @@ def main():
              'Parts change the sound. The grand alone for the verses; the strings come in under it for the chorus. '
              'Try: Next part (or the numbered buttons under the songs) to move from verse to chorus while you hold a chord: '
              'nothing is cut off.',
-             [('Intro', 0, go('Concert Grand')), ('Verse', 16, go('Concert Grand')),
-              ('Chorus', 48, go('Piano and Strings')), ('Verse 2', 80, go('Concert Grand')),
-              ('Last Chorus', 112, go('Piano and Strings')), ('Ending', 144, go('Concert Grand'))],
+             [('Intro', 0, go('StageRig Piano')), ('Verse', 16, go('StageRig Piano')),
+              ('Chorus', 48, go('StageRig Piano and Strings')), ('Verse 2', 80, go('StageRig Piano')),
+              ('Last Chorus', 112, go('StageRig Piano and Strings')), ('Ending', 144, go('StageRig Piano'))],
              chart('Sunday Morning', 'C', 72, 'A slow ballad: piano, then piano and strings', [
                  ('Intro', ['C | G/B | Am | F']),
                  ('Verse', ['C | G/B | Am | Em', 'F | C/E | Dm7 | G']),

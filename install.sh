@@ -13,7 +13,9 @@
 # runs this as /usr/bin/stagerig-sounds. "sudo stagerig-sounds" tries again
 # after a download that stopped; "sudo stagerig-sounds --remove" takes them away.
 #
-# Run it again to update: a pack already there and unchanged is kept.
+# Run it again to update: a pack already there and unchanged is kept, and one
+# whose recordings have not changed gets only its changed files (a small
+# download: <pack>.update, the difference from the pack's zip).
 # Packs: pianos electric-pianos band drums orchestra organs-and-mallets world-and-percussion plugins
 set -eu
 
@@ -31,6 +33,7 @@ if [ "$MODE" = system ]; then PLUGDEST="${STAGERIG_PLUGINS_DEST:-/usr/lib/stager
 else PLUGDEST="${STAGERIG_PLUGINS_DEST:-$HOME/.local/share/stagerig}"; fi
 ALL="pianos electric-pianos band drums orchestra organs-and-mallets world-and-percussion plugins"
 STAMP=.stagerig-sounds.sha256
+USTAMP=.stagerig-update.sha256      # which update is unpacked over the pack
 
 say() { printf '%s\n' "$*"; }
 die() { printf 'Could not install the sounds: %s\n' "$*" >&2; exit 1; }
@@ -138,19 +141,28 @@ else
 fi
 sum_of() { awk -v z="$1" '$2 == z || $2 == "*" z { print $1 }' "$TMP/SHA256SUMS"; }
 
-todo=""
+# todo: packs to download whole; utodo: packs that need only their update
+todo=""; utodo=""
 for p in $PACKS; do
     zip="$(name_of "$p").zip"
     want=$(sum_of "$zip")
     [ -n "$want" ] || die "$zip is not in the list of packs"
+    uwant=$(sum_of "$(name_of "$p").update")
     have=$(cat "$(dest_of "$p")/$(folder_of "$p")/$STAMP" 2>/dev/null || true)
-    if [ "$have" = "$want" ]; then say "$(folder_of "$p"): already up to date"; else todo="$todo $p"; fi
+    uhave=$(cat "$(dest_of "$p")/$(folder_of "$p")/$USTAMP" 2>/dev/null || true)
+    if [ "$have" != "$want" ]; then
+        todo="$todo $p"
+        if [ -n "$uwant" ]; then utodo="$utodo $p"; fi
+    elif [ -n "$uwant" ] && [ "$uhave" != "$uwant" ]; then utodo="$utodo $p"
+    else say "$(folder_of "$p"): already up to date"; fi
 done
 case " $PACKS " in *" plugins "*) [ -d "$PLUGDEST/StageRig Plugins" ] && link_data ;; esac
-[ -n "$todo" ] || { say "All the sounds are up to date."; exit 0; }
+[ -n "$todo$utodo" ] || { say "All the sounds are up to date."; exit 0; }
 
-free=$(df -Pk "$DEST" | awk 'NR == 2 { print int($4 / 1024 / 1024) }')
-[ "${free:-0}" -ge 8 ] || die "about 8 GB of free disk space is needed for $DEST (there is ${free:-0} GB)"
+if [ -n "$todo" ]; then
+    free=$(df -Pk "$DEST" | awk 'NR == 2 { print int($4 / 1024 / 1024) }')
+    [ "${free:-0}" -ge 8 ] || die "about 8 GB of free disk space is needed for $DEST (there is ${free:-0} GB)"
+fi
 
 for p in $todo; do
     zip="$(name_of "$p").zip"
@@ -170,7 +182,31 @@ for p in $todo; do
     rm -f "$TMP/$zip"
 done
 
-case " $todo " in *" plugins "*) link_data ;; esac
+# The changed files of each pack, over it: small, whatever the pack's size
+for p in $utodo; do
+    upd="$(name_of "$p").update"
+    folder=$(folder_of "$p"); d=$(dest_of "$p")
+    say ""; say "Downloading what changed in $folder..."
+    fetch "$URL/$upd" "$TMP/$upd" || die "the download of $upd stopped. Run this again to retry."
+    if command -v sha256sum >/dev/null 2>&1; then
+        [ "$(sha256sum "$TMP/$upd" | cut -d' ' -f1)" = "$(sum_of "$upd")" ] \
+            || die "$upd did not download completely. Run this again to retry."
+    fi
+    unpack "$TMP/$upd" "$d"
+    # files the pack no longer has, one path a line, each inside the pack's folder
+    if [ -f "$d/$folder/.stagerig-removed" ]; then
+        while IFS= read -r gone; do
+            case "$gone" in ''|/*|*..*) continue ;; esac
+            rm -rf "${d:?}/$folder/$gone"
+        done < "$d/$folder/.stagerig-removed"
+        rm -f "$d/$folder/.stagerig-removed"
+    fi
+    sum_of "$upd" > "$d/$folder/$USTAMP"
+    if [ "$MODE" = system ]; then chmod -R a+rX "$d/$folder"; fi
+    rm -f "$TMP/$upd"
+done
+
+case " $todo $utodo " in *" plugins "*) link_data ;; esac
 
 say ""; say "Done."
 if [ -n "$(printf '%s\n' $PACKS | grep -vx plugins)" ]; then

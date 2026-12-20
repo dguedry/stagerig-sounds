@@ -239,7 +239,10 @@ SOUNDS = [
     own('Juno Organ', 'Organs', 'The Juno organ, on Ultramaster KR-106'),
     own('Juno Bass', 'Bass', 'The round Juno synth bass, on Ultramaster KR-106'),
     own('Juno Lead', 'Synths', 'A Juno lead, on Ultramaster KR-106'),
-    # Dussek's modelled instruments
+    # Dussek's modelled instruments. The first is StageRig's own piano: Dussek's Grand K (made from
+    # its Grand A in tools/source-builds/dussek.sh), voiced in offline-sounds.py, with a panel of knobs
+    own('StageRig Piano', 'Pianos & Keys', 'A bright, full concert grand with no samples in it, so it loads in about a second: knobs for '
+        'brightness, sparkle, hammer thump, bass, resonance and room, on Dussek', 'room'),
     own('Modelled Grand Piano', 'Pianos & Keys', 'A grand piano with no samples in it: it loads in about a second, on Dussek', 'room'),
     own('Modelled Upright Piano', 'Pianos & Keys', 'An upright piano with no samples in it, on Dussek', 'room'),
     own('Modelled Harpsichord', 'Pianos & Keys', 'A Flemish harpsichord, on Dussek', 'room'),
@@ -286,6 +289,9 @@ SOUNDS = [
 ]
 
 
+FIRST = {'StageRig Piano'}
+
+
 def out_file(exports, name):
     return os.path.join(exports, name + '.json')
 
@@ -324,7 +330,9 @@ def write(exports):
         assert os.path.expanduser('~') not in json.dumps(slot), name
         lv.turn([slot], levels.get(name, 0.0))
         program = {'name': name, 'slots': [slot], 'effects': [reverb(rev)] if rev else [], 'mappings': []}
+        if e.get('panel'): program['panel'] = e['panel']           # its knobs (offline-sounds.py)
         sound = {'stagerigSound': 1, 'name': name, 'kind': kind, 'about': about, 'program': program}
+        if name in FIRST: sound['first'] = True                    # heads its kind in the Ready sound menu
         with open(os.path.join(here, name + EXT), 'w') as f:
             json.dump(sound, f, indent=1)
     print('wrote', len(SOUNDS), 'sounds in', here)

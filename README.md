@@ -37,7 +37,10 @@ violas, cellos and basses across the keyboard), *Brass Section*, *Short Strings*
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
 Plugins pack.
 
-The Plugins pack brings 88 ready sounds of its own, made with its plugins: a
+The Plugins pack brings 89 ready sounds of its own, made with its plugins. First
+among them is the **StageRig Piano**: a bright, full concert grand with no
+samples in it, so it loads in about a second, with knobs for brightness,
+sparkle, hammer thump, bass, resonance and room (on Dussek). Then a
 *Clavinet*, *Choir Aahs* and *Voice Oohs* (ZynAddSubFX), a *Hammond B3*
 (setBfree), a *Suitcase Electric Piano*, *Synth Choir*, *Warm Pad*, *Synth
 Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *String Machine* and *Soft String Machine* (String Machine), ten picked from OB-Xf's own patches (*OB-X Brass*, *OB-X Strings*, *OB-X Pad* and more), fourteen picked from Odin 2's (*Odin Electric Piano*, *Odin Warm Pad*, *Odin Analog Bass* and more), an
@@ -47,7 +50,7 @@ Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *St
 *Strings*, *Flute*, *Harmonica*, *Tubular Bells*, *Bells*, *Marimba*,
 *Vibraphone*, *Glockenspiel*, *Steel Drum*, *Koto* and *Synth Lead*. Ten more
 are the Juno-106's (*Juno Strings*, *Juno Pad*, *Juno Bass*...), on Ultramaster
-KR-106; eight are modelled instruments with no samples in them (*Modelled Grand
+KR-106; eight more are modelled instruments with no samples in them (*Modelled Grand
 Piano*, *Modelled Clavichord*, *Modelled Celtic Harp*...), on Dussek; five are a
 pipe organ with different stops drawn (*Pipe Organ Full*, *Pipe Organ
 Flutes*...), on Aeolus; and seven are Six Sines' (*Six Sines Electric Piano*,
@@ -69,7 +72,11 @@ than any recording: it has the drawbars and the Leslie.
 Each is free software by its own makers, as they release it for Linux,
 unchanged; ZynAddSubFX and Calf, whose makers publish no Linux build, are
 built here from their source, with a small change so they find their sounds
-and pictures beside the plugin (`tools/source-builds/`). One format each
+and pictures beside the plugin (`tools/source-builds/`). Dussek is built here
+too, from its 0.5.0 source with one added control (Bass hardness, which the
+StageRig Piano's Sparkle knob turns; offered to its maker as
+[ccoors/dussek#6](https://github.com/ccoors/dussek/pull/6)) and one added piano,
+Grand K, made from its Grand A. One format each
 (VST3, LV2 or CLAP), so StageRig lists each once. Calf's editor windows need GTK 2,
 which the package recommends.
 
@@ -168,11 +175,19 @@ curl -fsSL https://github.com/dguedry/stagerig-sounds/releases/latest/download/i
 The names are `pianos`, `electric-pianos`, `band`, `drums`, `orchestra`,
 `organs-and-mallets`, `world-and-percussion` and `plugins`. Running it again updates the packs that changed.
 
+An update is small when a pack's recordings have not changed: the pack's zip stays as
+it was, and beside it is `<pack>.update`, only the files that changed since that zip
+(a few kilobytes of ready sounds, or a few megabytes for a rebuilt plugin). The command
+and StageRig fetch just that; a new install gets the zip and then the update.
+
 ## Making a release
 
 `tools/build-packs.py` builds the packs, `tools/make-sounds.py` writes the
 ready sounds into them, and zipping each one into `dist/` with `SHA256SUMS`
-makes a release's downloads (`tools/zip-packs.py "StageRig Pianos" ...` zips the ones that changed). `tools/build-plugins.py --sources` makes the
+makes a release's downloads (`tools/zip-packs.py "StageRig Pianos" ...` zips the ones that changed). When only small files of a pack changed
+(ready sounds, a plugin), leave its zip alone and run `tools/update-zips.py`: it writes `dist/<pack>.update`, the difference
+between the zip and `build/`, and its line in `SHA256SUMS`, so nobody downloads the recordings again. A release carries every
+zip, changed or not, and every update. `tools/build-plugins.py --base --sources` makes the
 Plugins pack and its source (`tools/plugins.py` pins each plugin's version
 and checksum) and adds its line to `SHA256SUMS`. Then `packaging/build.sh <version>` builds the
 `stagerig-sounds` package for apt, dnf and pacman into `dist/` (with docker,

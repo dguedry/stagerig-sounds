@@ -127,20 +127,24 @@ PLUGINS = [
                  'On request of a rights holder it is removed.']),
     dict(key='dussek', name='Dussek', version='0.5.0', maker='Christian Friedrich Coors', licence='AGPL-3.0-or-later (instruments CC BY 4.0, Upright C CC BY-SA 4.0)',
          kind='instrument', about='Physically modelled pianos, harpsichords, a clavichord, harps and mallets: no samples, so it loads in about a second',
-         url=GH + 'ccoors/dussek/releases/download/v0.5.0/dussek-0.5.0-linux.tar.gz',
-         sha256='12d09ac1d78012b5502e4ab3344f7ff8f8499be706cfd76a6e396053c51c1632',
-         take=[('dussek-0.5.0-linux/dussek.vst3', 'vst3'),
-               ('dussek-0.5.0-linux/THIRD-PARTY-NOTICES.txt', 'licences/dussek/THIRD-PARTY-NOTICES.txt')] +
+         # Built here (tools/source-builds/dussek.sh, after dussek.patch): its maker's 0.5.0 with one
+         # added control, Bass hardness, which the StageRig Piano's Sparkle knob turns, and one
+         # piano made from its Grand A, Grand K.
+         build='dussek',
+         take=[('dussek-linux/dussek.vst3', 'vst3'),
+               ('dussek-linux/THIRD-PARTY-NOTICES.txt', 'licences/dussek/THIRD-PARTY-NOTICES.txt')] +
               # Dussek looks for its instruments in its bundle's Resources. Not the brass
               # ones: they are for Weidinger, a second plugin its maker calls a preview
-              [('dussek-0.5.0-linux/instruments/' + i, 'vst3/dussek.vst3/Contents/Resources/instruments/' + i) for i in
+              [('dussek-linux/instruments/' + i, 'vst3/dussek.vst3/Contents/Resources/instruments/' + i) for i in
                '''balafon bells chimes clavichord crotales dantranh flemish french glockenspiel glockenspiel_b
-                  grand_a grand_b grand_c grand_d grand_e grand_f grand_g grand_h grand_i guitar handchimes harp
+                  grand_a grand_b grand_c grand_d grand_e grand_f grand_g grand_h grand_i grand_k guitar handchimes harp
                   harpsichord harpsichord_e harpsichord_f italian kalimba leverharp marimba mavembe mbira nyunga
                   psaltery strumstick tongue_drum upright_a upright_b upright_c upright_d vibraphone xylophone'''.split()],
          repo='ccoors/dussek', ref='v0.5.0',
          credit=['Each instrument was measured from freely licensed recordings of a real one; who made',
-                 'them is in LICENSE.md in its folder, in dussek.vst3/Contents/Resources/instruments.']),
+                 'them is in LICENSE.md in its folder, in dussek.vst3/Contents/Resources/instruments.',
+                 'Built by StageRig Sounds from its source with one added control (Bass hardness) and one',
+                 'added piano, Grand K, made from its Grand A: tools/source-builds/dussek.sh and dussek.patch.']),
     dict(key='aeolus', name='Aeolus', version='0.3.0', maker='Arthur Benilov, after Aeolus by Fons Adriaensen', licence='GPL-3.0',
          kind='instrument', about='A pipe organ with three manuals, pedals and 54 stops to pull, in a church of its own',
          url=GH + 'Archie3d/aeolus_plugin/releases/download/v0.3.0/Aeolus-vst3-linux-0.3.0.zip',

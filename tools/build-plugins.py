@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Builds the StageRig Plugins pack from the plugins in tools/plugins.py.
 
-    tools/build-plugins.py              the pack: dist/StageRig-Plugins.zip
+    tools/build-plugins.py              the pack, in build/plugins (then update-zips.py: what changed)
+    tools/build-plugins.py --base       and dist/StageRig-Plugins.zip: the pack whole, a new base
     tools/build-plugins.py --sources    and the source of every plugin in it,
                                         dist/StageRig-Plugins-Source.zip
 
@@ -374,12 +375,17 @@ def sources():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    ap.add_argument('--base', action='store_true', help='zip the pack whole: a new base, which everyone downloads again '
+                                                        '(without it, update-zips.py makes the small update)')
     ap.add_argument('--sources', action='store_true', help='also gather every plugin\'s source')
     a = ap.parse_args()
     root = stage()
     print('\n%s: %d plugins, %.0f MB unpacked' % (root, len(PLUGINS), size(root) / 1e6))
-    out = zip_pack()
-    print('%s: %.0f MB' % (out, out.stat().st_size / 1e6))
+    if a.base:
+        out = zip_pack()
+        print('%s: %.0f MB' % (out, out.stat().st_size / 1e6))
+    else:
+        print('dist/%s is left as it is: tools/update-zips.py "%s" makes the update from it' % (ZIP, PACK))
     if a.sources:
         out = sources()
         print('%s: %.0f MB' % (out, out.stat().st_size / 1e6))

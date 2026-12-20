@@ -31,6 +31,57 @@ DUSSEK = {'Modelled Grand Piano': ('grand_a', 'Grand A'), 'Modelled Upright Pian
           'Modelled Harpsichord': ('flemish', 'Harpsichord B'), 'Modelled Clavichord': ('clavichord', 'Clavichord'),
           'Modelled Concert Harp': ('harp', 'Harp A'), 'Modelled Celtic Harp': ('leverharp', 'Harp B'),
           'Modelled Vibraphone': ('vibraphone', 'Vibraphone'), 'Modelled Marimba': ('marimba', 'Marimba')}
+# StageRig Piano: Dussek's Grand K as the recording's microphones hear it, a mint piano, a fuller bass,
+# more ringing-along, a felt whose exponent rises up the keyboard (a clear hammer in the top octaves),
+# and 10 dB of Bass hardness (the sparkle of a hard touch in the bass and the middle)
+PIANO = {'instrument': 'grand_k', 'mic_position': '0', 'board_bass': '14', 'condition': '0', 'variation': '100', 'restrike': '1',
+         'sympathetic': '150', 'bass_hardness': '10', 'felt': 's:;p:21=0.65,45=0.9,60=1,72=1,84=2.5,108=3;c:;d:'}
+
+
+def piano_panel():
+    """Its knobs: (name, where it starts, [(effect, id, parameter, from, to)]); -1000 is the instrument,
+    0 the room reverb. Dussek's parameters by name, each over part of its range."""
+    def part(lo, hi, a, b): return ((a - lo) / (hi - lo), (b - lo) / (hi - lo))
+    def at(lo, hi, v): return (v - lo) / (hi - lo)
+    I = -1000
+    knobs = [('Brightness', 0.5, [(I, '', 'Hammer hardness') + part(-24, 24, -6, 6)]),
+             ('Sparkle', 0.5, [(I, '', 'Bass hardness') + part(-24, 24, 0, 20)]),
+             ('Hammer thump', at(-12, 8, 0), [(I, '', 'Action knock') + part(-40, 12, -12, 8)]),
+             ('Bass', at(0, 18, 14), [(I, '', 'Bass') + part(-12, 24, 0, 18)]),
+             ('Resonance', 0.5, [(I, '', 'Sympathetic resonance', 0.0, 1.0)]),
+             ('Pedal ring', at(-20, 12, -10), [(I, '', 'Pedal ring') + part(-40, 12, -20, 12)]),
+             ('Touch range', 0.5, [(I, '', 'Dynamics') + part(10, 70, 30, 60)]),
+             ('Room', 0.4, [(0, 'sym:late_level', 'Late Level', 0.0, 0.5), (0, 'sym:early_level', 'Early Level', 0.0, 0.25)]),
+             ('Room on', 1.0, [(0, '#on', 'on / off', 0.0, 1.0)])]
+    out = []
+    for name, value, targets in knobs:
+        k = {'name': name, 'value': round(value, 4), 'slot': -1,
+             'targets': [{'effect': e, 'paramId': i, 'paramName': n, 'min': round(lo, 4), 'max': round(hi, 4)} for e, i, n, lo, hi in targets]}
+        if name == 'Room on': k['switch'] = True
+        out.append(k)
+    return out
+
+
+def set_keys(c, values):
+    """Dussek's state is key, value, key, value... with a zero byte between: `values` put into it."""
+    parts = c.split(b'\0')
+    for k, v in values.items():
+        i = [j for j, x in enumerate(parts) if x == k.encode() and j % 2 == 1]
+        assert len(i) == 1, (k, i)
+        parts[i[0] + 1] = str(v).encode()
+    return b'\0'.join(parts)
+
+
+def stagerig_piano(folder=None):
+    p, plugin, stable = vst3('dussek.vst3', 'Christian Friedrich Coors', '0.5.0')
+    assert (PACK / 'vst3/dussek.vst3/Contents/Resources/instruments/grand_k').is_dir()
+    start = p.raw_state
+    state = with_component(start, set_keys(component(start), PIANO))
+    p.raw_state = state
+    export('StageRig Piano', plugin, stable, state, 'Grand K', panel=piano_panel())
+    if folder: play(p, 'StageRig Piano', folder)
+
+
 MASTER = 0.2        # the KR-106's master volume
 # (division, stop) as Aeolus names them; divisions 0-3 are Manual III, II, I and Pedal
 AEOLUS = {'Pipe Organ Full': [(2, 'Double Open Diapason\n16'), (2, 'Open Diapason\n8'), (2, 'Principal\n4'), (2, 'Twelfth\n2 2/3'),
@@ -56,10 +107,11 @@ def description(name, fmt, maker, version, file, uid):
             'hasARAExtension="0" uid="%s"/>' % (name, fmt, maker, version, file, uid, uid))
 
 
-def export(name, plugin, stable, state, sound):
+def export(name, plugin, stable, state, sound, panel=None):
     slot = {'plugin': plugin, 'state': ps.b64_encode(state), 'enabled': True, 'gainDb': 0.0, 'lowKey': 0, 'highKey': 127,
             'midiEffects': [], 'effects': [], 'stableId': stable, 'soundName': sound}
-    (EXPORTS / (name + '.json')).write_text(json.dumps({'slot': slot, 'stableId': stable, 'soundName': sound}, indent=1))
+    (EXPORTS / (name + '.json')).write_text(json.dumps(dict({'slot': slot, 'stableId': stable, 'soundName': sound},
+                                                            **({'panel': panel} if panel else {})), indent=1))
 
 
 def vst3(bundle, maker, version):
@@ -151,6 +203,7 @@ def main():
         p.raw_state = state
         export(name, plugin, stable, state, label)
         if folder: play(p, name, folder)
+    stagerig_piano(folder)
 
     p, plugin, stable = vst3('Aeolus.vst3', 'Arthur Benilov', '0.3.0')
     start = p.raw_state
@@ -175,4 +228,8 @@ def main():
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['piano']:          # offline-sounds.py piano [folder]: StageRig Piano alone
+        stagerig_piano(sys.argv[2] if len(sys.argv) > 2 else None)
+        sys.stdout.flush()
+        os._exit(0)
     main()
