@@ -283,3 +283,20 @@ PLUGINS = [
          take=[('SnapTune-2.6.0-Linux/SnapTune.vst3', 'vst3')],
          repo='NicoFerni/snaptune', ref='v2.6.0'),
 ]
+
+
+# Soundfonts that are not plugins: StageRig's General MIDI player reads them from
+# the pack's Soundfonts folder, and plays GeneralUser-GS.sf2 unless someone chose
+# another. `files` is (download, its sha256, where in the pack).
+GU = 'https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/684543d5e5efaef08d02be50dcda8d552478fa60/'
+SOUNDFONTS = [
+    dict(key='generaluser-gs', name='GeneralUser GS', version='2.0.3', maker='S. Christian Collins',
+         licence='GeneralUser GS License v2.0: free to use without restriction for music, private or commercial; may be passed on and changed',
+         about='All 128 General MIDI instruments and the drum kits, made to sound even from one instrument to the next: '
+               'the soundfont StageRig\'s General MIDI player plays',
+         home='https://www.schristiancollins.com/generaluser',
+         files=[(GU + 'GeneralUser-GS.sf2', '9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe',
+                 'Soundfonts/GeneralUser-GS.sf2'),
+                (GU + 'documentation/LICENSE.txt', '7b32efefdf95ce38a043799f0659853ddc00fbaa14d8c50f0aca16b9b8b405be',
+                 'licences/generaluser-gs/LICENSE.txt')]),
+]

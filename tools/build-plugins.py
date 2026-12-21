@@ -31,7 +31,7 @@ import argparse, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile,
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from plugins import PLUGINS
+from plugins import PLUGINS, SOUNDFONTS
 from dx7 import CARTRIDGES, URL as DX7_URL
 
 TOP = Path(__file__).resolve().parent.parent
@@ -257,6 +257,13 @@ def stage():
                            licence=p['licence'], formats=sorted(formats), ids=ids,
                            home='https://github.com/' + p['repo'], source='%s at %s' % (p['repo'], p['ref']),
                            **({'data': p['data']} if p.get('data') else {})))
+    for s in SOUNDFONTS:
+        print(s['name'], s['version'])
+        for url, digest, where in s['files']:
+            got = download(dict(name=s['name'], url=url, sha256=digest,
+                                file='%s-%s-%s' % (s['key'], s['version'], url.rsplit('/', 1)[1])))
+            (root / where).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(got, root / where)
     (root / 'plugins.json').write_text(json.dumps(dict(plugins=listed), indent=1, ensure_ascii=False) + '\n')
     lines = ['StageRig Plugins', '================', '',
              'Free plugins for StageRig, gathered by StageRig Sounds',
@@ -271,6 +278,10 @@ def stage():
                       '  Licence: ' + p['licence'], '  https://github.com/' + p['repo'], '']
             if p.get('credit'):
                 lines[-1:-1] = ['  ' + l for l in p['credit']]
+    lines += ['Soundfonts', '----------', '']
+    for s in SOUNDFONTS:
+        lines += ['%s %s' % (s['name'], s['version']), '  ' + s['about'], '  By ' + s['maker'],
+                  '  Licence: ' + s['licence'], '  ' + s['home'], '']
     lines += dx7_cartridges(root)
     (root / 'CREDITS.txt').write_text('\n'.join(lines))
     # The ready sounds made with these plugins (tools/plugin-sounds.py), in the pack's Sounds folder

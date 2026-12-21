@@ -124,6 +124,11 @@ is bought there. The source build is the same plugin without that check.
 | **ZL Equalizer 2** | A dynamic equalizer: tames a harsh or boomy note only when it sounds |
 | **Calf Studio Gear** | Classic effects and synths: reverb, chorus, phaser, rotary speaker, vintage delay, organ |
 
+The pack also carries **GeneralUser GS** 2.0.3 by S. Christian Collins
+(`Soundfonts/GeneralUser-GS.sf2`), the soundfont StageRig's General MIDI player
+plays unless you choose another: all 128 General MIDI instruments and the drum
+kits. Its licence lets anyone use it for music and pass it on.
+
 OB-Xf and Odin 2 read their sound banks only from a folder of their own
 (`~/.local/share/Surge Synth Team/OB-Xf`, `~/.local/share/odin2/Soundbanks`),
 so the pack carries the banks in `Plugin data/` and installing links them
