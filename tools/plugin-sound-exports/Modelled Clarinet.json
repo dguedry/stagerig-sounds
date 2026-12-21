@@ -1,0 +1,96 @@
+{
+ "slot": {
+  "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Weidinger\" format=\"VST3\" category=\"Instrument\" manufacturer=\"Christian Friedrich Coors\" version=\"0.5.1\" file=\"weidinger.vst3\" uniqueId=\"452602ab\" isInstrument=\"1\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"0\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"452602ab\"/>",
+  "state": "1306.VMjLgDQA...O+fWarAhckI2bo8la8HRLt.iHfTlai8FYo41Y8HRUTYTK3HxO9.BOVMEUy.Ea0cVZtMEcgQWY9vSRC8Vav8lak4Fc9fSN03RY3TTV1kULWYWRxDVaIcEVygCLW4hKC4RY3TTV1kULWkWTWgkdUEyUnUULY8FMwbUYAY2U4E0UXoWUwbULUwlX4sVLgQWPPwjKXYUVxE0Qt3hZrEVdQ0lXv.iUYQWTG4RZ2YEV3sFagsVTG4xb3vlX1clQt3BSxf0Y2YUVkkkUZIWUF4hKTckVt.0UXgFLCwjMtISX0AiUOcmKCwjMPYkVmMlUOYmboM1aUEyX33RdNIGNV8Ddhk1RvH2PZ8FLSwTLtLDS1IWZYIGNwDFdvL0Rz3xPtDSUFEVcMYkV5slLWkVUsIVLUYjKtbCLWoVPskUYMczXmE0UYUVUrElZ3.yUtbCLWoVPskUYAcEV3UjUgsVTWkEdMIyUnUULY8FMwbUYAY1X0cmUiMWUF4hct3RVzPiUXM2ZwfUdA4RSv3hYicVRWo0YQckV0QiQtbmKCwjK5YkVogSQhUWSWokdqESXzEjYL4hdVoUZ3TTVu0zQicFMwf0ZA4BStnmUZkFNvHlcEECVuQSLY4BUCwjK5YkVogSQgU1YG4xbtj1R3Q0PtL2ZwfUY2EyUzDDTKc2LnwDLt.UXu0TLWIGNqQlKtj1R5A0TNQiZS4DMlMjS1I1TN4hdVoUZ3rlXkc1QtX2LnwDLt.UXu0TLWgGNUQlK5IESzgzTM4hdVoUZ3rlXk81QtX2LB0jdpMkSzn1TNMiYCwjLpMjKysVLXU1cwbkcEYzX5UEahQWPtvjK5YkVogSQgU1ZWgkLA4BStnmUZkFNEEVYAckV50jQZ4hKC4xbqECVkkjLWYWQFMldUwlXzEjKL4hdVoUZ3rlXks1UXISPtvjK5YkVogyZhUVPWokdMYjVt3xPtn1ZwHldEwVXoUULWIWUrM1Z2YjK14hYhUGNVElKtLjKogCagkVUrIld3TjXuEkLX4VPtzjdtLjK5UkUgYWUrI1YvXUVzE0QtXmKtL1ZvXjXqkzUXMWUrEld3.iVqs1QtXmKlgEdEEiX4gSUgASTWkkKtLjKskjLgIycF4hctXVVxU0QioWUrIlKtLjKnkzUXkWSxbULqwFV3UjQiUWPtvjKtbTXvPSLYsVRG4BLtLjK1cmUiQ2XVkEd3.iXqE0QtXmKPg0aIcjKy3xPtb1ZrIVYMcUV5EjKL4BVWoEdQc0XmcWLWY2cVgEMUwlXtPzPtfVRWgUdMIyU4giQgUWPtvjKhYTXuEkUYUFLwDlZUYjK24hcYI2ZFk0Z3TjV0cmQY4hKC4Ra2YkVpUULWo2ZVE1ZAYFS34xPtbVVFM1ZIczX0UkLX4FNEMVcA4BStPjUZgGNUgkZQYUVpEjKL4BTVo0YiEyU1UkQYc1cwb0azXjK14hKY8VQwjUYMISX4E0UYQWUGMVc3TkVzEjKL4BTVo0YiEyU4gCaYoGNUoEcA4BSt.kUZc1XwbkcEwVXu0TLW8FMF4hct3RVuUTLYU1cVk0YI0VXksFag4hKC4hZqYEVsgSUgcVPxbUdUYkXksFag4hKC4hZqYEVsgyZYs1cFMVY3vlXuMlUZQWQFEVYqwVXt3xPtTFNEkkcYEyU1UDahcFLVkkdUwlX4gSUYQWTwbUYAY1Jt3BOujzPu0Fbu4VYtQmO77hUSQ0LPwVcmklaSQWXzUlO..",
+  "enabled": true,
+  "gainDb": 0.0,
+  "lowKey": 0,
+  "highKey": 127,
+  "midiEffects": [],
+  "effects": [],
+  "stableId": "vst3:452602ab",
+  "soundName": "Clarinet"
+ },
+ "stableId": "vst3:452602ab",
+ "soundName": "Clarinet",
+ "panel": [
+  {
+   "name": "Vibrato",
+   "value": 0.0,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": -1000,
+     "paramId": "",
+     "paramName": "Vibrato",
+     "min": 0.0,
+     "max": 1.0
+    }
+   ]
+  },
+  {
+   "name": "Air",
+   "value": 0.0,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": -1000,
+     "paramId": "",
+     "paramName": "Air added",
+     "min": 0.0,
+     "max": 1.0
+    }
+   ]
+  },
+  {
+   "name": "Touch range",
+   "value": 0.5,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": -1000,
+     "paramId": "",
+     "paramName": "Dynamics",
+     "min": 0.3333,
+     "max": 0.8333
+    }
+   ]
+  },
+  {
+   "name": "Hall",
+   "value": 0.4,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 0,
+     "paramId": "sym:late_level",
+     "paramName": "Late Level",
+     "min": 0.0,
+     "max": 0.5
+    },
+    {
+     "effect": 0,
+     "paramId": "sym:early_level",
+     "paramName": "Early Level",
+     "min": 0.0,
+     "max": 0.25
+    }
+   ]
+  },
+  {
+   "name": "Hall on",
+   "value": 1.0,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 0,
+     "paramId": "#on",
+     "paramName": "on / off",
+     "min": 0.0,
+     "max": 1.0
+    }
+   ],
+   "switch": true
+  }
+ ]
+}

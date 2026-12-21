@@ -73,10 +73,8 @@ Each is free software by its own makers, as they release it for Linux,
 unchanged; ZynAddSubFX and Calf, whose makers publish no Linux build, are
 built here from their source, with a small change so they find their sounds
 and pictures beside the plugin (`tools/source-builds/`). Dussek is built here
-too, from its 0.5.0 source with one added control (Bass hardness, which the
-StageRig Piano's Sparkle knob turns; offered to its maker as
-[ccoors/dussek#6](https://github.com/ccoors/dussek/pull/6)) and one added piano,
-Grand K, made from its Grand A. One format each
+too, from its 0.5.1 source as it is, with one added piano, Grand K, made from
+its Grand A; Weidinger, its brass plugin, is built with it. One format each
 (VST3, LV2 or CLAP), so StageRig lists each once. Calf's editor windows need GTK 2,
 which the package recommends.
 The x42 plugins with a window (setBfree, AVL Drumkits, and x42's Equalizer,
@@ -94,6 +92,7 @@ is bought there. The source build is the same plugin without that check.
 | **Ultramaster KR-106** | The Roland Juno-6, Juno-60 and Juno-106: pads, strings and basses through that chorus, with the Junos' factory patches |
 | **Six Sines** | A modern FM synthesizer: glassy electric pianos, bells, basses, with 216 factory patches |
 | **Dussek** | Physically modelled pianos, harpsichords, a clavichord, harps and mallets, with no samples |
+| **Weidinger** | Dussek's brass, modelled the same way: a trumpet, a French horn, trombones, a tuba, and a clarinet. Its maker calls it a preview |
 | **Aeolus** | A pipe organ: three manuals, pedals and 54 stops to pull |
 | **Monique** | A monophonic synthesizer for leads and basses |
 | **RipplerX** | Physically modelled marimbas, bells, plucked and struck sounds |

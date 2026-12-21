@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The ready sounds on Ultramaster KR-106, Dussek, Aeolus and Six Sines, made
+"""The ready sounds on Ultramaster KR-106, Dussek, Weidinger, Aeolus and Six Sines, made
 without StageRig: writes their exports into tools/plugin-sound-exports, where
 plugin-sounds.py takes them from (its OWN| sounds).
 
@@ -31,6 +31,52 @@ DUSSEK = {'Modelled Grand Piano': ('grand_a', 'Grand A'), 'Modelled Upright Pian
           'Modelled Harpsichord': ('flemish', 'Harpsichord B'), 'Modelled Clavichord': ('clavichord', 'Clavichord'),
           'Modelled Concert Harp': ('harp', 'Harp A'), 'Modelled Celtic Harp': ('leverharp', 'Harp B'),
           'Modelled Vibraphone': ('vibraphone', 'Vibraphone'), 'Modelled Marimba': ('marimba', 'Marimba')}
+# Weidinger's blown instruments (Dussek's second plugin, built from the same source): each a
+# player who slurs keys that overlap and tongues the rest, a chord a section of up to six
+WEIDINGER = {'Modelled Trumpet': ('trumpet', 'Trumpet'), 'Modelled French Horn': ('horn', 'Horn'),
+             'Modelled Trombone': ('tenor_trombone', 'Tenor trombone'), 'Modelled Bass Trombone': ('bass_trombone', 'Bass trombone'),
+             'Modelled Tuba': ('tuba', 'Tuba'), 'Modelled Clarinet': ('clarinet', 'Clarinet')}
+
+
+def brass_panel(name):
+    """A blown instrument's knobs: -1000 is the instrument, 0 the reverb. The clarinet has no growl or flutter."""
+    I = -1000
+    knobs = [('Vibrato', 0.0, [(I, '', 'Vibrato', 0.0, 1.0)]),
+             ('Air', 0.0, [(I, '', 'Air added', 0.0, 1.0)])]
+    if name != 'Modelled Clarinet':
+        knobs += [('Growl', 0.0, [(I, '', 'Growl', 0.0, 1.0)]),
+                  ('Flutter', 0.0, [(I, '', 'Flutter', 0.0, 1.0)])]
+    knobs += [('Touch range', 0.5, [(I, '', 'Dynamics', (30 - 10) / 60, (60 - 10) / 60)]),
+              ('Hall', 0.4, [(0, 'sym:late_level', 'Late Level', 0.0, 0.5), (0, 'sym:early_level', 'Early Level', 0.0, 0.25)]),
+              ('Hall on', 1.0, [(0, '#on', 'on / off', 0.0, 1.0)])]
+    out = []
+    for n, value, targets in knobs:
+        k = {'name': n, 'value': round(value, 4), 'slot': -1,
+             'targets': [{'effect': e, 'paramId': i, 'paramName': pn, 'min': round(lo, 4), 'max': round(hi, 4)} for e, i, pn, lo, hi in targets]}
+        if n == 'Hall on': k['switch'] = True
+        out.append(k)
+    return out
+
+
+def weidinger(folder=None):
+    p, plugin, stable = vst3('weidinger.vst3', 'Christian Friedrich Coors', '0.5.1')
+    start = p.raw_state
+    for name, (folder_name, label) in WEIDINGER.items():
+        assert (PACK / 'vst3/weidinger.vst3/Contents/Resources/instruments' / folder_name).is_dir(), folder_name
+        c = component(start)
+        assert c.count(b'\0instrument\0trumpet\0') == 1
+        state = with_component(start, c.replace(b'\0instrument\0trumpet\0', b'\0instrument\0' + folder_name.encode() + b'\0'))
+        p.raw_state = state
+        export(name, plugin, stable, state, label, panel=brass_panel(name))
+        # a reset has Weidinger build its players again, and they are silent until it has
+        if folder: play(p, name, folder, keys=BRASS_KEYS[folder_name], reset=False)
+
+
+# the chord the level probe plays, inside each one's range
+BRASS_KEYS = {'trumpet': (60, 64, 67, 72), 'horn': (48, 55, 60, 64), 'tenor_trombone': (43, 48, 52, 55),
+              'bass_trombone': (36, 43, 48, 52), 'tuba': (31, 36, 43, 48), 'clarinet': (55, 60, 64, 67)}
+
+
 # StageRig Piano: Dussek's Grand K as the recording's microphones hear it, a mint piano, a fuller bass,
 # more ringing-along, a felt whose exponent rises up the keyboard (a clear hammer in the top octaves),
 # and 10 dB of Bass hardness (the sparkle of a hard touch in the bass and the middle)
@@ -73,7 +119,7 @@ def set_keys(c, values):
 
 
 def stagerig_piano(folder=None):
-    p, plugin, stable = vst3('dussek.vst3', 'Christian Friedrich Coors', '0.5.0')
+    p, plugin, stable = vst3('dussek.vst3', 'Christian Friedrich Coors', '0.5.1')
     assert (PACK / 'vst3/dussek.vst3/Contents/Resources/instruments/grand_k').is_dir()
     start = p.raw_state
     state = with_component(start, set_keys(component(start), PIANO))
@@ -157,15 +203,14 @@ def kr106_state(c, values):
     return c[:4] + struct.pack('<%df' % count, *now) + c[4 + 4 * count:]
 
 
-def play(p, name, folder):
+def play(p, name, folder, keys=(48, 60, 64, 67), reset=True):
     import numpy as np, soundfile
     from mido import Message
     for _ in range(4):          # Dussek builds an instrument in the background and takes it as it plays
-        p([], duration=0.3, sample_rate=48000)
+        p([], duration=0.3, sample_rate=48000, reset=reset)
         time.sleep(0.5)
-    keys = (48, 60, 64, 67)
     a = p([Message('note_on', note=n, velocity=90, time=0.0) for n in keys] + [Message('note_off', note=n, time=3.0) for n in keys],
-          duration=5, sample_rate=48000, buffer_size=256)
+          duration=5, sample_rate=48000, buffer_size=256, reset=reset)
     power = (a ** 2).mean(axis=0)
     total = np.concatenate([[0.0], np.cumsum(power[:int(1.5 * 48000)])])
     w = int(0.4 * 48000)
@@ -191,7 +236,7 @@ def main():
         export(name, plugin, stable, state, program[4:])
         if folder: play(p, name, folder)
 
-    p, plugin, stable = vst3('dussek.vst3', 'Christian Friedrich Coors', '0.5.0')
+    p, plugin, stable = vst3('dussek.vst3', 'Christian Friedrich Coors', '0.5.1')
     start = p.raw_state
     for name, (folder_name, label) in DUSSEK.items():
         assert (PACK / 'vst3/dussek.vst3/Contents/Resources/instruments' / folder_name).is_dir(), folder_name
@@ -204,6 +249,7 @@ def main():
         export(name, plugin, stable, state, label)
         if folder: play(p, name, folder)
     stagerig_piano(folder)
+    weidinger(folder)
 
     p, plugin, stable = vst3('Aeolus.vst3', 'Arthur Benilov', '0.3.0')
     start = p.raw_state
@@ -230,6 +276,10 @@ def main():
 if __name__ == '__main__':
     if sys.argv[1:2] == ['piano']:          # offline-sounds.py piano [folder]: StageRig Piano alone
         stagerig_piano(sys.argv[2] if len(sys.argv) > 2 else None)
+        sys.stdout.flush()
+        os._exit(0)
+    if sys.argv[1:2] == ['brass']:        # offline-sounds.py brass [folder]: Weidinger's alone
+        weidinger(sys.argv[2] if len(sys.argv) > 2 else None)
         sys.stdout.flush()
         os._exit(0)
     main()

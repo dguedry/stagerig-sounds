@@ -1,10 +1,9 @@
 #!/bin/bash
-# Runs inside ubuntu:22.04: builds Dussek (its VST3) from source with one added
-# control, Bass hardness (dussek.patch; offered to its maker as
-# https://github.com/ccoors/dussek/pull/6), packs it as its maker's own script
-# does, and adds one piano made from its Grand A: Grand K, the piano of the
-# ready sound "StageRig Piano".
-#   /src  the source, patched (read only)     /out  where dussek-linux goes
+# Runs inside ubuntu:22.04: builds Dussek and Weidinger, its brass plugin (their
+# VST3s), from source, packs them as their maker's own script does, and adds one
+# piano made from Dussek's Grand A: Grand K, the piano of the ready sound
+# "StageRig Piano".
+#   /src  the source (read only)     /out  where dussek-linux goes
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
@@ -17,9 +16,11 @@ rustc --version
 cp -a /src /build && cd /build
 git config --global --add safe.directory /build
 cmake -S plugin -B plugin/build -DCMAKE_BUILD_TYPE=Release >/dev/null
-cmake --build plugin/build -j"$(nproc)" --target dussek-vst3 >/dev/null
+cmake --build plugin/build -j"$(nproc)" --target dussek-vst3 weidinger-vst3 >/dev/null
 # only what every desktop has, as its maker's release checks
-objdump -p plugin/build/bin/dussek.vst3/Contents/x86_64-linux/dussek.so | awk '/NEEDED/{print $2}'
+for p in dussek weidinger; do
+    objdump -p plugin/build/bin/$p.vst3/Contents/x86_64-linux/$p.so | awk '/NEEDED/{print $2}'
+done
 D=$(plugin/tools/package.sh linux | tail -n 1)
 python3 - "$D/instruments" <<'PY'
 import json, shutil, sys, os

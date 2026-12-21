@@ -251,6 +251,15 @@ SOUNDS = [
     own('Modelled Celtic Harp', 'Guitars', 'A Celtic lever harp, on Dussek', 'hall'),
     own('Modelled Vibraphone', 'Mallets & Bells', 'A vibraphone with its motor running, on Dussek', 'room'),
     own('Modelled Marimba', 'Mallets & Bells', 'A marimba, on Dussek', 'room'),
+    # Weidinger's blown instruments (Dussek's brass plugin, a preview its maker calls experimental): keys that
+    # overlap slur, a gap tongues, a chord is a section; the mod wheel adds air. Knobs: offline-sounds.py
+    own('Modelled Trumpet', 'Brass', 'A trumpet that is played, not sampled: overlap keys to slur, lift to tongue, a chord is a section; '
+        'knobs for vibrato, air, growl and flutter, on Weidinger', 'hall'),
+    own('Modelled French Horn', 'Brass', 'A French horn that slurs and tongues as you play, on Weidinger', 'hall'),
+    own('Modelled Trombone', 'Brass', 'A tenor trombone that slurs and tongues as you play, on Weidinger', 'hall'),
+    own('Modelled Bass Trombone', 'Brass', 'A bass trombone that slurs and tongues as you play, on Weidinger', 'hall'),
+    own('Modelled Tuba', 'Brass', 'A tuba that slurs and tongues as you play, on Weidinger', 'hall'),
+    own('Modelled Clarinet', 'Woodwinds', 'A clarinet that slurs and tongues as you play, on Weidinger', 'hall'),
     # Aeolus's pipe organ, stops drawn (it has a church of its own: no reverb here)
     own('Pipe Organ Full', 'Organs', 'The full organ: principals, mixtures and reeds, on Aeolus'),
     own('Pipe Organ Principals', 'Organs', 'A hymn organ: the principals, 8, 4 and 2 foot, on Aeolus'),

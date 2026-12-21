@@ -1,0 +1,124 @@
+{
+ "slot": {
+  "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Weidinger\" format=\"VST3\" category=\"Instrument\" manufacturer=\"Christian Friedrich Coors\" version=\"0.5.1\" file=\"weidinger.vst3\" uniqueId=\"452602ab\" isInstrument=\"1\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"0\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"452602ab\"/>",
+  "state": "1304.VMjLg7PA...O+fWarAhckI2bo8la8HRLt.iHfTlai8FYo41Y8HRUTYTK3HxO9.BOVMEUy.Ea0cVZtMEcgQWY9vSRC8Vav8lak4Fc9fSNz3RY3TTV1kULWYWRxDVaIcEVygCLW4hKC4RY3TTV1kULWkWTWgkdUEyUnUULY8FMwbUYAY2U4E0UXoWUwbULUwlX4sVLgQWPPwjKXYUVxE0Qt3hZrEVdQ0lXv.iUYQWTG4hdIc0XyEzUYoWPPEVcIcjXtEjKtjWSVgkbUEyUrslQgsVPt3BLqYjK5UDaXgiK44TM3DSXyAyTLYmK44jZqYEVsAyPLYCVWo0Zic0S1I2PgUGLowjLyHUS1XlUZgCQo0jctLDS1fkQgUGNrIFN5IkS14hYis1cwDVZqYzXzfCLXASRsM1ZA4hKkgSQYYWVwbUdQcEV5UULWsFMFkUY3TjKkgSQYYWVwbkcEwlXmAiUYoWUrIVd3rFVqMlUZQGNvbkKXISXxU0UgsVPtvjKPYEYzUjUg8VSwHlKPMUStf0UXg2ZVgkdqESXzEDTLYmKC4xbqECVkEjLgk2ZFM1a3vVXtfzPtL2ZwfUYQYkV4E0UXQWSVkkKtLjKysVLXUVSGI1YMYkVzMlQt.iKC4xbqECVkcWLWMSPPsjcyfFSv3BTg8VSwbkb3TEYtnmTLQGRS0jK5YkVogSQgU1aG4hcyHTS5o1TNQiZS4zLlMDSxn1PtL2ZwfUYIIyUyDjKLQGRS0jK5YkVogyZhU1ZG4xbDk1R3Q0PtL2ZwfUYIIyU0DjKLQGTC0DMpMkSzn1PNMiK40DMt.UXu0TLWIGNEI1YQczXqkTag4hKC4xbqECVkcWLWQSQwLlKtLjKysVLXU1cwbkcqYzXoclQtXmKPE1aMEyU3gSQhcVTGM1ZI0VXt3xPtL2ZwfUYIIyUzTTLi4hKC4xbqECVkkjLWY2ZFMVZmYjK14hKY8VSGM1YzDCVqgSQgsVVWkkbA4BStfjLgUGLF4hctXGV0QSLXsVRGMVYAckV50jQZ4BTC0jct3xXqAiQhsVRWg0bUwVX5EjKL4BTWk0bAcUV3UjUgsFMFMVYyYUVzDjKL4BRrI1YMIiXkAiUioWUF4hctXWV3gSLiIWPtvjKXYTXvD0QisVRG4hctXFV3UTLhkGNqM1aIwlXmEkLg4hKC4hc2Y0XzMlUYgWPP0jct3hXxUUag0VUrIVYMcUV5EjKL4BQVoEdA4hS14BTX8VRxbUdUYzXt3xPtDyZrIldUcEVxgSQhIWQVQ1ZIcjK24hYXgWQwHVd3.iX0cWLg4hKC4Ra2YkVpUULWMGNFk0ZAAEStHlQg8VTVkUYmESXxEkQtXmK1kkbqYTVqgSQi8FLVkkKHkFS14BTXwVTWkEdQISXvzjQZUVTxDlKtLjKmsFahUVQFkkZUYTVt3xPtn1ZVgUa3TjXqEkUXIGNUoEcA4BSt.kUZc1XwbUd3DiX5UEagASTxDVYqwVXt3xPtn1ZVgUa3.iX0kkQiU1ZrElKtLjKpslUX0FNEI1YzXkVogSUZQWPtvjKPYkVmMVLWIWUVgEdzDyUuQiQtXmKtj0aEESVkAiUXYGNvH1ZEIyUuQiQtXmKtj0aEESVkkkUYIWTxbUcIckVssFagc1cwb0azXjK14hcWUVTFIFa3TjXmkzUXMWUFM1ZIIiXkUEagoFNvbkKy7jK77RRC8Vav8lak4Fc9vyKVMEUy.Ea0cVZtMEcgQWY9..",
+  "enabled": true,
+  "gainDb": 0.0,
+  "lowKey": 0,
+  "highKey": 127,
+  "midiEffects": [],
+  "effects": [],
+  "stableId": "vst3:452602ab",
+  "soundName": "Trumpet"
+ },
+ "stableId": "vst3:452602ab",
+ "soundName": "Trumpet",
+ "panel": [
+  {
+   "name": "Vibrato",
+   "value": 0.0,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": -1000,
+     "paramId": "",
+     "paramName": "Vibrato",
+     "min": 0.0,
+     "max": 1.0
+    }
+   ]
+  },
+  {
+   "name": "Air",
+   "value": 0.0,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": -1000,
+     "paramId": "",
+     "paramName": "Air added",
+     "min": 0.0,
+     "max": 1.0
+    }
+   ]
+  },
+  {
+   "name": "Growl",
+   "value": 0.0,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": -1000,
+     "paramId": "",
+     "paramName": "Growl",
+     "min": 0.0,
+     "max": 1.0
+    }
+   ]
+  },
+  {
+   "name": "Flutter",
+   "value": 0.0,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": -1000,
+     "paramId": "",
+     "paramName": "Flutter",
+     "min": 0.0,
+     "max": 1.0
+    }
+   ]
+  },
+  {
+   "name": "Touch range",
+   "value": 0.5,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": -1000,
+     "paramId": "",
+     "paramName": "Dynamics",
+     "min": 0.3333,
+     "max": 0.8333
+    }
+   ]
+  },
+  {
+   "name": "Hall",
+   "value": 0.4,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 0,
+     "paramId": "sym:late_level",
+     "paramName": "Late Level",
+     "min": 0.0,
+     "max": 0.5
+    },
+    {
+     "effect": 0,
+     "paramId": "sym:early_level",
+     "paramName": "Early Level",
+     "min": 0.0,
+     "max": 0.25
+    }
+   ]
+  },
+  {
+   "name": "Hall on",
+   "value": 1.0,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 0,
+     "paramId": "#on",
+     "paramName": "on / off",
+     "min": 0.0,
+     "max": 1.0
+    }
+   ],
+   "switch": true
+  }
+ ]
+}
