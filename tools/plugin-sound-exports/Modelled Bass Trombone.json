@@ -15,6 +15,41 @@
  "soundName": "Bass trombone",
  "panel": [
   {
+   "name": "Brightness",
+   "value": 0.5,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 0,
+     "paramId": "",
+     "paramName": "Level H",
+     "min": 0.0052,
+     "max": 0.0255
+    },
+    {
+     "effect": 0,
+     "paramId": "",
+     "paramName": "Level 3",
+     "min": 0.0091,
+     "max": 0.0216
+    }
+   ]
+  },
+  {
+   "name": "Attack",
+   "value": 0.7692,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 1,
+     "paramId": "",
+     "paramName": "Attack Boost",
+     "min": 0.0,
+     "max": 0.65
+    }
+   ]
+  },
+  {
    "name": "Vibrato",
    "value": 0.0,
    "slot": -1,
@@ -71,6 +106,21 @@
    ]
   },
   {
+   "name": "Solo",
+   "value": 0.0,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": -1000,
+     "paramId": "",
+     "paramName": "Solo",
+     "min": 0.0,
+     "max": 1.0
+    }
+   ],
+   "switch": true
+  },
+  {
    "name": "Touch range",
    "value": 0.5,
    "slot": -1,
@@ -90,14 +140,14 @@
    "slot": -1,
    "targets": [
     {
-     "effect": 0,
+     "effect": 2,
      "paramId": "sym:late_level",
      "paramName": "Late Level",
      "min": 0.0,
      "max": 0.5
     },
     {
-     "effect": 0,
+     "effect": 2,
      "paramId": "sym:early_level",
      "paramName": "Early Level",
      "min": 0.0,
@@ -111,7 +161,7 @@
    "slot": -1,
    "targets": [
     {
-     "effect": 0,
+     "effect": 2,
      "paramId": "#on",
      "paramName": "on / off",
      "min": 0.0,
@@ -119,6 +169,18 @@
     }
    ],
    "switch": true
+  }
+ ],
+ "effects": [
+  {
+   "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Calf Equalizer 5 Band\" format=\"LV2\" category=\"Equaliser Plugin\" manufacturer=\"Calf Studio Gear\" version=\"\" file=\"http://calf.sourceforge.net/plugins/Equalizer5Band\" uniqueId=\"2271f19f\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"2\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"2271f19f\"/>",
+   "state": "1513.7fFczAmNu7xXgwlYtL2a0I2XkY1axcVYt3VYz8BbrU2Yo41buTTb0EFaooWYxUiPg4FYuLWX1UFYSQWXzUlOJjPXf.2bkQmNPIWYyUFcfriBIvlcxnSXvAGaoU1bT8FH7fFczAmNu7xXgwlYtL2a0I2XkY1axcVYt3VYz8BbrU2Yo41buTTb0EFaooWYxUiPg4FY9.xNJj.a1IiNv8lbzAxVJjPBrYmL5LWdsI1arAhHg4VXrkmdkImHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHRXtEFa4oWYx8UauQVYh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHhkGbgM2bh.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHnM2WgMFcoYWYh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHnM2WlIWYwIBH6nPBI.2bkQmN1EFa0UFHxTCLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhf1bewVY1UFah.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHnM2WwIBH6nPBI.2bkQmN1EFa0UFHv3xMvbiBIzEHr.xVJjPBrYmL5LWdsI1arAhHo4FYoYWZjUWXrMmHfriBIj.byUFc5XWXrUWYfDiKvnPBcABKfrkBIj.a1IiNykWah8FafHBakYWYr8UZtIBH6nPBI.2bkQmN1EFa0UFHw3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvVY1UFae8VczIBH6nPBI.2bkQmN1EFa0UFHw3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhv1beE1XzklckIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhv1beYlbkEmHfriBIj.byUFc5XWXrUWYfDCLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhv1bewVY1UFah.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHrM2WwIBH6nPBI.2bkQmN1EFa0UFHv3xMvbiBIzEHr.xVJjPBrYmL5LWdsI1arAhHvEyWgMFcoYWYh.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHvEyWlIWYwIBH6nPBI.2bkQmN1EFa0UFHxTCLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHvEyWrUlckwlHfriBIj.byUFc5XWXrUWYfDiKvnPBcABKfrkBIj.a1IiNykWah8FafHBbw7Ubh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHvIyWgMFcoYWYh.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHvIyWlIWYwIBH6nPBI.2bkQmN1EFa0UFHw.CLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHh.mLewVY1UFah.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHvIyWwIBH6nPBI.2bkQmN1EFa0UFHw3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHh.2LeE1XzklckIBH6nPBI.2bkQmN1EFa0UFHw3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHh.2LeYlbkEmHfriBIj.byUFc5XWXrUWYfXCLv.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBby7EakYWYrIBH6nPBI.2bkQmN1EFa0UFHw3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHh.2LeEmHfriBIj.byUFc5XWXrUWYf.iK1nPBcABKfrkBIj.a1IiNykWah8FafHhdu8Vah.xNJjPBvMWYzoicgwVckABLtHSMJjPWf3hBJ.",
+   "bypassed": false
+  },
+  {
+   "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Calf Transient Designer\" format=\"LV2\" category=\"Dynamics Plugin\" manufacturer=\"Calf Studio Gear\" version=\"\" file=\"http://calf.sourceforge.net/plugins/TransientDesigner\" uniqueId=\"f679690e\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"2\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"f679690e\"/>",
+   "state": "1103.7fFczAmNu7xXgwlYtL2a0I2XkY1axcVYt3VYz8BbrU2Yo41buPkbg41boUlazQTYyk1YtUlbuLWX1UFYSQWXzUlOJjPXf.2bkQmNPIWYyUFcfriBIvlcxnSXvAGaoU1bT8FH7fFczAmNu7xXgwlYtL2a0I2XkY1axcVYt3VYz8BbrU2Yo41buPkbg41boUlazQTYyk1YtUlb9.xNJj.a1IiNv8lbzAxVJjPBrYmL5LWdsI1arAhHgQGcgM1ZeI1auMGch.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHgQGcgM1ZeQWZsUlHfriBIj.byUFc5XWXrUWYfLCLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHhkGbgM2bh.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHjk1bvwVX4IBH6nPBI.2bkQmN1EFa0UFHx.CLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhPVZyAGagk2WzglbkMGZuwFYh.xNJjPBvMWYzoicgwVckABLt.CLvHCMzDCMwnPBcABKfrkBIj.a1IiNykWah8FafHBZoAWXyMmHfriBIj.byUFc5XWXrUWYfDCLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhfFbe01ajUlHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBakYWYr8UZtIBH6nPBI.2bkQmN1EFa0UFHw3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvVY1UFae8VczIBH6nPBI.2bkQmN1EFa0UFHw3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvVZyQWYtIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhv1ausVXnUVXjIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhv1avE1byIBH6nPBI.2bkQmN1EFa0UFH0.CLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvFbe01ajUlHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHRaogmHfriBIj.byUFc5XWXrUWYfDiKvnPBcABKfrkBIj.a1IiNykWah8FafHhbkwVYgMWYeI1auMGch.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHxUFakE1bk8Eco0VYh.xNJjPBvMWYzoicgwVckAxLv.iKvnPBcABKfrkBIj.a1IiNykWah8FafHxb0MGcgklaeQGZxU1bn8FajIBH6nPBI.2bkQmN1EFa0UFHw3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhXWZkcmHfriBIj.byUFc5XWXrUWYf.iKvnPBcAhKJn.",
+   "bypassed": false
   }
  ]
 }

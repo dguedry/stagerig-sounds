@@ -257,7 +257,7 @@ SOUNDS = [
     # Weidinger's blown instruments (Dussek's brass plugin, a preview its maker calls experimental): keys that
     # overlap slur, a gap tongues, a chord is a section; the mod wheel adds air. Knobs: offline-sounds.py
     own('Modelled Trumpet', 'Brass', 'A trumpet that is played, not sampled: overlap keys to slur, lift to tongue, a chord is a section; '
-        'knobs for vibrato, air, growl and flutter, on Weidinger', 'hall'),
+        'with Solo on, hold a key and tap another for a lip trill; knobs for brightness, attack, vibrato, air, growl and flutter, on Weidinger', 'hall'),
     own('Modelled French Horn', 'Brass', 'A French horn that slurs and tongues as you play, on Weidinger', 'hall'),
     own('Modelled Trombone', 'Brass', 'A tenor trombone that slurs and tongues as you play, on Weidinger', 'hall'),
     own('Modelled Bass Trombone', 'Brass', 'A bass trombone that slurs and tongues as you play, on Weidinger', 'hall'),

@@ -38,22 +38,41 @@ WEIDINGER = {'Modelled Trumpet': ('trumpet', 'Trumpet'), 'Modelled French Horn':
              'Modelled Tuba': ('tuba', 'Tuba'), 'Modelled Clarinet': ('clarinet', 'Clarinet')}
 
 
+def brass_effects():
+    """Before a blown instrument's hall: an equaliser for its Brightness knob (a high shelf and a wide band over it,
+    because the knob moves a level in a straight line and one shelf alone would cut far more than it lifts) and a
+    transient shaper for its Attack knob."""
+    clav = importlib.import_module('clav')            # its Calf effect writer
+    eq = clav.Fx('Equalizer5Band', 'Calf Equalizer 5 Band', 'Equaliser Plugin', hs_active=1, hs_freq=2500.0, hs_level=1.0,
+                 p3_active=1, p3_freq=6000.0, p3_q=0.6, p3_level=1.0)
+    shaper = clav.Fx('TransientDesigner', 'Calf Transient Designer', 'Dynamics Plugin', attack_boost=0.0)
+    return clav, eq, shaper
+
+
 def brass_panel(name):
-    """A blown instrument's knobs: -1000 is the instrument, 0 the reverb. The clarinet has no growl or flutter."""
+    """A blown instrument's knobs: -1000 is the instrument, 0 the equaliser, 1 the transient shaper, 2 the hall.
+    The clarinet has no growl or flutter."""
     I = -1000
-    knobs = [('Vibrato', 0.0, [(I, '', 'Vibrato', 0.0, 1.0)]),
+    clav, eq, shaper = brass_effects()
+    t = lambda fx, index, symbol, lo, hi: (lambda d: (index, '', d['paramName'], d['min'], d['max']))(fx.target(index, symbol, lo, hi))
+    knobs = [('Brightness', 0.5, [t(eq, 0, 'hs_level', 0.35, 1.65), t(eq, 0, 'p3_level', 0.6, 1.4)]),
+             # softer to the left, harder to the right; as played where it starts
+             ('Attack', round(1.0 / 1.3, 4), [t(shaper, 1, 'attack_boost', -1.0, 0.3)]),
+             ('Vibrato', 0.0, [(I, '', 'Vibrato', 0.0, 1.0)]),
              ('Air', 0.0, [(I, '', 'Air added', 0.0, 1.0)])]
     if name != 'Modelled Clarinet':
         knobs += [('Growl', 0.0, [(I, '', 'Growl', 0.0, 1.0)]),
                   ('Flutter', 0.0, [(I, '', 'Flutter', 0.0, 1.0)])]
-    knobs += [('Touch range', 0.5, [(I, '', 'Dynamics', (30 - 10) / 60, (60 - 10) / 60)]),
-              ('Hall', 0.4, [(0, 'sym:late_level', 'Late Level', 0.0, 0.5), (0, 'sym:early_level', 'Early Level', 0.0, 0.25)]),
-              ('Hall on', 1.0, [(0, '#on', 'on / off', 0.0, 1.0)])]
+    # Solo: one player, the last key wins, so a key tapped over a held one is a lip trill at any speed
+    knobs += [('Solo', 0.0, [(I, '', 'Solo', 0.0, 1.0)]),
+              ('Touch range', 0.5, [(I, '', 'Dynamics', (30 - 10) / 60, (60 - 10) / 60)]),
+              ('Hall', 0.4, [(2, 'sym:late_level', 'Late Level', 0.0, 0.5), (2, 'sym:early_level', 'Early Level', 0.0, 0.25)]),
+              ('Hall on', 1.0, [(2, '#on', 'on / off', 0.0, 1.0)])]
     out = []
     for n, value, targets in knobs:
         k = {'name': n, 'value': round(value, 4), 'slot': -1,
              'targets': [{'effect': e, 'paramId': i, 'paramName': pn, 'min': round(lo, 4), 'max': round(hi, 4)} for e, i, pn, lo, hi in targets]}
-        if n == 'Hall on': k['switch'] = True
+        if n in ('Hall on', 'Solo'): k['switch'] = True
         out.append(k)
     return out
 
@@ -67,7 +86,8 @@ def weidinger(folder=None):
         assert c.count(b'\0instrument\0trumpet\0') == 1
         state = with_component(start, c.replace(b'\0instrument\0trumpet\0', b'\0instrument\0' + folder_name.encode() + b'\0'))
         p.raw_state = state
-        export(name, plugin, stable, state, label, panel=brass_panel(name))
+        clav, eq, shaper = brass_effects()
+        export(name, plugin, stable, state, label, panel=brass_panel(name), effects=clav.effects([eq, shaper]))
         # a reset has Weidinger build its players again, and they are silent until it has
         if folder: play(p, name, folder, keys=BRASS_KEYS[folder_name], reset=False)
 
