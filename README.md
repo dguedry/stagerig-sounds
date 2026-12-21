@@ -51,7 +51,9 @@ Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *St
 *Vibraphone*, *Glockenspiel*, *Steel Drum*, *Koto* and *Synth Lead*. Ten more
 are the Juno-106's (*Juno Strings*, *Juno Pad*, *Juno Bass*...), on Ultramaster
 KR-106; eight more are modelled instruments with no samples in them (*Modelled Grand
-Piano*, *Modelled Clavichord*, *Modelled Celtic Harp*...), on Dussek; five are a
+Piano*, *Modelled Clavichord*, *Modelled Celtic Harp*...), on Dussek, and *Superstition
+Clav* is its clavichord made into a funk clavinet, through a pickup's tone, a hot preamp and a wah
+(`tools/clav.py`); six are modelled brass and a clarinet, on Weidinger; five are a
 pipe organ with different stops drawn (*Pipe Organ Full*, *Pipe Organ
 Flutes*...), on Aeolus; and seven are Six Sines' (*Six Sines Electric Piano*,
 *Six Sines Bell Pad*...).

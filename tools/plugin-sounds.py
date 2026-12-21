@@ -247,6 +247,9 @@ SOUNDS = [
     own('Modelled Upright Piano', 'Pianos & Keys', 'An upright piano with no samples in it, on Dussek', 'room'),
     own('Modelled Harpsichord', 'Pianos & Keys', 'A Flemish harpsichord, on Dussek', 'room'),
     own('Modelled Clavichord', 'Pianos & Keys', 'A clavichord of about 1740: quiet, and it answers to touch, on Dussek', 'room'),
+    # Dussek's clavichord as a pickup hears it, through a pickup's tone, a hot preamp and a wah (tools/clav.py)
+    own('Superstition Clav', 'Pianos & Keys', 'A funk clavinet with bite: modelled strings through a pickup, a hot preamp and a wah '
+        'to switch on, with knobs for bite, honk and brightness, on Dussek', 'room'),
     own('Modelled Concert Harp', 'Guitars', 'A concert harp, on Dussek', 'hall'),
     own('Modelled Celtic Harp', 'Guitars', 'A Celtic lever harp, on Dussek', 'hall'),
     own('Modelled Vibraphone', 'Mallets & Bells', 'A vibraphone with its motor running, on Dussek', 'room'),
@@ -338,8 +341,12 @@ def write(exports):
         slot['plugin'] = re.sub(r'(fileTime|infoUpdateTime)="[0-9a-f]+"', r'\1="0"', slot['plugin'])
         assert os.path.expanduser('~') not in json.dumps(slot), name
         lv.turn([slot], levels.get(name, 0.0))
-        program = {'name': name, 'slots': [slot], 'effects': [reverb(rev)] if rev else [], 'mappings': []}
-        if e.get('panel'): program['panel'] = e['panel']           # its knobs (offline-sounds.py)
+        # an export's own effects (clav.py) come before the reverb
+        program = {'name': name, 'slots': [slot], 'effects': e.get('effects', []) + ([reverb(rev)] if rev else []), 'mappings': []}
+        if e.get('panel'): program['panel'] = e['panel']           # its knobs (offline-sounds.py, clav.py)
+        for k in e.get('panel', []):                               # a switch that starts off: what it switches starts off
+            for t in k['targets']:
+                if k.get('switch') and t['paramId'] == '#on' and t['effect'] >= 0: program['effects'][t['effect']]['bypassed'] = k['value'] < 0.5
         sound = {'stagerigSound': 1, 'name': name, 'kind': kind, 'about': about, 'program': program}
         if name in FIRST: sound['first'] = True                    # heads its kind in the Ready sound menu
         with open(os.path.join(here, name + EXT), 'w') as f:

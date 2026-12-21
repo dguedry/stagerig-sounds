@@ -1,0 +1,152 @@
+{
+ "slot": {
+  "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Dussek\" format=\"VST3\" category=\"Instrument\" manufacturer=\"Christian Friedrich Coors\" version=\"0.5.0\" file=\"dussek.vst3\" uniqueId=\"6be9d15e\" isInstrument=\"1\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"0\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"6be9d15e\"/>",
+  "state": "2025.VMjLg.9A...O+fWarAhckI2bo8la8HRLt.iHfTlai8FYo41Y8HRUTYTK3HxO9.BOVMEUy.Ea0cVZtMEcgQWY9vSRC8Vav8lak4Fc9DCMyPiKkgSQYYWVwbkcIISXskzUXMGNvbkKtLjKkgSQYYWVwbUdQcEV5UULWgVUwj0azDyUkEjcWkWTWgkdUEyUwTEahk2ZwDFcAAEStfkUYIWTG4hKpwVX4EUahACLVkEcQcjKocmUXEyZwfka3vlXpEDTgUWRGIlaA4hK40jUXIWUwbEaqYTXqEjKt.yZF4hdEwFV33RdNUCNwD1bvLES14RdNo1ZVgUavLDS1f0UZs1XW8jcxMTX0ASZLIyLR0jMlYkV3PTZMYmKCwjMXYTX0gCahgidR4jctX1XqcWLgk1ZFMFM3.CVvjTaisVPt3RY3TTV1kULWkWTWgkdUEyUqQiQYUFNE4RY3TTV1kULWYWQrI1YvXUV5UEahkGNqg0ZiYkVzgCLW4BSGMVcAIyUy3BTL4BSGMVcAIyU54hKL4BSGMVcAIyUyfjQtXmKtDFLQcUVt3xPtfVUskEaA4BStnWLgoGNrIlKDMjK4UkLhoWQVoEc3TTXmEkLX4VPtvjKXISXxU0UgsVPtvjKlYEVyAiUYgGNEo0YIcTVzUULhkWPtvjK5ESX5gCahUVSGI1ZUYTVtH1PtLGNFMVcIIyUpUkQho2YF4hLtLjKyUjQgIWUFMlKtLjKnUEaXACMwjkKLMDStfjUYQWTwbEdEwVXsUkQtfmKtjEMzXEVysVLXkWPtzDLtXmXvzzQic1ZrElKDMDS14hYXUWQrIlZ3rFVm0jLh4hKC4RLEwlXuUjQi8FNrElKtLjK3UULhoWRWoUbUYjK14BTgUWRGIla3TDYt3xPtLGNrIlcmEyUzDDTL4hdVoUZ3TjX00zUZo2ZwDFcA4BStnmUZkFNEk0aMczXmQSLXsVPtvjK5YkVogCLhYWQwf0azDSVtP0PL4hdVoUZ3TTXkc1QtLmKosDdTMjKysVLXU1cwbEMAA0R2MCZLAiKPE1aMEyUxgyZj4hKosjdPMkSzn1TNQiYC4jchMkStnmUZkFNqIVYmcjK1MCZLAiKPE1aMEyU3gSUj4hdRwDcHMUStnmUZkFNqIVYucjK1MiPMomZS4DMpMkSyX1PLIiZC4xbqECVkM1UXI2cF4hcyHESv3xPLYmKCwjcTMkSw3BTg8VSwbkb3TjXmE0QisVRsElKtLjKysVLXU1cwbEMEEyXt3xPtL2ZwfUY2EyU1slQik1YF4hct.UXu0TLWgGNEI1YQczXqkTag4hKC4xbqECVkkjLWQSQwLlKtLjKysVLXUVRxbkcqYzXoclQtXmKtD1aQYjK24xPL4hcVokZ3.SXrkkQtXmKtH1a2YTX0M1QtXmK1IlcIcUVmEULWEWUVQVdAAESt.kUZkWTWgEcMYUVkcmUYESUFElKtLjK3gSLgMWPPsjdtLjKogCagkVUrIld3TjXuEkLX4VPtzjdtLjK5UkUgYWUrI1YvXUVzE0QtXmKtL1ZvXjXqkzUXMWUrEld3.iVqs1QtXmK1IldIcUV50jQZ4hKC4BLzXkV4gCagU1XWokZQcjVtPzPLYmK1oEc3DCVwEjKL4BRWkkbUYEV4UkQtLGQCwjKtbUVpUjQgUFMwD1aMcUVtnGZLYmKtH1ZQYEVxgyZh8FMwjkK5IES14hchQCLFI1YQcjVqE0UZkVPPwjctLjKmU0QY8FNwb0azXjXvD0QtLGTCwjKPYEVyEzUYgGNqk0Y2YTXtPzPLYmK1gUczXTVuE0UZUGMF4xctLjKxTkUXgGNqM1YIckVmQiQi4BQC4hLUYEV3gSQZcFLVE1ZIIiXt3xPtHSUVgEd3r1X0sVLX8FMwjkKtLjKxTkUXgGNUgUZQckV0QiQtXmK1M1ZEwlXkEkUXMWPWkEdMcjK14hcisVQrIVYU0VXu0jLgQWSG4hctX2XqUDahUVTWMFcqwVXsEjKL4hXWk0YIIyUrUjQgkWUwbEZUYEV50zQtXmK1M1ZEwlXk0zQig2ZrEVaMcjK14hcisVQrIVYMISXvPiQYgFNVgEdQYjK14hKZcFLVE1ZIIyUskjLgUWVWkUdA4BSt.kUXMWPWkEd3rFVv7Vaj4hKC4BdEYzX5cmUY4hKC4hcmYEVzEkLgMWPtvjKtzlXqEzUXgWQFM1a3vVXt3xPtX2cVMVZyEyU1gSLh8VTWoUczXjK34xPtX2cVMVZyEyUnkzUZ01YFMFcUEiX4EDTLYmKC4xbUczXqEjYMYmKtn0YIcUX0QiUZkVPlwjKHESXxEkLWMWQwHVdAAUS14hYXU2cFMVYAISX4slQi8FNrElKLMESt3xUXYWUrIVYIY0X071Qt.iKC4hZqYEVsgSQhsVTVgkb3TkVzEjKL4BTVo0YiEyU4gSLhoWUrEFLQISXksFag4hKC4hZqYEVsgCLhUWVFMVYqwVXt3xPtn1ZVgUa3TjXmQiUZkFNUoEcA4BSt.kUZc1XwbkbUYEV3QSLW8FMF4hct3RVuUTLYUFLVgkc3.iXqUjLW8FMF4hct3RVuUTLYUVVVkkbQIyU0kzUZ01ZrE1Y2EyUuQiQtXmK1cUYQYjXrgSQhcVRWg0bUYzXqkjLhUVUrElZ3.yUtLyStvyKIMzasA2atUlaz4COuX0TTMCTrU2Yo41TzEFck4C.",
+  "enabled": true,
+  "gainDb": 0.0,
+  "lowKey": 0,
+  "highKey": 127,
+  "midiEffects": [],
+  "effects": [],
+  "stableId": "vst3:6be9d15e",
+  "soundName": "Clavichord"
+ },
+ "stableId": "vst3:6be9d15e",
+ "soundName": "Clavichord",
+ "effects": [
+  {
+   "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Calf Equalizer 8 Band\" format=\"LV2\" category=\"Equaliser Plugin\" manufacturer=\"Calf Studio Gear\" version=\"\" file=\"http://calf.sourceforge.net/plugins/Equalizer8Band\" uniqueId=\"229c3822\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"2\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"229c3822\"/>",
+   "state": "2171.7fFczAmNu7xXgwlYtL2a0I2XkY1axcVYt3VYz8BbrU2Yo41buTTb0EFaooWYxgiPg4FYuLWX1UFYSQWXzUlOJjPXf.2bkQmNPIWYyUFcfriBIvlcxnSXvAGaoU1bT8FH7fFczAmNu7xXgwlYtL2a0I2XkY1axcVYt3VYz8BbrU2Yo41buTTb0EFaooWYxgiPg4FY9.xNJj.a1IiNv8lbzAxVJjPBrYmL5LWdsI1arAhHg4VXrkmdkImHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHRXtEFa4oWYx8UauQVYh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHhkGbgM2bh.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHnA2WgMFcoYWYh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHnA2WlIWYwIBH6nPBI.2bkQmN1EFa0UFHwPCLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHnA2Ws8FYkIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhfFbeEmHfriBIj.byUFc5XWXrUWYf.iK2.yMJjPWfvBHaoPBIvlcxnyb40lXuwFHhf1beE1XzklckIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhf1beYlbkEmHfriBIj.byUFc5XWXrUWYfTCLv.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBZy8EakYWYrIBH6nPBI.2bkQmN1EFa0UFHw3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhf1beEmHfriBIj.byUFc5XWXrUWYf.iK2.yMJjPWfvBHaoPBIvlcxnyb40lXuwFHhjlajklcoQVcgw1bh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHrUlckw1Wo4lHfriBIj.byUFc5XWXrUWYfDiKvnPBcABKfrkBIj.a1IiNykWah8FafHBakYWYr80a0QmHfriBIj.byUFc5XWXrUWYfDiKvnPBcABKfrkBIj.a1IiNykWah8FafHBav8UXiQWZ1UlHfriBIj.byUFc5XWXrUWYfDiKvnPBcABKfrkBIj.a1IiNykWah8FafHBav8kYxUVbh.xNJjPBvMWYzoicgwVckARN0.CLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHrA2Ws8FYkIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvFbeEmHfriBIj.byUFc5XWXrUWYf.iK2.yMJjPWfvBHaoPBIvlcxnyb40lXuwFHhv1beE1XzklckIBH6nPBI.2bkQmN1EFa0UFHw3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhv1beYlbkEmHfriBIj.byUFc5XWXrUWYfHSMv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhv1bewVY1UFah.xNJjPBvMWYzoicgwVckABLtbCL2jCM0bCNzLCNzDyL2jiBIzEHr.xVJjPBrYmL5LWdsI1arAhHrM2WwIBH6nPBI.2bkQmN1EFa0UFHv3xMvbiBIzEHr.xVJjPBrYmL5LWdsI1arAhHvEyWgMFcoYWYh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHvEyWlIWYwIBH6nPBI.2bkQmN1EFa0UFHwbCLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHh.WLewVY1UFah.xNJjPBvMWYzoicgwVckAhLtfSL3LCNxjyLwHiMzPSMybiBIzEHr.xVJjPBrYmL5LWdsI1arAhHvEyWwIBH6nPBI.2bkQmN1EFa0UFHw3RLJjPWfvBHaoPBIvlcxnyb40lXuwFHh.mLeE1XzklckIBH6nPBI.2bkQmN1EFa0UFHw3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHh.mLeYlbkEmHfriBIj.byUFc5XWXrUWYfLCMv.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBbx7EakYWYrIBH6nPBI.2bkQmN1EFa0UFHw3BMwHSMybSMzPiMxHyM0PCMJjPWfvBHaoPBIvlcxnyb40lXuwFHh.mLeEmHfriBIj.byUFc5XWXrUWYfDiKznPBcABKfrkBIj.a1IiNykWah8FafHBby7UXiQWZ1UlHfriBIj.byUFc5XWXrUWYfDiKvnPBcABKfrkBIj.a1IiNykWah8FafHBby7kYxUVbh.xNJjPBvMWYzoicgwVckABM3.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBby7EakYWYrIBH6nPBI.2bkQmN1EFa0UFHw3hM2fCNvPCLwfSLxHSM1.yLJjPWfvBHaoPBIvlcxnyb40lXuwFHh.2LeEmHfriBIj.byUFc5XWXrUWYf.iK4nPBcABKfrkBIj.a1IiNykWah8FafHBbz7UXiQWZ1UlHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBbz7kYxUVbh.xNJjPBvMWYzoicgwVckARMv.CLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHvQyWrUlckwlHfriBIj.byUFc5XWXrUWYfDiKvnPBcABKfrkBIj.a1IiNykWah8FafHBbz7Ubh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhH581asIBH6nPBI.2bkQmN1EFa0UFHv3hL0nPBcAhKJn.",
+   "bypassed": false
+  },
+  {
+   "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Calf Compressor\" format=\"LV2\" category=\"Compressor Plugin\" manufacturer=\"Calf Studio Gear\" version=\"\" file=\"http://calf.sourceforge.net/plugins/Compressor\" uniqueId=\"fc4fb96c\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"2\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"fc4fb96c\"/>",
+   "state": "726.7fFczAmNu7xXgwlYtL2a0I2XkY1axcVYt3VYz8BbrU2Yo41buLzasAmbkM2buI2KyElckQ1TzEFck4iBIDFHvMWYzoCTxU1bkQGH6nPBrYmL5DFbvwVZkMGUuABOnQGcvoyKuLVXrYlKy8VcxMVYl8lbmUlKtUFcu.Ga0cVZtM2KC8VavIWYyM2ax4CH6nPBrYmL5.2axQGHaoPBIvlcxnyb40lXuwFHhDFczE1XqIBH6nPBI.2bkQmN1EFa0UFHy3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhHVdvE1byIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhPVYzU1Xzk1atIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhrlakUlHfriBIj.byUFc5XWXrUWYfHiK3HCNzLiBIzEHr.xVJjPBrYmL5LWdsI1arAhHrUlckw1Wo4lHfriBIj.byUFc5XWXrUWYfDiKvnPBcABKfrkBIj.a1IiNykWah8FafHRagsVY0AmHfriBIj.byUFc5XWXrUWYfDiK4jSMxXiLyDCM4XCN3bSN0nPBcABKfrkBIj.a1IiNykWah8FafHRaogmHfriBIj.byUFc5XWXrUWYfDiKvnPBcABKfrkBIj.a1IiNykWah8FafHhbgQWZuIBH6nPBI.2bkQmN1EFa0UFHz3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhHWYrUVXyUlHfriBIj.byUFc5XWXrUWYfjCLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHyQWYxU1aewVZtslHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBcnIWYyg1arQlHfriBIj.byUFc5XWXrUWYf.iKvXyLvjSM2LCMzPCNvDSNyLiBIzEHtnfB",
+   "bypassed": false
+  },
+  {
+   "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Calf Saturator\" format=\"LV2\" category=\"Distortion Plugin\" manufacturer=\"Calf Studio Gear\" version=\"\" file=\"http://calf.sourceforge.net/plugins/Saturator\" uniqueId=\"6b80c752\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"2\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"6b80c752\"/>",
+   "state": "931.7fFczAmNu7xXgwlYtL2a0I2XkY1axcVYt3VYz8BbrU2Yo41buLUXzUmbgQ2ax8xbgYWYjMEcgQWY9nPBgABbyUFc5.kbkMWYzAxNJj.a1IiNgAGbrkVYyQ0afvCZzQGb57xKiEFal4xbuUmbiUlYuI2Yk4hakQ2KvwVcmklay8xTgQWcxEFcuImOfriBIvlcxnCbuIGcfrkBIj.a1IiNykWah8FafHhXrUlajIBH6nPBI.2bkQmN1EFa0UFHw.iKvnPBcABKfrkBIj.a1IiNykWah8FafHhX4AWXyMmHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBYxklckIBH6nPBI.2bkQmN1EFa0UFH33BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhfFbeA2ayQ2WlIWYwIBH6nPBI.2bkQmN1EFa0UFHw.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBZv8EbxU1WlIWYwIBH6nPBI.2bkQmN1EFa0UFHw.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBakYWYr8UZtIBH6nPBI.2bkQmN1EFa0UFHy3RN3DCL2DyMvTSMyPSN2HiLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvVY1UFae8VczIBH6nPBI.2bkQmN1EFa0UFHv3RMvDSL3biLyLiMxbiL2HiLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvFbeA2ayQ2WlIWYwIBH6nPBI.2bkQmN1EFa0UFHx.CLv.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBav8EbxU1WlIWYwIBH6nPBI.2bkQmN1EFa0UFHx.CLv.iKvnPBcABKfrkBIj.a1IiNykWah8FafHRaogmHfriBIj.byUFc5XWXrUWYfDiKvnPBcABKfrkBIj.a1IiNykWah8FafHBbeYlbkEmHfriBIj.byUFc5XWXrUWYfHCLv.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBbewVY1UFah.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHv8Ubh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHv81bzIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHh.mbkIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWf3hBJ.",
+   "bypassed": false
+  },
+  {
+   "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Calf Limiter\" format=\"LV2\" category=\"Dynamics Plugin\" manufacturer=\"Calf Studio Gear\" version=\"\" file=\"http://calf.sourceforge.net/plugins/Limiter\" uniqueId=\"c8e15e61\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"2\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"c8e15e61\"/>",
+   "state": "688.7fFczAmNu7xXgwlYtL2a0I2XkY1axcVYt3VYz8BbrU2Yo41buvTZskFckI2KyElckQ1TzEFck4iBIDFHvMWYzoCTxU1bkQGH6nPBrYmL5DFbvwVZkMGUuABOnQGcvoyKuLVXrYlKy8VcxMVYl8lbmUlKtUFcu.Ga0cVZtM2KLkVaoQWYx4CH6nPBrYmL5.2axQGHaoPBIvlcxnyb40lXuwFHhD1biIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhD1bi80XuUlYlIBH6nPBI.2bkQmN1EFa0UFHv3RMJjPWfvBHaoPBIvlcxnyb40lXuwFHhDFczE1XqIBH6nPBI.2bkQmN1EFa0UFHv3RLJjPWfvBHaoPBIvlcxnyb40lXuwFHhDVcz81WrUlckwlHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHhX4AWXyMmHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBakYWYr8UZtIBH6nPBI.2bkQmN1EFa0UFH23RNzLiL3HyLzbiLzHCNwXiBIzEHr.xVJjPBrYmL5LWdsI1arAhHrUlckw1WuUGch.xNJjPBvMWYzoicgwVckABLtHCN0DCLwfiL1bSMvLSNvjiBIzEHr.xVJjPBrYmL5LWdsI1arAhHrkVaoQmHfriBIj.byUFc5XWXrUWYf.iK0.SLwfyMxLyL1HyMxbiLxnPBcABKfrkBIj.a1IiNykWah8FafHxa1UlbyEVavwVZtclHfriBIj.byUFc5XWXrUWYfDiKvnPBcABKfrkBIj.a1IiNykWah8FafHhbkwVYgMWYh.xNJjPBvMWYzoicgwVckAhLv3BLJjPWf3hBJ.",
+   "bypassed": false
+  },
+  {
+   "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Calf Filter\" format=\"LV2\" category=\"Filter Plugin\" manufacturer=\"Calf Studio Gear\" version=\"\" file=\"http://calf.sourceforge.net/plugins/Filter\" uniqueId=\"5f56479f\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"2\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"5f56479f\"/>",
+   "state": "511.7fFczAmNu7xXgwlYtL2a0I2XkY1axcVYt3VYz8BbrU2Yo41buXTZrQWYx8xbgYWYjMEcgQWY9nPBgABbyUFc5.kbkMWYzAxNJj.a1IiNgAGbrkVYyQ0afvCZzQGb57xKiEFal4xbuUmbiUlYuI2Yk4hakQ2KvwVcmklay8hQowFckImOfriBIvlcxnCbuIGcfrkBIj.a1IiNykWah8FafHhX4AWXyMmHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHhYxUVbh.xNJjPBvMWYzoicgwVckABN2biKzjiMzLCN2LSNxDiLxnPBcABKfrkBIj.a1IiNykWah8FafHRZtUlbzkVXh.xNJjPBvMWYzoicgwVckAhLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvVY1UFaeklah.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHrUlckw1WuUGch.xNJjPBvMWYzoicgwVckARLtjSN0HiMxLSLzjiM3fyM4TiBIzEHr.xVJjPBrYmL5LWdsI1arAhHs8FYkIBH6nPBI.2bkQmN1EFa0UFH23BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhHWYyIBH6nPBI.2bkQmN1EFa0UFHz3BLJjPWf3hBJ.",
+   "bypassed": true
+  }
+ ],
+ "panel": [
+  {
+   "name": "Bite",
+   "value": 0.6364,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 3,
+     "paramId": "",
+     "paramName": "Input Gain",
+     "min": 0.02453,
+     "max": 0.31159
+    }
+   ]
+  },
+  {
+   "name": "Honk",
+   "value": 0.6923,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 0,
+     "paramId": "",
+     "paramName": "Level 1",
+     "min": 0.01538,
+     "max": 0.06957
+    }
+   ]
+  },
+  {
+   "name": "Brightness",
+   "value": 0.4672,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 0,
+     "paramId": "",
+     "paramName": "LP Freq",
+     "min": 0.18959,
+     "max": 0.7999
+    }
+   ]
+  },
+  {
+   "name": "Wah",
+   "value": 0.5,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 4,
+     "paramId": "",
+     "paramName": "Frequency",
+     "min": 0.01701,
+     "max": 0.10955
+    }
+   ]
+  },
+  {
+   "name": "Wah on",
+   "value": 0.0,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 4,
+     "paramId": "#on",
+     "paramName": "on / off",
+     "min": 0.0,
+     "max": 1.0
+    }
+   ],
+   "switch": true
+  },
+  {
+   "name": "Room",
+   "value": 0.25,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 5,
+     "paramId": "sym:late_level",
+     "paramName": "Late Level",
+     "min": 0.0,
+     "max": 0.5
+    },
+    {
+     "effect": 5,
+     "paramId": "sym:early_level",
+     "paramName": "Early Level",
+     "min": 0.0,
+     "max": 0.25
+    }
+   ]
+  },
+  {
+   "name": "Room on",
+   "value": 0.0,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 5,
+     "paramId": "#on",
+     "paramName": "on / off",
+     "min": 0.0,
+     "max": 1.0
+    }
+   ],
+   "switch": true
+  }
+ ]
+}
