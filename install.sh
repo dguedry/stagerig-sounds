@@ -26,6 +26,18 @@ SUMS_FILE=/usr/share/stagerig-sounds/SHA256SUMS
 if [ "$RELEASE" = latest ]; then BASE=https://github.com/dguedry/stagerig-sounds/releases/latest/download
 else BASE="https://github.com/dguedry/stagerig-sounds/releases/download/$RELEASE"; fi
 URL="${STAGERIG_SOUNDS_URL:-$BASE}"
+# A pack's zip is big and seldom changes, so a release does not carry it again:
+# it stays in the release that last published it whole, named here per pack.
+# What a release carries itself is small: the list, the updates, this command.
+zip_release() {
+    case "$1" in
+        *) echo v1.21 ;;
+    esac
+}
+zip_url() {     # where a pack's zip is: with STAGERIG_SOUNDS_URL, there, beside the rest
+    if [ -n "${STAGERIG_SOUNDS_URL:-}" ]; then echo "$URL/$1"
+    else echo "https://github.com/dguedry/stagerig-sounds/releases/download/$(zip_release "$1")/$1"; fi
+}
 if [ "$MODE" = system ]; then DEST="${STAGERIG_SOUNDS_DEST:-/usr/share/stagerig/instruments}"
 else DEST="${STAGERIG_SOUNDS_DEST:-$HOME/.local/share/sounds/sfz}"; fi
 # The plugins are programs, not sounds: they have a place of their own
@@ -169,7 +181,7 @@ for p in $todo; do
     folder=$(folder_of "$p"); d=$(dest_of "$p")
     mkdir -p "$d"
     say ""; say "Downloading $zip..."
-    fetch "$URL/$zip" "$TMP/$zip" || die "the download of $zip stopped. Run this again to retry."
+    fetch "$(zip_url "$zip")" "$TMP/$zip" || die "the download of $zip stopped. Run this again to retry."
     if command -v sha256sum >/dev/null 2>&1; then
         [ "$(sha256sum "$TMP/$zip" | cut -d' ' -f1)" = "$(sum_of "$zip")" ] \
             || die "$zip did not download completely. Run this again to retry."

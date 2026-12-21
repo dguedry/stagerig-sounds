@@ -18,14 +18,14 @@ same on every Linux, whatever its own repositories carry.
 
 | Pack | Download | What's in it |
 |---|---|---|
-| **Pianos** | [StageRig-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Pianos.zip) (1 GB) | Grand Piano (and a Bright one, and a Lite one for small computers), Yamaha Grand Piano (and a Soft one), Upright Piano, Honky-tonk Piano |
-| **Electric Pianos** | [StageRig-Electric-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Electric-Pianos.zip) (120 MB) | Rhodes (and with vibrato), Wurlitzer, CP-80 electric grand, Pianet, FM electric piano |
-| **Band** | [StageRig-Band.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Band.zip) (1.4 GB) | Electric Bass, Upright Bass (plucked and bowed), Jazz Upright Bass (and bowed), Electric Guitar, Jazz Guitar, Acoustic Guitar, Nylon Guitar, Soprano, Alto, Tenor and Baritone Sax |
-| **Drums** | [StageRig-Drums.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Drums.zip) (1.8 GB) | Rock Drum Kit, Studio Drum Kit, Session Drum Kit, Brush Drum Kit, all on the General MIDI drum keys (kick on key 36, snare on 38), so drum pads and drum patterns play them |
-| **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Orchestra.zip) (1.1 GB) | Violins and Cellos (bowed, pizzicato, short, tremolo), Violas (bowed, short, tremolo), Double Bass (bowed, short), Solo Violin, Solo Cello (bowed and pizzicato), Harp, Trumpet (and a slurring one, up to C7, for solos and lip trills; with a harmon or a straight mute), French Horn, Trombone, Tuba (all four brass in short notes too), Flute, Piccolo, Oboe, Clarinet, Bassoon, Timpani, an Orchestra Hit (the whole orchestra in one stab: minor, major, open and the Petrushka clash), and a Mixed Choir (sopranos, altos, tenors and basses singing aah, ooh or oh) |
-| **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Organs-and-Mallets.zip) (320 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Steel Pan, Harmonica (in F and in C), Accordion |
-| **World and Percussion** | [StageRig-World-and-Percussion.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-World-and-Percussion.zip) (340 MB) | A Percussion Kit on the General MIDI percussion keys (tambourine, cowbell, bongos, congas, shakers, claves, triangles and more, to play beside a drum kit), Congas, Bongos, Cajon, Darbuka, Frame Drum, Slit Drum, Gong, Wind Chimes, Kalimba, Mbira, Balafon, Hand Bells, Glass Harp, Folk Harp, Dan Tranh, Psaltery, Strumstick, Ukulele, Banjo, Bagpipe, Recorder, Ocarina, Didgeridoo |
-| **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/latest/download/StageRig-Plugins.zip) (646 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
+| **Pianos** | [StageRig-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Pianos.zip) (1 GB) | Grand Piano (and a Bright one, and a Lite one for small computers), Yamaha Grand Piano (and a Soft one), Upright Piano, Honky-tonk Piano |
+| **Electric Pianos** | [StageRig-Electric-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Electric-Pianos.zip) (120 MB) | Rhodes (and with vibrato), Wurlitzer, CP-80 electric grand, Pianet, FM electric piano |
+| **Band** | [StageRig-Band.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Band.zip) (1.4 GB) | Electric Bass, Upright Bass (plucked and bowed), Jazz Upright Bass (and bowed), Electric Guitar, Jazz Guitar, Acoustic Guitar, Nylon Guitar, Soprano, Alto, Tenor and Baritone Sax |
+| **Drums** | [StageRig-Drums.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Drums.zip) (1.8 GB) | Rock Drum Kit, Studio Drum Kit, Session Drum Kit, Brush Drum Kit, all on the General MIDI drum keys (kick on key 36, snare on 38), so drum pads and drum patterns play them |
+| **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Orchestra.zip) (1.1 GB) | Violins and Cellos (bowed, pizzicato, short, tremolo), Violas (bowed, short, tremolo), Double Bass (bowed, short), Solo Violin, Solo Cello (bowed and pizzicato), Harp, Trumpet (and a slurring one, up to C7, for solos and lip trills; with a harmon or a straight mute), French Horn, Trombone, Tuba (all four brass in short notes too), Flute, Piccolo, Oboe, Clarinet, Bassoon, Timpani, an Orchestra Hit (the whole orchestra in one stab: minor, major, open and the Petrushka clash), and a Mixed Choir (sopranos, altos, tenors and basses singing aah, ooh or oh) |
+| **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Organs-and-Mallets.zip) (320 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Steel Pan, Harmonica (in F and in C), Accordion |
+| **World and Percussion** | [StageRig-World-and-Percussion.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-World-and-Percussion.zip) (340 MB) | A Percussion Kit on the General MIDI percussion keys (tambourine, cowbell, bongos, congas, shakers, claves, triangles and more, to play beside a drum kit), Congas, Bongos, Cajon, Darbuka, Frame Drum, Slit Drum, Gong, Wind Chimes, Kalimba, Mbira, Balafon, Hand Bells, Glass Harp, Folk Harp, Dan Tranh, Psaltery, Strumstick, Ukulele, Banjo, Bagpipe, Recorder, Ocarina, Didgeridoo |
+| **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Plugins.zip) (646 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
 
 Each pack also has **ready sounds**: finished programs made from its
 instruments, with a reverb and set to one loudness, so changing from one to
@@ -190,12 +190,14 @@ and StageRig fetch just that; a new install gets the zip and then the update.
 ready sounds into them, and zipping each one into `dist/` with `SHA256SUMS`
 makes a release's downloads (`tools/zip-packs.py "StageRig Pianos" ...` zips the ones that changed). When only small files of a pack changed
 (ready sounds, a plugin), leave its zip alone and run `tools/update-zips.py`: it writes `dist/<pack>.update`, the difference
-between the zip and `build/`, and its line in `SHA256SUMS`, so nobody downloads the recordings again. A release carries every
-zip, changed or not, and every update. `tools/build-plugins.py --base --sources` makes the
+between the zip and `build/`, and its line in `SHA256SUMS`, so nobody downloads the recordings again. A release carries every update, but a
+zip only when it is new: `install.sh` names, per pack, the release that holds its zip (`zip_release`),
+so set that to the new release for a pack zipped again, and change the pack's link in the table above.
+The plugins' source zip goes up whenever a plugin changed. `tools/build-plugins.py --base --sources` makes the
 Plugins pack and its source (`tools/plugins.py` pins each plugin's version
 and checksum) and adds its line to `SHA256SUMS`. Then `packaging/build.sh <version>` builds the
 `stagerig-sounds` package for apt, dnf and pacman into `dist/` (with docker,
-for the rpm and Arch ones). Upload all of it to the release `v<version>`;
+for the rpm and Arch ones). Upload it to the release `v<version>` (the zips only as said above);
 StageRig's next package-repository build picks up the packages.
 
 ## Who made them
