@@ -49,6 +49,9 @@ CREDITS = {
     'choir':    ('epic-choir v1.0, made from VocalSet', 'thepok; the singers of VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018)', 'CC BY 4.0',
                  'https://github.com/thepok/epic-choir  (credit: "Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), '
                  'CC BY 4.0, https://doi.org/10.5281/zenodo.1442513")'),
+    'scc':      ('SCC Expressive Strings 1.0', 'S. Christian Collins (www.schristiancollins.com), from samples in free SoundFont banks',
+                 '"Use at your own risk": its maker found no licence with the samples (its readme.txt says more)',
+                 'https://www.schristiancollins.com/orchestral'),
     'bigcat':   ('Karoryfer x bigcat cello', 'Karoryfer Samples and bigcat instruments; played by Kamila Borowiak', 'CC0 1.0',
                  'https://github.com/sfzinstruments/karoryfer-bigcat.cello'),
 }
@@ -175,6 +178,9 @@ PACKS = [
     ('bigcat', L + 'bigcat-cello/x', 'Karoryfer x bigcat cello', [
         ('Programs/01- Bowed (velocity layer).sfz', 'Solo Cello', False),
         ('Programs/03- Plucked.sfz', 'Solo Cello - Pizzicato', False)]),
+    ('scc', L + 'scc-expressive-strings/x/SCC-Expressive-Strings-1.0', 'SCC Expressive Strings', [
+        ('SCC Expressive Strings-Key Switch-CC11.sfz', 'Expressive Strings', False),
+        ('SCC Expressive Strings-Key Switch-CC1.sfz', 'Expressive Strings (Mod Wheel)', False)]),
     ('choir', L + 'epic-choir/x', 'epic-choir', [
         ('Choir Aahs.sfz', 'Mixed Choir - Aah', False), ('Choir Oohs.sfz', 'Mixed Choir - Ooh', False), ('Choir Ohs.sfz', 'Mixed Choir - Oh', False)]),
   ]),

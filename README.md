@@ -22,7 +22,7 @@ same on every Linux, whatever its own repositories carry.
 | **Electric Pianos** | [StageRig-Electric-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Electric-Pianos.zip) (120 MB) | Rhodes (and with vibrato), Wurlitzer, CP-80 electric grand, Pianet, FM electric piano |
 | **Band** | [StageRig-Band.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Band.zip) (1.4 GB) | Electric Bass, Upright Bass (plucked and bowed), Jazz Upright Bass (and bowed), Electric Guitar, Jazz Guitar, Acoustic Guitar, Nylon Guitar, Soprano, Alto, Tenor and Baritone Sax |
 | **Drums** | [StageRig-Drums.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Drums.zip) (1.8 GB) | Rock Drum Kit, Studio Drum Kit, Session Drum Kit, Brush Drum Kit, all on the General MIDI drum keys (kick on key 36, snare on 38), so drum pads and drum patterns play them |
-| **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Orchestra.zip) (1.1 GB) | Violins and Cellos (bowed, pizzicato, short, tremolo), Violas (bowed, short, tremolo), Double Bass (bowed, short), Solo Violin, Solo Cello (bowed and pizzicato), Harp, Trumpet (and a slurring one, up to C7, for solos and lip trills; with a harmon or a straight mute), French Horn, Trombone, Tuba (all four brass in short notes too), Flute, Piccolo, Oboe, Clarinet, Bassoon, Timpani, an Orchestra Hit (the whole orchestra in one stab: minor, major, open and the Petrushka clash), and a Mixed Choir (sopranos, altos, tenors and basses singing aah, ooh or oh) |
+| **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Orchestra.zip) (1.1 GB) | Violins and Cellos (bowed, pizzicato, short, tremolo), Violas (bowed, short, tremolo), Double Bass (bowed, short), Solo Violin, Solo Cello (bowed and pizzicato), Harp, Trumpet (and a slurring one, up to C7, for solos and lip trills; with a harmon or a straight mute), French Horn, Trombone, Tuba (all four brass in short notes too), Flute, Piccolo, Oboe, Clarinet, Bassoon, Timpani, an Orchestra Hit (the whole orchestra in one stab: minor, major, open and the Petrushka clash), a Mixed Choir (sopranos, altos, tenors and basses singing aah, ooh or oh), and Expressive Strings (a string ensemble that swells and brightens with an expression pedal or the mod wheel; the keys at both ends switch it between bowed, staccato, tremolo and pizzicato) |
 | **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Organs-and-Mallets.zip) (320 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Steel Pan, Harmonica (in F and in C), Accordion |
 | **World and Percussion** | [StageRig-World-and-Percussion.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-World-and-Percussion.zip) (340 MB) | A Percussion Kit on the General MIDI percussion keys (tambourine, cowbell, bongos, congas, shakers, claves, triangles and more, to play beside a drum kit), Congas, Bongos, Cajon, Darbuka, Frame Drum, Slit Drum, Gong, Wind Chimes, Kalimba, Mbira, Balafon, Hand Bells, Glass Harp, Folk Harp, Dan Tranh, Psaltery, Strumstick, Ukulele, Banjo, Bagpipe, Recorder, Ocarina, Didgeridoo |
 | **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Plugins.zip) (646 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
@@ -235,12 +235,14 @@ have not), and the makers' own licence files.
 | [epic-choir](https://github.com/thepok/epic-choir), made from [VocalSet](https://doi.org/10.5281/zenodo.1442513) | thepok; the singers of VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018) | CC BY 4.0 |
 | [Ukulele](https://freepats.zenvoid.org/GuitarFamily/ukulele.html), [Bagpipe](https://freepats.zenvoid.org/Ethnic/bagpipe.html) | FreePats (bagpipe recorded by Gilles Sadowski) | CC0 |
 | [ganjo](https://github.com/sfzinstruments/ganjo) (a six-string banjo) | itsclipping | CC0 |
+| [SCC Expressive Strings](https://www.schristiancollins.com/orchestral) | S. Christian Collins, from samples in free SoundFont banks | None given: "use at your own risk" (no licence came with the samples) |
 
 **If you release music made with them:** CC0 asks for nothing. The CC BY
 libraries ask for credit where it is reasonable to give it. For the Mixed Choir,
 that is *"Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0"*. For the Studio
 Drum Kit, DrumGizmo asks for *"Drum samples provided by DrumGizmo.org"* in
-an album's credits.
+an album's credits. S. Christian Collins asks that a work made from SCC Expressive
+Strings mention his name and www.schristiancollins.com.
 
 ## Building the packs
 

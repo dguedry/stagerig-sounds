@@ -41,6 +41,8 @@ ACOUSTIC = BAND + '/Discord SFZ GM Bank/Acoustic Guitar.sfz'
 NYLON = BAND + '/Spanish Classical Guitar/Nylon Guitar.sfz'
 CELLO = ORCH + '/Karoryfer x bigcat cello/Programs/Solo Cello.sfz'
 CELLO_PIZZ = ORCH + '/Karoryfer x bigcat cello/Programs/Solo Cello - Pizzicato.sfz'
+SCC = ORCH + '/SCC Expressive Strings/Expressive Strings.sfz'
+SCC_WHEEL = ORCH + '/SCC Expressive Strings/Expressive Strings (Mod Wheel).sfz'
 ROCK = DR + '/Big Rusty Drums/Programs/Rock Drum Kit.sfz'
 STUDIO = DR + '/MuldjordKit/Studio Drum Kit.sfz'
 SESSION = DR + '/Naked Drums/User/Session Drum Kit.sfz'
@@ -124,6 +126,11 @@ SOUNDS = [
     (ORCH, 'Tremolo Strings', 'Strings', 'Violins, violas and cellos trembling, for tension and big endings',
      [(V('Violins - Tremolo'), 55, 127, 5.7), (V('Violas - Tremolo'), 48, 76, -0.6), (V('Cellos - Tremolo'), 0, 62, 0.0)], 'hall'),
     (ORCH, 'Solo Violin', 'Strings', 'One violin, with vibrato', *one(V('Solo Violin'), 'hall')),
+    (ORCH, 'Expressive Strings', 'Strings', 'A string ensemble shaped by an expression pedal (CC 11): it swells and brightens as you push. '
+     'The lowest and highest keys switch how it plays: A0 bowed, A#0 bowed by velocity, B0 staccato, A7 tremolo, A#7 tremolo by velocity, '
+     'B7 bowed fading to tremolo with the soft pedal, C8 pizzicato', *one(SCC, 'hall')),
+    (ORCH, 'Expressive Strings (Mod Wheel)', 'Strings', 'The expressive string ensemble, swelling with the mod wheel instead of a pedal; '
+     'the same keys at both ends switch how it plays', *one(SCC_WHEEL, 'hall')),
     (ORCH, 'Harp', 'Strings', 'A concert harp', *one(V('Harp'), 'hall')),
     (ORCH, 'Solo Cello', 'Strings', 'One cello, close and expressive', *one(CELLO, 'hall')),
     (ORCH, 'Solo Cello Pizzicato', 'Strings', 'One cello, plucked', *one(CELLO_PIZZ, 'room')),
