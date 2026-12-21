@@ -242,7 +242,7 @@ SOUNDS = [
     # Dussek's modelled instruments. The first is StageRig's own piano: Dussek's Grand K (made from
     # its Grand A in tools/source-builds/dussek.sh), voiced in offline-sounds.py, with a panel of knobs
     own('StageRig Piano', 'Pianos & Keys', 'A bright, full concert grand with no samples in it, so it loads in about a second: knobs for '
-        'brightness, sparkle, hammer thump, bass, resonance and room, on Dussek', 'room'),
+        'brightness, sparkle, the middle, hammer thump, bass, the low and the high keys, resonance and room, on Dussek', 'room'),
     own('Modelled Grand Piano', 'Pianos & Keys', 'A grand piano with no samples in it: it loads in about a second, on Dussek', 'room'),
     own('Modelled Upright Piano', 'Pianos & Keys', 'An upright piano with no samples in it, on Dussek', 'room'),
     own('Modelled Harpsichord', 'Pianos & Keys', 'A Flemish harpsichord, on Dussek', 'room'),

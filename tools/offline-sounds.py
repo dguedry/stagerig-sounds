@@ -14,7 +14,7 @@ source. With a wav folder, each VST3 sound is also played there, the chord
 EngineTest's level probe plays, and "LEVEL <dB> <file>" printed for
 plugin-sounds.py --level (before the reverb)."""
 
-import importlib.util, json, math, os, re, struct, subprocess, sys, time
+import importlib, importlib.util, json, math, os, re, struct, subprocess, sys, time
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
@@ -79,26 +79,37 @@ BRASS_KEYS = {'trumpet': (60, 64, 67, 72), 'horn': (48, 55, 60, 64), 'tenor_trom
 
 # StageRig Piano: Dussek's Grand K as the recording's microphones hear it, a mint piano, a fuller bass,
 # more ringing-along, a felt whose exponent rises up the keyboard (a clear hammer in the top octaves),
-# and 10 dB of Bass hardness (the sparkle of a hard touch in the bass and the middle)
-PIANO = {'instrument': 'grand_k', 'mic_position': '0', 'board_bass': '14', 'condition': '0', 'variation': '100', 'restrike': '1',
+# 10 dB of Bass hardness (the sparkle of a hard touch in the bass and the middle) and the middle's
+# hammers 4 dB softer (Mid hardness, dussek.patch). After it an equaliser: the model is 6 to 11 dB
+# strong around 4 kHz and short at 1 kHz against recordings of grands (the Salamander's among them),
+# on every key and at every microphone position, which the ear hears as tinny
+PIANO_EQ = dict(p1_freq=4300.0, p1_db=-6.0, p1_q=1.0, p2_freq=1000.0, p2_db=3.0, p2_q=1.3)
+PIANO = {'mid_hardness': '-4', 'instrument': 'grand_k', 'mic_position': '0', 'board_bass': '14', 'condition': '0', 'variation': '100', 'restrike': '1',
          'sympathetic': '150', 'bass_hardness': '10', 'felt': 's:;p:21=0.65,45=0.9,60=1,72=1,84=2.5,108=3;c:;d:'}
 
 
 def piano_panel():
     """Its knobs: (name, where it starts, [(effect, id, parameter, from, to)]); -1000 is the instrument,
-    0 the room reverb. Dussek's parameters by name, each over part of its range."""
+    0 the equaliser, 1 the room reverb. Dussek's parameters by name, each over part of its range."""
     def part(lo, hi, a, b): return ((a - lo) / (hi - lo), (b - lo) / (hi - lo))
     def at(lo, hi, v): return (v - lo) / (hi - lo)
     I = -1000
     knobs = [('Brightness', 0.5, [(I, '', 'Hammer hardness') + part(-24, 24, -6, 6)]),
              ('Sparkle', 0.5, [(I, '', 'Bass hardness') + part(-24, 24, 0, 20)]),
+             ('Mid brightness', at(-12, 6, -4), [(I, '', 'Mid hardness') + part(-24, 24, -12, 6)]),
              ('Hammer thump', at(-12, 8, 0), [(I, '', 'Action knock') + part(-40, 12, -12, 8)]),
              ('Bass', at(0, 18, 14), [(I, '', 'Bass') + part(-12, 24, 0, 18)]),
+             # the voicing along the keys (dussek.patch): the low and the high keys' loudness, the
+             # hammer's thump towards the top and how dull or clicky it is
+             ('Bass level', 0.5, [(I, '', 'Bass level') + part(-12, 12, -9, 9)]),
+             ('Treble level', 0.5, [(I, '', 'Treble level') + part(-12, 12, -9, 9)]),
+             ('Treble thump', 0.5, [(I, '', 'Treble knock') + part(-24, 24, -18, 18)]),
+             ('Thump tone', 0.5, [(I, '', 'Knock tone') + part(-2, 2, -1.5, 1.5)]),
              ('Resonance', 0.5, [(I, '', 'Sympathetic resonance', 0.0, 1.0)]),
              ('Pedal ring', at(-20, 12, -10), [(I, '', 'Pedal ring') + part(-40, 12, -20, 12)]),
              ('Touch range', 0.5, [(I, '', 'Dynamics') + part(10, 70, 30, 60)]),
-             ('Room', 0.4, [(0, 'sym:late_level', 'Late Level', 0.0, 0.5), (0, 'sym:early_level', 'Early Level', 0.0, 0.25)]),
-             ('Room on', 1.0, [(0, '#on', 'on / off', 0.0, 1.0)])]
+             ('Room', 0.4, [(1, 'sym:late_level', 'Late Level', 0.0, 0.5), (1, 'sym:early_level', 'Early Level', 0.0, 0.25)]),
+             ('Room on', 1.0, [(1, '#on', 'on / off', 0.0, 1.0)])]
     out = []
     for name, value, targets in knobs:
         k = {'name': name, 'value': round(value, 4), 'slot': -1,
@@ -124,7 +135,12 @@ def stagerig_piano(folder=None):
     start = p.raw_state
     state = with_component(start, set_keys(component(start), PIANO))
     p.raw_state = state
-    export('StageRig Piano', plugin, stable, state, 'Grand K', panel=piano_panel())
+    import importlib
+    clav = importlib.import_module('clav')            # its Calf effect writer
+    q = PIANO_EQ
+    eq = clav.Fx('Equalizer5Band', 'Calf Equalizer 5 Band', 'Equaliser Plugin', p1_active=1, p1_freq=q['p1_freq'], p1_level=clav.db(q['p1_db']),
+                 p1_q=q['p1_q'], p2_active=1, p2_freq=q['p2_freq'], p2_level=clav.db(q['p2_db']), p2_q=q['p2_q'])
+    export('StageRig Piano', plugin, stable, state, 'Grand K', panel=piano_panel(), effects=clav.effects([eq]))
     if folder: play(p, 'StageRig Piano', folder)
 
 
@@ -153,11 +169,12 @@ def description(name, fmt, maker, version, file, uid):
             'hasARAExtension="0" uid="%s"/>' % (name, fmt, maker, version, file, uid, uid))
 
 
-def export(name, plugin, stable, state, sound, panel=None):
+def export(name, plugin, stable, state, sound, panel=None, effects=None):
     slot = {'plugin': plugin, 'state': ps.b64_encode(state), 'enabled': True, 'gainDb': 0.0, 'lowKey': 0, 'highKey': 127,
             'midiEffects': [], 'effects': [], 'stableId': stable, 'soundName': sound}
     (EXPORTS / (name + '.json')).write_text(json.dumps(dict({'slot': slot, 'stableId': stable, 'soundName': sound},
-                                                            **({'panel': panel} if panel else {})), indent=1))
+                                                            **({'panel': panel} if panel else {}),
+                                                            **({'effects': effects} if effects else {})), indent=1))
 
 
 def vst3(bundle, maker, version):

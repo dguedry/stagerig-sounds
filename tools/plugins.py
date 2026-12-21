@@ -127,9 +127,11 @@ PLUGINS = [
                  'On request of a rights holder it is removed.']),
     dict(key='dussek', name='Dussek', version='0.5.1', maker='Christian Friedrich Coors', licence='AGPL-3.0-or-later (instruments CC BY 4.0, Upright C CC BY-SA 4.0)',
          kind='instrument', about='Physically modelled pianos, harpsichords, a clavichord, harps and mallets: no samples, so it loads in about a second. With it Weidinger, its brass: a trumpet, a horn, trombones and a tuba',
-         # Built here (tools/source-builds/dussek.sh): its maker's 0.5.1 as it is (its Bass hardness,
-         # which the StageRig Piano's Sparkle knob turns, came from here), with one piano made
-         # from its Grand A, Grand K; and Weidinger, the brass plugin built from the same source.
+         # Built here (tools/source-builds/dussek.sh, after dussek.patch): its maker's 0.5.1 (its Bass
+         # hardness, which the StageRig Piano's Sparkle knob turns, came from here) with four added
+         # controls for a piano's voicing along the keys (Bass level, Treble level, Treble knock,
+         # Knock tone: offered to its maker, ccoors/dussek#7), with one piano made from its Grand A,
+         # Grand K; and Weidinger, the brass plugin built from the same source.
          build='dussek',
          take=[('dussek-linux/dussek.vst3', 'vst3'),
                ('dussek-linux/weidinger.vst3', 'vst3'),
@@ -146,8 +148,9 @@ PLUGINS = [
          repo='ccoors/dussek', ref='v0.5.1',
          credit=['Each instrument was measured from freely licensed recordings of a real one; who made',
                  'them is in LICENSE.md in its folder, in dussek.vst3/Contents/Resources/instruments.',
-                 'Built by StageRig Sounds from its source, with one added piano, Grand K, made from its',
-                 'Grand A: tools/source-builds/dussek.sh. Weidinger, its brass plugin, is built with it.']),
+                 'Built by StageRig Sounds from its source with five added controls (Bass level, Treble level,',
+                 'Treble knock, Knock tone, Mid hardness) and one added piano, Grand K, made from its Grand A:',
+                 'tools/source-builds/dussek.sh and dussek.patch. Weidinger, its brass plugin, is built with it.']),
     dict(key='aeolus', name='Aeolus', version='0.3.0', maker='Arthur Benilov, after Aeolus by Fons Adriaensen', licence='GPL-3.0',
          kind='instrument', about='A pipe organ with three manuals, pedals and 54 stops to pull, in a church of its own',
          url=GH + 'Archie3d/aeolus_plugin/releases/download/v0.3.0/Aeolus-vst3-linux-0.3.0.zip',

@@ -75,7 +75,9 @@ Each is free software by its own makers, as they release it for Linux,
 unchanged; ZynAddSubFX and Calf, whose makers publish no Linux build, are
 built here from their source, with a small change so they find their sounds
 and pictures beside the plugin (`tools/source-builds/`). Dussek is built here
-too, from its 0.5.1 source as it is, with one added piano, Grand K, made from
+too, from its 0.5.1 source with five added controls for a piano's voicing along the keys
+(Bass level, Treble level, Treble knock, Knock tone, offered to its maker as
+[ccoors/dussek#7](https://github.com/ccoors/dussek/pull/7), and Mid hardness) and one added piano, Grand K, made from
 its Grand A; Weidinger, its brass plugin, is built with it. One format each
 (VST3, LV2 or CLAP), so StageRig lists each once. Calf's editor windows need GTK 2,
 which the package recommends.

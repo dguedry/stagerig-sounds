@@ -1,0 +1,674 @@
+diff --git a/engine/src/engine.rs b/engine/src/engine.rs
+index 47fac0d..5a66001 100644
+--- a/engine/src/engine.rs
++++ b/engine/src/engine.rs
+@@ -299,6 +299,16 @@ pub struct Params {
+     /// (> 0.5; `voice::Voice::set_restrike`, `Voice::mallet_meets`), else as from rest; from the
+     /// next strike (off by default)
+     pub restrike: f32,
++    /// a hammer piano's impact (`knock`) more (+) or less towards the top: dB at C8, a straight line
++    /// over the keys to none at `TREBLE_KNOCK_START` and below it; from the next strike
++    pub treble_knock_db: f32,
++    /// the impact's lowpass re the instrument's (× its cutoff; 1 as fitted), from the next strike
++    pub knock_tone: f32,
++    /// a hammer piano's level towards the bass: dB at A0, a straight line over the keys to none at
++    /// `BASS_LEVEL_END` and above it; from the next strike
++    pub bass_level_db: f32,
++    /// its level towards the top: dB at C8, a line to none at `TREBLE_LEVEL_START` and below it
++    pub treble_level_db: f32,
+     /// a brass instrument's own controls (`Instrument::brass`; others ignore them)
+     pub brass: crate::brass::BrassParams,
+ }
+@@ -342,11 +352,31 @@ impl Default for Params {
+             dynamics: crate::velocity::DYNAMICS_DB as f32,
+             variation: VARIATION_DEFAULT,
+             restrike: 0.0,
++            treble_knock_db: 0.0,
++            knock_tone: 1.0,
++            bass_level_db: 0.0,
++            treble_level_db: 0.0,
+             brass: crate::brass::BrassParams::default(),
+         }
+     }
+ }
+ 
++/// Where the tilts along the keys end (`Params::treble_knock_db`, `bass_level_db`, `treble_level_db`):
++/// the key at which none of the amount is left.
++pub const TREBLE_KNOCK_START: u8 = 48;
++pub const BASS_LEVEL_END: u8 = 60;
++pub const TREBLE_LEVEL_START: u8 = 84;
++/// The ranges the tilts and the Knock tone are held to (dB; × the cutoff).
++pub const TREBLE_KNOCK_RANGE: (f32, f32) = (-24.0, 24.0);
++pub const KEY_LEVEL_RANGE: (f32, f32) = (-12.0, 12.0);
++pub const KNOCK_TONE_RANGE: (f32, f32) = (0.25, 4.0);
++
++/// A tilt's share at a key: all of it at `full` (and beyond), a straight line over the keys to
++/// none at `none` (and beyond).
++pub fn key_tilt(key: u8, full: u8, none: u8) -> f64 {
++    ((key as f64 - none as f64) / (full as f64 - none as f64)).clamp(0.0, 1.0)
++}
++
+ /// Running counts, for timing and diagnostics.
+ pub struct Stats {
+     pub voices: usize,
+@@ -1805,13 +1835,26 @@ impl Engine {
+                         let anchors = self.mallet().map_or(self.inst.velocity_speed, |m| m.speed);
+                         level_gain(t, speed, &anchors)
+                     };
+-                    self.voices[j].set_strike_gain(gain * scatter);
++                    // a hammer piano's level and impact tilted along the keys (Bass level, Treble level, Treble knock)
++                    let piano = self.inst.is_hammer_piano();
++                    let k = self.inst.notes[j].note;
++                    let tilt_db = if piano {
++                        p.bass_level_db as f64 * key_tilt(k, 21, BASS_LEVEL_END) + p.treble_level_db as f64 * key_tilt(k, 108, TREBLE_LEVEL_START)
++                    } else {
++                        0.0
++                    };
++                    self.voices[j].set_strike_gain(gain * scatter * 10f64.powf(tilt_db / 20.0));
+                     // the hammer's impact on the board: × its felt force, the Action knock control's
+                     let impact = self.inst.impact.map_or(0.0, |m| {
+                         let action = 10f64.powf(ACTION_WEAR_DB * p.action_wear as f64 / 20.0);
+-                        m.gain * self.inst.notes[j].impact_gain * (speed / self.inst.velocity_speed[2]).powf(m.growth) * p.knock as f64 * action
++                        let treble = if piano { 10f64.powf(p.treble_knock_db as f64 * key_tilt(k, 108, TREBLE_KNOCK_START) / 20.0) } else { 1.0 };
++                        m.gain * self.inst.notes[j].impact_gain * (speed / self.inst.velocity_speed[2]).powf(m.growth) * p.knock as f64 * action * treble
+                     });
+                     self.voices[j].set_impact(impact);
++                    // the Knock tone: the impact's lowpass moved re the instrument's
++                    if piano {
++                        self.voices[j].set_impact_tone(p.knock_tone as f64);
++                    }
+                     self.voices[j].set_variation(p.variation as f64);
+                     // a hammer's or a mallet's strike; the kalimba's thumb plucks
+                     self.voices[j].set_restrike(p.restrike > 0.5 && self.inst.body() != crate::mic::Body::Kalimba);
+diff --git a/engine/src/felt.rs b/engine/src/felt.rs
+index 7c8c01f..8952c9d 100644
+--- a/engine/src/felt.rs
++++ b/engine/src/felt.rs
+@@ -3,7 +3,8 @@
+ //! (dB) of the force at 0.5 mm; the exponent, the core's force (N at 0.5 mm into the core) and its
+ //! depth (mm) are offsets. Between points a bend is linear in the key, held beyond the outer ones;
+ //! no points: no bend. Hammer hardness (dB) joins the stiffness and scales the core; Bass hammer
+-//! hardness (dB at A0, falling in a line to none at `BASS_HARDNESS_END`) joins it key by key.
++//! hardness (dB at A0, falling in a line to none at `BASS_HARDNESS_END`) and Mid hardness (dB at
++//! `MID_HARDNESS_KEY`, falling in a line either way to none at `MID_HARDNESS_ENDS`) join it key by key.
+ 
+ /// the most points of a curve
+ pub const MAX_POINTS: usize = 8;
+@@ -37,12 +38,27 @@ pub struct FeltEdit {
+     pub curves: [FeltCurve; 4],
+     pub hardness_db: f64,
+     pub bass_hardness_db: f64,
++    pub mid_hardness_db: f64,
+ }
+ 
+ /// The key where Bass hardness has faded to none (C6): the bass and the middle harden, the
+ /// top two octaves stay.
+ pub const BASS_HARDNESS_END: u8 = 84;
+ 
++/// Where Mid hardness is whole (C4) and the keys where it has faded to none (C2, C6): the
++/// middle hardens or softens, the bass and the top two octaves stay.
++pub const MID_HARDNESS_KEY: u8 = 60;
++pub const MID_HARDNESS_ENDS: (u8, u8) = (36, 84);
++
++/// Mid hardness's share at `key`: 1 at `MID_HARDNESS_KEY`, a straight line over the keys either
++/// way to 0 at `MID_HARDNESS_ENDS` and beyond.
++pub fn mid_share(key: u8) -> f64 {
++    let (lo, hi) = MID_HARDNESS_ENDS;
++    let k = key as f64;
++    let c = MID_HARDNESS_KEY as f64;
++    (if k <= c { (k - lo as f64) / (c - lo as f64) } else { (hi as f64 - k) / (hi as f64 - c) }).clamp(0.0, 1.0)
++}
++
+ /// One key's felt: whether a hammer strikes it, the felt's force at 0.5 mm (N) and exponent, the
+ /// core's force at 0.5 mm into it (N) and its depth (mm; 1.0 where there is no core).
+ #[derive(Clone, Copy, Debug, Default, PartialEq)]
+@@ -85,10 +101,10 @@ pub fn bend_at(c: &FeltCurve, key: u8) -> f64 {
+     }
+ }
+ 
+-/// The hardness of `edit` at `key` (dB): Hammer hardness and Bass hardness's share there.
++/// The hardness of `edit` at `key` (dB): Hammer hardness and Bass and Mid hardness's shares there.
+ pub fn hardness_at(edit: &FeltEdit, key: u8) -> f64 {
+     let share = (BASS_HARDNESS_END.saturating_sub(key)) as f64 / (BASS_HARDNESS_END - 21) as f64;
+-    edit.hardness_db + edit.bass_hardness_db * share.min(1.0)
++    edit.hardness_db + edit.bass_hardness_db * share.min(1.0) + edit.mid_hardness_db * mid_share(key)
+ }
+ 
+ /// The felt of every key with `edit` bent onto `shipped` (keys without a hammer as they are).
+@@ -110,9 +126,9 @@ pub fn apply(shipped: &FeltKeys, edit: &FeltEdit) -> FeltKeys {
+ }
+ 
+ impl FeltEdit {
+-    /// No points and both hardnesses at 0 dB: the shipped felt.
++    /// No points and the three hardnesses at 0 dB: the shipped felt.
+     pub fn is_shipped(&self) -> bool {
+-        self.hardness_db == 0.0 && self.bass_hardness_db == 0.0 && self.curves.iter().all(|c| c.n == 0)
++        self.hardness_db == 0.0 && self.bass_hardness_db == 0.0 && self.mid_hardness_db == 0.0 && self.curves.iter().all(|c| c.n == 0)
+     }
+ 
+     /// The text's edit ("s:21=0,72=-3;p:36=0.2;c:;d:"; a missing group: no points); unreadable
+@@ -229,6 +245,25 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn mid_hardness_is_whole_at_its_key_and_none_at_its_ends() {
++        let e = FeltEdit { hardness_db: 1.0, mid_hardness_db: -12.0, ..Default::default() };
++        assert!(!FeltEdit { mid_hardness_db: -12.0, ..Default::default() }.is_shipped());
++        assert_eq!(mid_share(MID_HARDNESS_KEY), 1.0);
++        assert_eq!((mid_share(21), mid_share(MID_HARDNESS_ENDS.0), mid_share(MID_HARDNESS_ENDS.1), mid_share(108)), (0.0, 0.0, 0.0, 0.0));
++        assert!((mid_share(48) - 0.5).abs() < 1e-12 && (mid_share(72) - 0.5).abs() < 1e-12);
++        assert!((hardness_at(&e, 60) + 11.0).abs() < 1e-12 && (hardness_at(&e, 48) + 5.0).abs() < 1e-12);
++        assert!(hardness_at(&e, 30) == 1.0 && hardness_at(&e, 96) == 1.0);
++        // with Bass hardness: each its own share, added
++        let both = FeltEdit { bass_hardness_db: 6.0, mid_hardness_db: 4.0, ..Default::default() };
++        assert!((hardness_at(&both, 60) - (6.0 * 24.0 / 63.0 + 4.0)).abs() < 1e-12);
++        let out = apply(&flat(2.0, 2.2, 3.0), &e);
++        let at = |key: usize, base: f64| base * 10f64.powf(hardness_at(&e, key as u8) / 20.0);
++        for key in [21usize, 48, 60, 72, 108] {
++            assert!((out[key - 21].f05 - at(key, 2.0)).abs() < 1e-9 && (out[key - 21].core05 - at(key, 3.0)).abs() < 1e-9, "key {key}");
++        }
++    }
++
+     #[test]
+     fn the_exponent_is_an_offset() {
+         let out = apply(&flat(2.0, 2.2, 0.0), &edit(Quantity::Exponent, &[(21, 0.3)], 0.0));
+diff --git a/engine/src/ffi.rs b/engine/src/ffi.rs
+index 5180912..d2149bf 100644
+--- a/engine/src/ffi.rs
++++ b/engine/src/ffi.rs
+@@ -109,6 +109,12 @@ pub struct PeParams {
+     pub variation: f32,
+     /// a re-strike meets the strings or the bar where they ring: 0 off, 1 on (`Params::restrike`)
+     pub restrike: f32,
++    /// a hammer piano's tilts along the keys (dB) and its Knock tone (× the impact's cutoff; 0, as a
++    /// zeroed struct has it, is 1): `Params::treble_knock_db`, `knock_tone`, `bass_level_db`, `treble_level_db`
++    pub treble_knock_db: f32,
++    pub knock_tone: f32,
++    pub bass_level_db: f32,
++    pub treble_level_db: f32,
+     /// brass (`brass::BrassParams`; others ignore them): the mute's place in the instrument's
+     pub brass_mute: u32,
+     pub growl: f32,
+@@ -169,7 +175,7 @@ impl PeCache {
+         let inst = self.instrument(sides)?;
+         let Some(edit) = felt.filter(|e| !e.is_shipped() && inst.is_hammer_piano()) else { return Ok(inst) };
+         let recipe = Self::recipe(sides);
+-        let felt_key = format!("{}|{}|{}", edit.format(), edit.hardness_db, edit.bass_hardness_db);
++        let felt_key = format!("{}|{}|{}|{}", edit.format(), edit.hardness_db, edit.bass_hardness_db, edit.mid_hardness_db);
+         let key = format!("{recipe}|{felt_key}");
+         if let Some(i) = self.edited.iter().position(|(k, _)| *k == key) {
+             let hit = self.edited.remove(i);
+@@ -704,13 +710,15 @@ pub struct PeFeltCurve {
+ 
+ /// The player's felt (`felt::FeltEdit`): the stiffness (dB), the exponent, the core's force (N) and
+ /// depth (mm) as bends; `hardness_db` Hammer hardness on a hammer piano (the live hardness then 1),
+-/// `bass_hardness_db` its Bass hardness (dB at A0, none from `felt::BASS_HARDNESS_END` up).
++/// `bass_hardness_db` its Bass hardness (dB at A0, none from `felt::BASS_HARDNESS_END` up),
++/// `mid_hardness_db` its Mid hardness (dB at `felt::MID_HARDNESS_KEY`, none at `felt::MID_HARDNESS_ENDS` and beyond).
+ #[repr(C)]
+ #[derive(Clone, Copy, Debug, Default, PartialEq)]
+ pub struct PeFelt {
+     pub curve: [PeFeltCurve; 4],
+     pub hardness_db: f32,
+     pub bass_hardness_db: f32,
++    pub mid_hardness_db: f32,
+ }
+ 
+ /// Each key's felt (`felt::KeyFelt`), A0 first.
+@@ -735,7 +743,7 @@ impl Default for PeFeltKeys {
+ /// a bend not finite) has no points; a hardness not finite is 0 dB.
+ fn edit_from(f: &PeFelt) -> FeltEdit {
+     let db = |x: f32| if x.is_finite() { x as f64 } else { 0.0 };
+-    let mut e = FeltEdit { hardness_db: db(f.hardness_db), bass_hardness_db: db(f.bass_hardness_db), ..Default::default() };
++    let mut e = FeltEdit { hardness_db: db(f.hardness_db), bass_hardness_db: db(f.bass_hardness_db), mid_hardness_db: db(f.mid_hardness_db), ..Default::default() };
+     for (c, out) in f.curve.iter().zip(e.curves.iter_mut()) {
+         let n = c.n as usize;
+         let ok = n <= 8
+@@ -752,7 +760,7 @@ fn edit_from(f: &PeFelt) -> FeltEdit {
+ }
+ 
+ fn felt_to(e: &FeltEdit) -> PeFelt {
+-    let mut f = PeFelt { hardness_db: e.hardness_db as f32, bass_hardness_db: e.bass_hardness_db as f32, ..Default::default() };
++    let mut f = PeFelt { hardness_db: e.hardness_db as f32, bass_hardness_db: e.bass_hardness_db as f32, mid_hardness_db: e.mid_hardness_db as f32, ..Default::default() };
+     for (c, out) in e.curves.iter().zip(f.curve.iter_mut()) {
+         out.n = c.n as u32;
+         out.key[..c.n].copy_from_slice(&c.keys[..c.n]);
+@@ -892,6 +900,7 @@ pub unsafe extern "C" fn pe_brass(e: *const PeEngine) -> bool {
+ /// rest is clamped to its range.
+ fn params_from(p: &PeParams) -> Params {
+     let clean = |x: f32, hi: f32| if x.is_finite() { x.clamp(0.0, hi) } else { 1.0 };
++    let within = |x: f32, r: (f32, f32), or: f32| if x.is_finite() { x.clamp(r.0, r.1) } else { or };
+     Params {
+         room: clean(p.room, 4.0),
+         knock: clean(p.knock, 16.0),
+@@ -933,6 +942,10 @@ fn params_from(p: &PeParams) -> Params {
+         },
+         variation: if p.variation.is_finite() { p.variation.clamp(0.0, 4.0) } else { crate::engine::VARIATION_DEFAULT },
+         restrike: if p.restrike > 0.5 { 1.0 } else { 0.0 },
++        treble_knock_db: within(p.treble_knock_db, crate::engine::TREBLE_KNOCK_RANGE, 0.0),
++        knock_tone: if p.knock_tone > 0.0 { within(p.knock_tone, crate::engine::KNOCK_TONE_RANGE, 1.0) } else { 1.0 },
++        bass_level_db: within(p.bass_level_db, crate::engine::KEY_LEVEL_RANGE, 0.0),
++        treble_level_db: within(p.treble_level_db, crate::engine::KEY_LEVEL_RANGE, 0.0),
+         brass: crate::brass::BrassParams {
+             mute: p.brass_mute,
+             growl: if p.growl.is_finite() { p.growl.clamp(0.0, 1.0) } else { 0.0 },
+@@ -1913,6 +1926,10 @@ mod tests {
+             dynamics: 45.0,
+             variation: 0.5,
+             restrike: 0.0,
++            treble_knock_db: 0.0,
++            knock_tone: 1.0,
++            bass_level_db: 0.0,
++            treble_level_db: 0.0,
+             brass_mute: 0,
+             growl: 0.0,
+             flutter: 0.0,
+@@ -2034,6 +2051,10 @@ mod tests {
+             dynamics: 45.0,
+             variation: 0.5,
+             restrike: 0.0,
++            treble_knock_db: 0.0,
++            knock_tone: 1.0,
++            bass_level_db: 0.0,
++            treble_level_db: 0.0,
+             brass_mute: 0,
+             growl: 0.0,
+             flutter: 0.0,
+@@ -2102,6 +2123,10 @@ mod tests {
+             dynamics: 45.0,
+             variation: 0.5,
+             restrike: 0.0,
++            treble_knock_db: 0.0,
++            knock_tone: 1.0,
++            bass_level_db: 0.0,
++            treble_level_db: 0.0,
+             brass_mute: 0,
+             growl: 0.0,
+             flutter: 0.0,
+@@ -2704,6 +2729,7 @@ mod morph_tests {
+         let mut f = felt_of("s:21=6,60=0;p:21=0.2;c:60=3;d:21=-0.2");
+         f.hardness_db = 2.0;
+         f.bass_hardness_db = 5.0;
++        f.mid_hardness_db = -3.0;
+         let mut out = PeFeltKeys::default();
+         // SAFETY: valid structs
+         unsafe { pe_felt_apply(&k, &f, &mut out) };
+diff --git a/engine/src/midi2wav/mod.rs b/engine/src/midi2wav/mod.rs
+index 725ac23..29481e1 100644
+--- a/engine/src/midi2wav/mod.rs
++++ b/engine/src/midi2wav/mod.rs
+@@ -42,6 +42,7 @@ struct Opts {
+     morph: Vec<String>,
+     felt: String,
+     bass_hardness: f64,
++    mid_hardness: f64,
+     input: Option<String>,
+     video: Option<video::VideoOpts>,
+     /// None: the plugin's ties on brass, none on the others
+@@ -106,6 +107,12 @@ struct Cli {
+     /// build as --felt does.
+     #[arg(long, value_name = "DB", default_value_t = 0.0, allow_negative_numbers = true, value_parser = bass_hardness, help_heading = "Playing")]
+     bass_hardness: f64,
++    /// The hammers harder (+) or softer in the middle, as the plugin's Mid hardness (dB)
++    ///
++    /// The whole amount at C4, falling in a line either way to none at C2 and C6. A hammer piano's; it goes through
++    /// the build as --felt does.
++    #[arg(long, value_name = "DB", default_value_t = 0.0, allow_negative_numbers = true, value_parser = bass_hardness, help_heading = "Playing")]
++    mid_hardness: f64,
+     /// MIDI controllers tied to controls, as the plugin's MIDI tab ties them: CH:CC=SYMBOL,… or none
+     ///
+     /// Each controller's value moves its control from its time on, as in the plugin (CH 1–16). On a brass instrument
+@@ -363,6 +370,7 @@ where
+         morph: c.morph,
+         felt: c.felt.unwrap_or_default(),
+         bass_hardness: c.bass_hardness,
++        mid_hardness: c.mid_hardness,
+         input: c.input,
+         video: c.video.map(|path| video::VideoOpts { path, width: c.size.0, height: c.size.1, fps: c.fps, ffmpeg: c.ffmpeg, transparent: c.transparent }),
+         cc: c.cc.map(|s| cc::parse(&s).unwrap()), // checked by the parser
+@@ -581,6 +589,7 @@ fn run(dir: &str, midi_path: &str, out_path: &str, o: Opts) -> Result<()> {
+     if inst.is_hammer_piano() {
+         felt.hardness_db = 20.0 * (params.hardness as f64).log10();
+         felt.bass_hardness_db = o.bass_hardness;
++        felt.mid_hardness_db = o.mid_hardness;
+         params.hardness = 1.0;
+         if !felt.is_shipped() {
+             let rows = inst.level_rows()?;
+diff --git a/engine/src/spec.rs b/engine/src/spec.rs
+index 13e368a..306761b 100644
+--- a/engine/src/spec.rs
++++ b/engine/src/spec.rs
+@@ -28,6 +28,10 @@ pub const PARAM_KEYS: &[(&str, &str)] = &[
+     ("dynamics", "a hammer piano's level range over the velocity (dB, 10–70)"),
+     ("variation", "each strike slightly different (0 none … 1 as measured)"),
+     ("restrike", "a re-strike meets the strings or the bar where they ring (0 off, 1 on)"),
++    ("treble_knock", "a hammer piano's impact more or less towards the top (dB at C8, a line to none at C3; −24 … 24)"),
++    ("knock_tone", "the impact's lowpass re the instrument's (× its cutoff, 0.25 … 4)"),
++    ("bass_level", "a hammer piano's level towards the bass (dB at A0, a line to none at C4; −12 … 12)"),
++    ("treble_level", "a hammer piano's level towards the top (dB at C8, a line to none at C6; −12 … 12)"),
+     ("brass_mute", "brass: the mute by kind (0 open, 1 straight, 2 cup, 3 wah, 4 wah with its stem, 5 bucket, 6 plunger; one the instrument lacks plays open), from the next tongued note"),
+     ("growl", "brass: 0 ... 1"),
+     ("flutter", "brass: 0 ... 1"),
+@@ -246,6 +250,10 @@ pub fn params(mut p: Params, spec: &str) -> Result<Params> {
+             "hardness" => p.hardness = f,
+             "variation" => p.variation = f,
+             "restrike" => p.restrike = f,
++            "treble_knock" => p.treble_knock_db = f.clamp(crate::engine::TREBLE_KNOCK_RANGE.0, crate::engine::TREBLE_KNOCK_RANGE.1),
++            "knock_tone" => p.knock_tone = f.clamp(crate::engine::KNOCK_TONE_RANGE.0, crate::engine::KNOCK_TONE_RANGE.1),
++            "bass_level" => p.bass_level_db = f.clamp(crate::engine::KEY_LEVEL_RANGE.0, crate::engine::KEY_LEVEL_RANGE.1),
++            "treble_level" => p.treble_level_db = f.clamp(crate::engine::KEY_LEVEL_RANGE.0, crate::engine::KEY_LEVEL_RANGE.1),
+             "brass_mute" => p.brass.mute = f as u32,
+             "growl" => p.brass.growl = f,
+             "flutter" => p.brass.flutter = f,
+@@ -339,6 +347,10 @@ pub fn format(p: &Params, curve: &crate::velocity::VelocityCurve, t: &Tuning, a4
+         ("dynamics", p.dynamics, d.dynamics),
+         ("variation", p.variation, d.variation),
+         ("restrike", p.restrike, d.restrike),
++        ("treble_knock", p.treble_knock_db, d.treble_knock_db),
++        ("knock_tone", p.knock_tone, d.knock_tone),
++        ("bass_level", p.bass_level_db, d.bass_level_db),
++        ("treble_level", p.treble_level_db, d.treble_level_db),
+         ("growl", p.brass.growl, d.brass.growl),
+         ("flutter", p.brass.flutter, d.brass.flutter),
+         ("brass_vibrato", p.brass.vibrato, d.brass.vibrato),
+@@ -572,6 +584,10 @@ mod format_tests {
+                 dynamics: r.or(d.dynamics, |x| (10.0 + x * 60.0) as f32),
+                 variation: r.or(d.variation, |x| (x * 3.0) as f32),
+                 restrike: r.or(d.restrike, |x| (x < 0.5) as u32 as f32),
++                treble_knock_db: r.or(d.treble_knock_db, |x| (x * 48.0 - 24.0) as f32),
++                knock_tone: r.or(d.knock_tone, |x| (0.25 * 16f64.powf(x)) as f32),
++                bass_level_db: r.or(d.bass_level_db, |x| (x * 24.0 - 12.0) as f32),
++                treble_level_db: r.or(d.treble_level_db, |x| (x * 24.0 - 12.0) as f32),
+                 // no key: a MIDI render has no audio input
+                 input: d.input,
+                 brass: crate::brass::BrassParams {
+diff --git a/engine/src/voice.rs b/engine/src/voice.rs
+index a4674ae..eba0f55 100644
+--- a/engine/src/voice.rs
++++ b/engine/src/voice.rs
+@@ -48,18 +48,37 @@ pub struct ImpactFilter {
+     x: [f64; 2],
+     y: [f64; 2],
+     open: bool,
++    /// the instrument's cutoff and the rate it was made for, and the tone it stands at (`retune`)
++    fc: f64,
++    sr: f64,
++    tone: f64,
+ }
+ 
+ impl ImpactFilter {
+     pub fn new(cutoff_hz: Option<f64>, sr: f64) -> Self {
+         let Some(fc) = cutoff_hz.filter(|&f| f > 0.0 && f < 0.49 * sr) else {
+-            return ImpactFilter { open: true, ..Default::default() };
++            return ImpactFilter { open: true, tone: 1.0, ..Default::default() };
+         };
++        let (b, a) = Self::coefficients(fc, sr);
++        ImpactFilter { b, a, fc, sr, tone: 1.0, ..Default::default() }
++    }
++
++    fn coefficients(fc: f64, sr: f64) -> ([f64; 3], [f64; 2]) {
+         let k = (std::f64::consts::PI * fc / sr).tan();
+         let r2 = std::f64::consts::SQRT_2;
+         let norm = 1.0 / (1.0 + r2 * k + k * k);
+         let b0 = k * k * norm;
+-        ImpactFilter { b: [b0, 2.0 * b0, b0], a: [2.0 * (k * k - 1.0) * norm, (1.0 - r2 * k + k * k) * norm], ..Default::default() }
++        ([b0, 2.0 * b0, b0], [2.0 * (k * k - 1.0) * norm, (1.0 - r2 * k + k * k) * norm])
++    }
++
++    /// The cutoff moved to `tone` × the instrument's (the Knock tone; held under the rate's limit),
++    /// what rings in it kept. An open filter stays open.
++    pub fn retune(&mut self, tone: f64) {
++        if self.open || !tone.is_finite() || tone <= 0.0 || tone == self.tone {
++            return;
++        }
++        (self.b, self.a) = Self::coefficients((self.fc * tone).min(0.45 * self.sr), self.sr);
++        self.tone = tone;
+     }
+ 
+     fn tick(&mut self, x: f64) -> f64 {
+@@ -1478,6 +1497,11 @@ impl Voice {
+         self.impact_lp = f;
+     }
+ 
++    /// The impact's lowpass at `tone` × the instrument's cutoff (`Params::knock_tone`).
++    pub fn set_impact_tone(&mut self, tone: f64) {
++        self.impact_lp.retune(tone);
++    }
++
+     /// The impact's lowpass ringing out after the last contact, onto `out_v`.
+     fn impact_ring(&mut self, out_v: &mut [f64]) {
+         for o in out_v.iter_mut() {
+diff --git a/plugin/src/EngineValues.cpp b/plugin/src/EngineValues.cpp
+index 5b5b23f..2ba52ca 100644
+--- a/plugin/src/EngineValues.cpp
++++ b/plugin/src/EngineValues.cpp
+@@ -138,6 +138,10 @@ PeParams engineParams(const float* values)
+         v[kDynamics],
+         v[kVariation] / 100.0f,
+         on(v[kRestrike]) ? 1.0f : 0.0f,
++        v[kTrebleKnock],
++        std::pow(2.0f, v[kKnockTone]),
++        v[kBassLevel],
++        v[kTrebleLevel],
+         (uint32_t)std::max(0L, rounded(v[kBrassMute])),
+         v[kGrowl] / 100.0f,
+         v[kFlutter] / 100.0f,
+@@ -301,6 +305,11 @@ std::string midi2wavLine(const float* values, const std::string& dir, double rat
+         std::snprintf(b, sizeof(b), "%g", (double)values[kBassHardness]);
+         line += std::string(" --bass-hardness ") + b;
+     }
++    if (values[kMidHardness] != 0.0f) {
++        char b[32];
++        std::snprintf(b, sizeof(b), "%g", (double)values[kMidHardness]);
++        line += std::string(" --mid-hardness ") + b;
++    }
+     if (!cc.empty())
+         line += " --cc " + quoted(cc);
+     return line;
+diff --git a/plugin/src/FeltWatch.hpp b/plugin/src/FeltWatch.hpp
+index 5ef792f..8f7d2a1 100644
+--- a/plugin/src/FeltWatch.hpp
++++ b/plugin/src/FeltWatch.hpp
+@@ -9,15 +9,16 @@
+ namespace pe {
+ 
+ /// What the worker builds: the curves of `text` (none while `original`, or for unreadable text),
+-/// Hammer hardness and Bass hardness (dB). The engine bends the felt of a hammer piano only;
++/// Hammer hardness, Bass hardness and Mid hardness (dB). The engine bends the felt of a hammer piano only;
+ /// elsewhere it ignores this.
+-inline PeFelt feltForBuild(const std::string& text, bool original, float hardnessDb, float bassHardnessDb = 0.0f)
++inline PeFelt feltForBuild(const std::string& text, bool original, float hardnessDb, float bassHardnessDb = 0.0f, float midHardnessDb = 0.0f)
+ {
+     PeFelt f {};
+     if (!original)
+         pe_felt_parse(text.c_str(), &f); // unreadable: none
+     f.hardness_db = hardnessDb;
+     f.bass_hardness_db = bassHardnessDb;
++    f.mid_hardness_db = midHardnessDb;
+     return f;
+ }
+ 
+diff --git a/plugin/src/Params.cpp b/plugin/src/Params.cpp
+index a3b7d8c..0d7b9f7 100644
+--- a/plugin/src/Params.cpp
++++ b/plugin/src/Params.cpp
+@@ -36,7 +36,8 @@ namespace {
+ 
+ Group groupOf(uint32_t i)
+ {
+-    return i == kBassHardness || i <= kMorphY ? kGroupInstrument
++    return i == kTrebleKnock || i == kKnockTone ? kGroupNoises
++        : i == kBassHardness || i == kMidHardness || i == kBassLevel || i == kTrebleLevel || i <= kMorphY ? kGroupInstrument
+         : i <= kRoom ? kGroupMics
+         : i <= kUnisonWidth ? kGroupTuning
+         : i <= kDamperFall ? kGroupNoises
+@@ -281,6 +282,32 @@ ParamInfo make(uint32_t i)
+                         "of Hammer hardness. 0 dB as recorded. Every key keeps its loudness: the felt is measured again "
+                         "in the background (a few seconds). Hammer pianos only.";
+         break;
++    case kMidHardness: set("Mid hardness", "mid_hardness", "dB", 0, -24, 24);
++        p.description = "The hammers harder (up: brighter, more overtones) or softer (down: rounder) in the middle of the "
++                        "keyboard: the whole amount at C4, less with every key either way, none from C2 down and from C6 "
++                        "up, on top of Hammer hardness. 0 dB as recorded. Every key keeps its loudness: the felt is "
++                        "measured again in the background (a few seconds). Hammer pianos only.";
++        break;
++    case kTrebleKnock: set("Treble knock", "treble_knock", "dB", 0, -24, 24);
++        p.description = "The hammer's thump on the board louder (up) or quieter towards the top: the whole amount at "
++                        "the highest key, less with every key down to C3, none below it, on top of Action knock. 0 dB "
++                        "as recorded. From the next note. Hammer pianos only.";
++        break;
++    case kKnockTone: set("Knock tone", "knock_tone", "oct", 0, -2, 2);
++        p.description = "How bright the hammer's thump on the board is: its lowpass moved up (a harder, clickier knock) "
++                        "or down (a duller thud) by so many octaves. 0 as recorded. From the next note. Hammer pianos "
++                        "only.";
++        break;
++    case kBassLevel: set("Bass level", "bass_level", "dB", 0, -12, 12);
++        p.description = "The low keys louder (up) or quieter: the whole amount at the lowest key, less with every key "
++                        "up to C4, none above it. 0 dB as recorded. Each key's whole sound, as if struck from that much "
++                        "louder a recording; not an equalizer (Bass is one, on the strings). From the next note. Hammer "
++                        "pianos only.";
++        break;
++    case kTrebleLevel: set("Treble level", "treble_level", "dB", 0, -12, 12);
++        p.description = "The high keys louder (up) or quieter: the whole amount at the highest key, less with every key "
++                        "down to C6, none below it. 0 dB as recorded. From the next note. Hammer pianos only.";
++        break;
+     case kConcertPitch: set("Concert pitch", "concert_pitch", "Hz", 440, 415, 466); p.automatable = false;
+         p.description = "The pitch of A4. The strings are retuned: the instrument is rebuilt in the background and the "
+                         "sounding notes glide to the new tuning.";
+diff --git a/plugin/src/Params.hpp b/plugin/src/Params.hpp
+index 66ae497..fb1adf4 100644
+--- a/plugin/src/Params.hpp
++++ b/plugin/src/Params.hpp
+@@ -36,6 +36,11 @@ enum Param : uint32_t {
+     kGlideMode, kGlideHold, kGlideTime, kAftertouchTo, kAirAdded,
+     // added after v0.5.0, at the table's end (docs/compatibility.md): the hammer pianos' Bass hardness (Dussek's)
+     kBassHardness,
++    // added after v0.5.1: the hammer pianos' voicing along the keys (Dussek's): the knock towards the top and its
++    // tone, the level towards the bass and towards the top
++    kTrebleKnock, kKnockTone, kBassLevel, kTrebleLevel,
++    // and their Mid hardness: Hammer hardness for the middle of the keyboard
++    kMidHardness,
+     kParamCount
+ };
+ // per microphone pattern, yaw, pitch are consecutive: kMicLPattern + 3 * i + { 0, 1, 2 }
+diff --git a/plugin/src/PianoPlugin.cpp b/plugin/src/PianoPlugin.cpp
+index 2e2fc32..6a1301f 100644
+--- a/plugin/src/PianoPlugin.cpp
++++ b/plugin/src/PianoPlugin.cpp
+@@ -375,7 +375,7 @@ protected:
+         // tuning changes, which the worker itself checks (the host's thread and, through MIDI learn, the
+         // audio thread both get here)
+         const bool morphMoved = (index == kMorphX || index == kMorphY) && fShared[index].load() != value;
+-        const bool hardnessMoved = (index == kHammerHardness || index == kBassHardness) && fShared[index].load() != value;
++        const bool hardnessMoved = (index == kHammerHardness || index == kBassHardness || index == kMidHardness) && fShared[index].load() != value;
+         fShared[index] = value;
+         fTuningWatch.mark();
+         if (morphMoved)
+@@ -806,7 +806,7 @@ private:
+             }
+             tuning.scale_file = scaleFile.c_str(); // read while it builds: the copy lives until then
+             const PeFelt felt = feltForBuild(feltText, fOriginalShared.load(std::memory_order_relaxed), values[kHammerHardness],
+-                values[kBassHardness]);
++                values[kBassHardness], values[kMidHardness]);
+             lock.unlock();
+             const char* const bundle = getBundlePath();
+             const char* const resources = bundle != nullptr ? getResourcePath(bundle) : nullptr;
+@@ -874,7 +874,8 @@ private:
+             const bool hammer = engine != nullptr && pe_hammer_piano(engine);
+             fHammerPiano.store(hammer, std::memory_order_relaxed);
+             if (hardnessMovedDuringBuild(hammer, values[kHammerHardness], fShared[kHammerHardness].load())
+-                || hardnessMovedDuringBuild(hammer, values[kBassHardness], fShared[kBassHardness].load()))
++                || hardnessMovedDuringBuild(hammer, values[kBassHardness], fShared[kBassHardness].load())
++                || hardnessMovedDuringBuild(hammer, values[kMidHardness], fShared[kMidHardness].load()))
+                 fRequest.fetch_add(1);
+             // the new engine replaces one the audio thread has not taken yet; none (the instrument
+             // does not load): the engine playing goes, not on with the previous instrument
+diff --git a/plugin/src/Ports.cpp b/plugin/src/Ports.cpp
+index 612a491..f478f76 100644
+--- a/plugin/src/Ports.cpp
++++ b/plugin/src/Ports.cpp
+@@ -22,7 +22,9 @@ Map build(PluginKind k)
+     if (k == PluginKind::Keys) {
+         for (uint32_t i = 0; i < kReleasedKeys; ++i)
+             m.ports.push_back(i);
+-        m.ports.push_back(kBassHardness); // added since: after the released ports, the table's end
++        // added since: after the released ports, the table's end
++        for (uint32_t i : { kBassHardness, kTrebleKnock, kKnockTone, kBassLevel, kTrebleLevel, kMidHardness })
++            m.ports.push_back(i);
+     } else {
+         // what the brass plays (the controls its instruments show) and its own rows
+         m.ports = { kVolume, kDynamics, kVariation, kMicPosition, kMicDistance, kMicSpacing, kMicLX, kMicLY, kMicLZ,
+diff --git a/plugin/src/dussek.h b/plugin/src/dussek.h
+index 7711698..8e3b5f0 100644
+--- a/plugin/src/dussek.h
++++ b/plugin/src/dussek.h
+@@ -57,6 +57,10 @@ typedef struct PeParams {
+     float dynamics;     /* a hammer piano's level range over the velocity, dB from velocity 1 to 127 (10 ... 70; others ignore it) */
+     float variation;    /* each strike slightly different: 0 none, 1 as measured ... 4 (struck instruments) */
+     float restrike;     /* a re-strike meets the strings or the bar where they ring: 0 off (as from rest), 1 on (hammer pianos, mallet instruments) */
++    float treble_knock_db; /* a hammer piano's impact (knock) more (+) or less towards the top: dB at C8, a line over the keys to none at C3 (-24 ... 24) */
++    float knock_tone;   /* its impact's lowpass, x the instrument's cutoff (0.25 ... 4; 0 is read as 1) */
++    float bass_level_db; /* a hammer piano's level towards the bass: dB at A0, a line over the keys to none at C4 (-12 ... 12) */
++    float treble_level_db; /* its level towards the top: dB at C8, a line to none at C6 (-12 ... 12) */
+     uint32_t brass_mute; /* brass: the mute by kind (0 open, 1 straight, 2 cup, 3 wah, 4 wah_stem, 5 bucket, 6 plunger; one the instrument lacks plays open), from the next tongued note */
+     float growl, flutter; /* brass: 0 … 1 */
+     float brass_vibrato; /* brass: 0 … 1, above 0 it replaces the player's */
+@@ -133,7 +137,8 @@ bool pe_cache_provisional(const PeCache* c);
+  * curve[0] the stiffness (dB re the force at 0.5 mm), [1] the exponent (+), [2] the core's force
+  * (N at 0.5 mm into it, +), [3] the core's depth (mm, +); hardness_db Hammer hardness on a hammer
+  * piano (its live hardness then stays 1), bass_hardness_db its Bass hardness (dB at A0,
+- * falling in a line to none at C6). A curve breaking the rules has no points. */
++ * falling in a line to none at C6), mid_hardness_db its Mid hardness (dB at C4, falling in a
++ * line either way to none at C2 and C6). A curve breaking the rules has no points. */
+ typedef struct PeFeltCurve {
+     uint32_t n;
+     uint8_t key[8];
+@@ -143,6 +148,7 @@ typedef struct PeFelt {
+     PeFeltCurve curve[4];
+     float hardness_db;
+     float bass_hardness_db;
++    float mid_hardness_db;
+ } PeFelt;
+ /* each key's felt, A0 first: the force at 0.5 mm (N) and exponent, the core's force at 0.5 mm into
+  * it (N) and depth (mm; 1 where there is none), whether a hammer strikes the key, whether it has a core */
+diff --git a/plugin/src/ui/Instruments.cpp b/plugin/src/ui/Instruments.cpp
+index 9fb044d..98aae41 100644
+--- a/plugin/src/ui/Instruments.cpp
++++ b/plugin/src/ui/Instruments.cpp
+@@ -227,8 +227,12 @@ bool paramActive(uint32_t param, const InstrumentEntry& e, uint32_t micPosition,
+         return i.motor;
+     if (param == kMallet)
+         return entryMallets(e) > 0;
+-    if (param == kBassHardness) // the felt's, bent at the build: a hammer piano's
++    if (param == kBassHardness || param == kMidHardness) // the felt's, bent at the build: a hammer piano's
+         return i.hammer_piano;
++    if (param == kBassLevel || param == kTrebleLevel) // the strike's level along the keys: a hammer piano's
++        return i.hammer_piano;
++    if (param == kTrebleKnock || param == kKnockTone) // the hammer's impact on the board, where the instrument has one
++        return i.hammer_piano && !(i.inert >> PE_CONTROL_KNOCK & 1);
+     if (param == kBebung)
+         return i.bebung;
+     if (param == kBendRange)
+diff --git a/plugin/src/ui/Layout.cpp b/plugin/src/ui/Layout.cpp
+index 39057f6..5abb14b 100644
+--- a/plugin/src/ui/Layout.cpp
++++ b/plugin/src/ui/Layout.cpp
+@@ -112,7 +112,7 @@ const char* tabName(Tab t)
+ const std::vector<TabGroup>& tabGroups(Tab t)
+ {
+     static const std::vector<TabGroup> g[kTabCount] = {
+-        { { nullptr, { kPresetRow, kBrassMute, kPlungerSet, kPlunger, kGrowl, kFlutter, kBrassVibrato, kMallet, kHammerHardness, kBassHardness, kSustain, kBoardBass, kMotorSpeed, kMotorDepth, kBebung, kBendRange, kRoom, kCondition } } },
++        { { nullptr, { kPresetRow, kBrassMute, kPlungerSet, kPlunger, kGrowl, kFlutter, kBrassVibrato, kMallet, kHammerHardness, kBassHardness, kMidHardness, kSustain, kBoardBass, kBassLevel, kTrebleLevel, kMotorSpeed, kMotorDepth, kBebung, kBendRange, kRoom, kCondition } } },
+         {}, // Morph: the list and the pad (Morph X and Y), no rows
+         { { nullptr, { kDynamics, kVariation, kRestrike } } }, // Touch: the Dynamics, the variation, the re-strike, then the velocity curve
+         {}, // Felt: the felt's curves (FeltEditor), no rows
+@@ -122,7 +122,7 @@ const std::vector<TabGroup>& tabGroups(Tab t)
+         { { nullptr, { kConcertPitch, kTemperament, kTemperamentKey, kStretch, kUnisonWidth } } },
+         { { nullptr, { kWearVariant, kWearHammers, kWearVoicing, kWearAction, kWearDampers, kWearUnisons, kWearTuning,
+                        kWearFalseBeats, kWearStrings, kWearSoundboard } } },
+-        { { "Noises", { kKnock, kRelease, kPedalNoise, kPedalRing, kSympathetic, kAudioInput, kDamperFall } },
++        { { "Noises", { kKnock, kTrebleKnock, kKnockTone, kRelease, kPedalNoise, kPedalRing, kSympathetic, kAudioInput, kDamperFall } },
+           { "Defects", { kHammerGrooves, kDamperBuzz, kRattle, kPhantom } },
+           { "Preparation", { kPrepMode, kPluckPosition, kPluckBrightness, kMuteStrength, kHarmonicNumber, kBoltMass,
+                                kBoltPosition, kPaperBuzz } } },
