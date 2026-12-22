@@ -120,10 +120,17 @@ BRASS_KEYS = {'trumpet': (60, 64, 67, 72), 'horn': (48, 55, 60, 64), 'tenor_trom
 # touch. The felt's exponent is up 0.75 on every key (the hammer hardens the harder it strikes), and the
 # equaliser fitted again: 350 Hz down 3, 1 kHz up 3, 4.3 kHz down 3, the shelf 10 dB down over 6.5 kHz.
 # Now soft and mezzo notes within 2 dB at the top and loud ones 3 to 5 dB over: some 16 dB more contrast.
+# Sounds 1.29: loud notes ring with their overtones. The shelf over 6.5 kHz took 10 dB off what a hard
+# strike adds; hard notes' 1-8 kHz died 5-10 dB faster than the Salamander's over their first two seconds
+# (from C2 to C5), and the model's partials decay 2-5 dB/s faster. Now the shelf 5 dB down (the Brilliance
+# knob, 14 dB down to none), the phantom partials (Dussek's tension modulation, the bass's ring on a hard
+# strike, C2-C3) at 25 % (the Harmonics knob, to 100 %; at 50 % a hard C2 stood 4 dB over its
+# neighbours) and the Sustain at 115 % (no knob: it rebuilds the notes). Level 0.3 dB down.
 PIANO_EQ = dict(p1_freq=350.0, p1_db=-3.0, p1_q=1.0, p2_freq=1000.0, p2_db=3.0, p2_q=1.3, p3_freq=4300.0, p3_db=-3.0, p3_q=1.0,
-                hs_freq=6500.0, hs_db=-10.0)
+                hs_freq=6500.0, hs_db=-5.0)
+BRILLIANCE_DB = (-14.0, 0.0)          # the Brilliance knob's shelf, as gain (Calf's port is linear in it)
 PIANO = {'mid_hardness': '-4', 'instrument': 'grand_k', 'mic_position': '0', 'board_bass': '14', 'condition': '0', 'variation': '100', 'restrike': '1',
-         'sympathetic': '150', 'bass_hardness': '0', 'felt': 'p:21=0.75'}
+         'sympathetic': '150', 'bass_hardness': '0', 'felt': 'p:21=0.75', 'phantom': '25', 'sustain': '115'}
 
 
 def piano_panel():
@@ -132,6 +139,8 @@ def piano_panel():
     def part(lo, hi, a, b): return ((a - lo) / (hi - lo), (b - lo) / (hi - lo))
     def at(lo, hi, v): return (v - lo) / (hi - lo)
     I = -1000
+    def g(db): return 10 ** (db / 20)
+    def calf_gain(db): return (g(db) - 0.015625) / (64 - 0.015625)      # Calf's port 0.015625-64, as 0-1
     knobs = [('Brightness', 0.5, [(I, '', 'Hammer hardness') + part(-24, 24, -6, 6)]),
              ('Sparkle', 0.5, [(I, '', 'Bass hardness') + part(-24, 24, -10, 10)]),
              ('Mid brightness', at(-12, 6, -4), [(I, '', 'Mid hardness') + part(-24, 24, -12, 6)]),
@@ -146,12 +155,17 @@ def piano_panel():
              ('Resonance', 0.5, [(I, '', 'Sympathetic resonance', 0.0, 1.0)]),
              ('Pedal ring', at(-20, 12, -10), [(I, '', 'Pedal ring') + part(-40, 12, -20, 12)]),
              ('Touch range', 0.5, [(I, '', 'Dynamics') + part(10, 70, 30, 60)]),
+             # how much top a hard strike keeps (the equaliser's shelf) and how the bass rings with
+             # overtones when struck hard (phantom partials)
+             ('Brilliance', (g(PIANO_EQ['hs_db']) - g(BRILLIANCE_DB[0])) / (g(BRILLIANCE_DB[1]) - g(BRILLIANCE_DB[0])),
+              [(0, 'sym:hs_level', 'Level H', calf_gain(BRILLIANCE_DB[0]), calf_gain(BRILLIANCE_DB[1]))]),
+             ('Harmonics', at(0, 100, float(PIANO['phantom'])), [(I, '', 'Phantom partials', 0.0, 1.0)]),
              ('Room', 0.4, [(1, 'sym:late_level', 'Late Level', 0.0, 0.5), (1, 'sym:early_level', 'Early Level', 0.0, 0.25)]),
              ('Room on', 1.0, [(1, '#on', 'on / off', 0.0, 1.0)])]
     out = []
     for name, value, targets in knobs:
         k = {'name': name, 'value': round(value, 4), 'slot': -1,
-             'targets': [{'effect': e, 'paramId': i, 'paramName': n, 'min': round(lo, 4), 'max': round(hi, 4)} for e, i, n, lo, hi in targets]}
+             'targets': [{'effect': e, 'paramId': i, 'paramName': n, 'min': round(lo, 6), 'max': round(hi, 6)} for e, i, n, lo, hi in targets]}
         if name == 'Room on': k['switch'] = True
         out.append(k)
     return out
