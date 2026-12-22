@@ -53,7 +53,7 @@ are the Juno-106's (*Juno Strings*, *Juno Pad*, *Juno Bass*...), on Ultramaster
 KR-106; eight more are modelled instruments with no samples in them (*Modelled Grand
 Piano*, *Modelled Clavichord*, *Modelled Celtic Harp*...), on Dussek, and *Superstition
 Clav* is its clavichord made into a funk clavinet, through a pickup's tone, a hot preamp and a wah
-(`tools/clav.py`); six are modelled brass and a clarinet, on Weidinger; five are a
+(`tools/clav.py`); seven are modelled brass and reeds, on Weidinger, *Modelled Alto Sax* among them; five are a
 pipe organ with different stops drawn (*Pipe Organ Full*, *Pipe Organ
 Flutes*...), on Aeolus; and seven are Six Sines' (*Six Sines Electric Piano*,
 *Six Sines Bell Pad*...).
@@ -96,7 +96,7 @@ is bought there. The source build is the same plugin without that check.
 | **Ultramaster KR-106** | The Roland Juno-6, Juno-60 and Juno-106: pads, strings and basses through that chorus, with the Junos' factory patches |
 | **Six Sines** | A modern FM synthesizer: glassy electric pianos, bells, basses, with 216 factory patches |
 | **Dussek** | Physically modelled pianos, harpsichords, a clavichord, harps and mallets, with no samples |
-| **Weidinger** | Dussek's brass, modelled the same way: a trumpet, a French horn, trombones, a tuba, and a clarinet. Its maker calls it a preview |
+| **Weidinger** | Dussek's brass, modelled the same way: a trumpet, a French horn, trombones, a tuba, a clarinet, and an alto saxophone (added here, offered to its maker). Its maker calls it a preview |
 | **Aeolus** | A pipe organ: three manuals, pedals and 54 stops to pull |
 | **Monique** | A monophonic synthesizer for leads and basses |
 | **RipplerX** | Physically modelled marimbas, bells, plucked and struck sounds |

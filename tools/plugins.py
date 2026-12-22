@@ -126,12 +126,14 @@ PLUGINS = [
                  'as the plugin carries them. Roland and Juno are trademarks of Roland Corporation.',
                  'On request of a rights holder it is removed.']),
     dict(key='dussek', name='Dussek', version='0.5.1', maker='Christian Friedrich Coors', licence='AGPL-3.0-or-later (instruments CC BY 4.0, Upright C CC BY-SA 4.0)',
-         kind='instrument', about='Physically modelled pianos, harpsichords, a clavichord, harps and mallets: no samples, so it loads in about a second. With it Weidinger, its brass: a trumpet, a horn, trombones and a tuba',
+         kind='instrument', about='Physically modelled pianos, harpsichords, a clavichord, harps and mallets: no samples, so it loads in about a second. With it Weidinger, its brass: a trumpet, a horn, trombones and a tuba, and its reeds, a clarinet and an alto saxophone',
          # Built here (tools/source-builds/dussek.sh, after dussek.patch): its maker's 0.5.1 (its Bass
          # hardness, which the StageRig Piano's Sparkle knob turns, came from here) with four added
          # controls for a piano's voicing along the keys (Bass level, Treble level, Treble knock,
          # Knock tone: offered to its maker, ccoors/dussek#7), with one piano made from its Grand A,
-         # Grand K; and Weidinger, the brass plugin built from the same source.
+         # Grand K; and Weidinger, the brass plugin built from the same source, with lip trills
+         # (ccoors/dussek#8) and an alto saxophone whose lip closes its reed for soft notes (offered
+         # to its maker with the lip it plays by, ccoors/dussek#10).
          build='dussek',
          take=[('dussek-linux/dussek.vst3', 'vst3'),
                ('dussek-linux/weidinger.vst3', 'vst3'),
@@ -139,7 +141,7 @@ PLUGINS = [
               # Each looks for its instruments in its bundle's Resources: the brass (and the
               # clarinet) are Weidinger's, a second plugin its maker calls a preview
               [('dussek-linux/instruments/' + i, 'vst3/weidinger.vst3/Contents/Resources/instruments/' + i) for i in
-               'bass_trombone clarinet horn tenor_trombone trumpet tuba'.split()] +
+               'alto_sax bass_trombone clarinet horn tenor_trombone trumpet tuba'.split()] +
               [('dussek-linux/instruments/' + i, 'vst3/dussek.vst3/Contents/Resources/instruments/' + i) for i in
                '''balafon bells chimes clavichord crotales dantranh flemish french glockenspiel glockenspiel_b
                   grand_a grand_b grand_c grand_d grand_e grand_f grand_g grand_h grand_i grand_k guitar handchimes harp
@@ -150,7 +152,8 @@ PLUGINS = [
                  'them is in LICENSE.md in its folder, in dussek.vst3/Contents/Resources/instruments.',
                  'Built by StageRig Sounds from its source with five added controls (Bass level, Treble level,',
                  'Treble knock, Knock tone, Mid hardness) and one added piano, Grand K, made from its Grand A:',
-                 'tools/source-builds/dussek.sh and dussek.patch. Weidinger, its brass plugin, is built with it.']),
+                 'tools/source-builds/dussek.sh and dussek.patch. Weidinger, its brass plugin, is built with it,',
+                 'with an added alto saxophone measured from the University of Iowa MIS recordings.']),
     dict(key='aeolus', name='Aeolus', version='0.3.0', maker='Arthur Benilov, after Aeolus by Fons Adriaensen', licence='GPL-3.0',
          kind='instrument', about='A pipe organ with three manuals, pedals and 54 stops to pull, in a church of its own',
          url=GH + 'Archie3d/aeolus_plugin/releases/download/v0.3.0/Aeolus-vst3-linux-0.3.0.zip',

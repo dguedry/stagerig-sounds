@@ -15,6 +15,8 @@ curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolcha
 rustc --version
 cp -a /src /build && cd /build
 git config --global --add safe.directory /build
+# the patch's new instruments (the alto saxophone): package.sh takes the committed ones (git ls-files)
+git add instruments
 cmake -S plugin -B plugin/build -DCMAKE_BUILD_TYPE=Release >/dev/null
 cmake --build plugin/build -j"$(nproc)" --target dussek-vst3 weidinger-vst3 >/dev/null
 # only what every desktop has, as its maker's release checks

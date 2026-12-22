@@ -263,6 +263,7 @@ SOUNDS = [
     own('Modelled Bass Trombone', 'Brass', 'A bass trombone that slurs and tongues as you play; the mod wheel is its vibrato (StageRig 0.1.208 or later), on Weidinger', 'hall'),
     own('Modelled Tuba', 'Brass', 'A tuba that slurs and tongues as you play; the mod wheel is its vibrato (StageRig 0.1.208 or later), on Weidinger', 'hall'),
     own('Modelled Clarinet', 'Woodwinds', 'A clarinet that slurs and tongues as you play; the mod wheel is its vibrato (StageRig 0.1.208 or later), on Weidinger', 'hall'),
+    own('Modelled Alto Sax', 'Woodwinds', 'An alto saxophone that slurs and tongues as you play, dark when soft and bright when loud as a player\'s lip shapes the reed; the mod wheel is its vibrato (StageRig 0.1.208 or later), on Weidinger', 'hall'),
     # Aeolus's pipe organ, stops drawn (it has a church of its own: no reverb here)
     own('Pipe Organ Full', 'Organs', 'The full organ: principals, mixtures and reeds, on Aeolus'),
     own('Pipe Organ Principals', 'Organs', 'A hymn organ: the principals, 8, 4 and 2 foot, on Aeolus'),

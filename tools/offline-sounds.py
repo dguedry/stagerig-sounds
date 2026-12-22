@@ -35,7 +35,10 @@ DUSSEK = {'Modelled Grand Piano': ('grand_a', 'Grand A'), 'Modelled Upright Pian
 # player who slurs keys that overlap and tongues the rest, a chord a section of up to six
 WEIDINGER = {'Modelled Trumpet': ('trumpet', 'Trumpet'), 'Modelled French Horn': ('horn', 'Horn'),
              'Modelled Trombone': ('tenor_trombone', 'Tenor trombone'), 'Modelled Bass Trombone': ('bass_trombone', 'Bass trombone'),
-             'Modelled Tuba': ('tuba', 'Tuba'), 'Modelled Clarinet': ('clarinet', 'Clarinet')}
+             'Modelled Tuba': ('tuba', 'Tuba'), 'Modelled Clarinet': ('clarinet', 'Clarinet'),
+             'Modelled Alto Sax': ('alto_sax', 'Alto Saxophone')}
+# the reeds: no growl or flutter (the lips' alone)
+REEDS = ('Modelled Clarinet', 'Modelled Alto Sax')
 
 
 def brass_effects():
@@ -51,7 +54,7 @@ def brass_effects():
 
 def brass_panel(name):
     """A blown instrument's knobs: -1000 is the instrument, 0 the equaliser, 1 the transient shaper, 2 the hall.
-    The clarinet has no growl or flutter."""
+    The reeds (the clarinet, the alto) have no growl or flutter."""
     I = -1000
     clav, eq, shaper = brass_effects()
     t = lambda fx, index, symbol, lo, hi: (lambda d: (index, '', d['paramName'], d['min'], d['max']))(fx.target(index, symbol, lo, hi))
@@ -60,7 +63,7 @@ def brass_panel(name):
              ('Attack', round(1.0 / 1.3, 4), [t(shaper, 1, 'attack_boost', -1.0, 0.3)]),
              ('Vibrato', 0.0, [(I, '', 'Vibrato', 0.01, 1.0)]),
              ('Air', 0.0, [(I, '', 'Air added', 0.0, 1.0)])]
-    if name != 'Modelled Clarinet':
+    if name not in REEDS:
         knobs += [('Growl', 0.0, [(I, '', 'Growl', 0.0, 1.0)]),
                   ('Flutter', 0.0, [(I, '', 'Flutter', 0.0, 1.0)])]
     # Solo: one player, the last key wins, so a key tapped over a held one is a lip trill at any speed
@@ -102,7 +105,8 @@ def weidinger(folder=None):
 
 # the chord the level probe plays, inside each one's range
 BRASS_KEYS = {'trumpet': (60, 64, 67, 72), 'horn': (48, 55, 60, 64), 'tenor_trombone': (43, 48, 52, 55),
-              'bass_trombone': (36, 43, 48, 52), 'tuba': (31, 36, 43, 48), 'clarinet': (55, 60, 64, 67)}
+              'bass_trombone': (36, 43, 48, 52), 'tuba': (31, 36, 43, 48), 'clarinet': (55, 60, 64, 67),
+              'alto_sax': (57, 61, 64, 69)}
 
 
 # StageRig Piano: Dussek's Grand K as the recording's microphones hear it, a mint piano, a fuller bass,
