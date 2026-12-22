@@ -58,7 +58,7 @@ def brass_panel(name):
     knobs = [('Brightness', 0.5, [t(eq, 0, 'hs_level', 0.35, 1.65), t(eq, 0, 'p3_level', 0.6, 1.4)]),
              # softer to the left, harder to the right; as played where it starts
              ('Attack', round(1.0 / 1.3, 4), [t(shaper, 1, 'attack_boost', -1.0, 0.3)]),
-             ('Vibrato', 0.0, [(I, '', 'Vibrato', 0.0, 1.0)]),
+             ('Vibrato', 0.0, [(I, '', 'Vibrato', 0.01, 1.0)]),
              ('Air', 0.0, [(I, '', 'Air added', 0.0, 1.0)])]
     if name != 'Modelled Clarinet':
         knobs += [('Growl', 0.0, [(I, '', 'Growl', 0.0, 1.0)]),
@@ -84,10 +84,18 @@ def weidinger(folder=None):
         assert (PACK / 'vst3/weidinger.vst3/Contents/Resources/instruments' / folder_name).is_dir(), folder_name
         c = component(start)
         assert c.count(b'\0instrument\0trumpet\0') == 1
-        state = with_component(start, c.replace(b'\0instrument\0trumpet\0', b'\0instrument\0' + folder_name.encode() + b'\0'))
+        c = c.replace(b'\0instrument\0trumpet\0', b'\0instrument\0' + folder_name.encode() + b'\0')
+        # Vibrato at 0 hands it to the virtual player, who shakes every held note (24 cents, 3 dB on the trumpet);
+        # 1 % keeps the note still until the knob is turned
+        assert c.count(b'\0brass_vibrato\x000\0') == 1
+        c = c.replace(b'\0brass_vibrato\x000\0', b'\0brass_vibrato\x001\0')
+        state = with_component(start, c)
         p.raw_state = state
         clav, eq, shaper = brass_effects()
-        export(name, plugin, stable, state, label, panel=brass_panel(name), effects=clav.effects([eq, shaper]))
+        # the mod wheel is the vibrato: Weidinger's own tie has it add air, and its vibrato on CC 70. From 1, not 0: at 0
+        # the virtual player's vibrato comes back
+        wheel = [{'kind': 'controller', 'from': 1, 'to': 70, 'low': 1, 'high': 127, 'bypassed': False}]
+        export(name, plugin, stable, state, label, panel=brass_panel(name), effects=clav.effects([eq, shaper]), midi=wheel)
         # a reset has Weidinger build its players again, and they are silent until it has
         if folder: play(p, name, folder, keys=BRASS_KEYS[folder_name], reset=False)
 
@@ -98,14 +106,18 @@ BRASS_KEYS = {'trumpet': (60, 64, 67, 72), 'horn': (48, 55, 60, 64), 'tenor_trom
 
 
 # StageRig Piano: Dussek's Grand K as the recording's microphones hear it, a mint piano, a fuller bass,
-# more ringing-along, a felt whose exponent rises up the keyboard (a clear hammer in the top octaves),
-# 10 dB of Bass hardness (the sparkle of a hard touch in the bass and the middle) and the middle's
-# hammers 4 dB softer (Mid hardness, dussek.patch). After it an equaliser: the model is 6 to 11 dB
-# strong around 4 kHz and short at 1 kHz against recordings of grands (the Salamander's among them),
-# on every key and at every microphone position, which the ear hears as tinny
-PIANO_EQ = dict(p1_freq=4300.0, p1_db=-6.0, p1_q=1.0, p2_freq=1000.0, p2_db=3.0, p2_q=1.3)
+# more ringing-along, the felt as shipped and the middle's hammers 4 dB softer (Mid hardness,
+# dussek.patch). After it an equaliser, fitted to what StageRig plays (its engine, the Room off) against
+# the Salamander grand's layers at the velocities its own sfz plays them: C3, C4, C5, C6 at seven
+# velocities, the first 0.3 s and 0.3-1.5 s, octave bands from 250 Hz. Until Sounds 1.27 the felt's
+# exponent rose up the keyboard and Bass hardness was 10 dB: loud notes 4 to 6 dB strong from 1.5 to
+# 6 kHz and every velocity 4 to 12 dB strong over 6 kHz (tinny), soft ones short at 3-6 kHz. Now 1 kHz
+# up 3 dB and a shelf 12 dB down over 6.5 kHz: median gap 6.2 dB then, 5.1 now. (A fit to midi2wav's
+# renders came out different, and worse in StageRig: its renders of Grand K have far weaker 2nd and 3rd
+# harmonics in the tenor than the plugin plays. Fit to the engine.)
+PIANO_EQ = dict(p1_freq=1000.0, p1_db=3.0, p1_q=1.3, hs_freq=6500.0, hs_db=-12.0)
 PIANO = {'mid_hardness': '-4', 'instrument': 'grand_k', 'mic_position': '0', 'board_bass': '14', 'condition': '0', 'variation': '100', 'restrike': '1',
-         'sympathetic': '150', 'bass_hardness': '10', 'felt': 's:;p:21=0.65,45=0.9,60=1,72=1,84=2.5,108=3;c:;d:'}
+         'sympathetic': '150', 'bass_hardness': '0', 'felt': ''}
 
 
 def piano_panel():
@@ -115,7 +127,7 @@ def piano_panel():
     def at(lo, hi, v): return (v - lo) / (hi - lo)
     I = -1000
     knobs = [('Brightness', 0.5, [(I, '', 'Hammer hardness') + part(-24, 24, -6, 6)]),
-             ('Sparkle', 0.5, [(I, '', 'Bass hardness') + part(-24, 24, 0, 20)]),
+             ('Sparkle', 0.5, [(I, '', 'Bass hardness') + part(-24, 24, -10, 10)]),
              ('Mid brightness', at(-12, 6, -4), [(I, '', 'Mid hardness') + part(-24, 24, -12, 6)]),
              ('Hammer thump', at(-12, 8, 0), [(I, '', 'Action knock') + part(-40, 12, -12, 8)]),
              ('Bass', at(0, 18, 14), [(I, '', 'Bass') + part(-12, 24, 0, 18)]),
@@ -159,7 +171,7 @@ def stagerig_piano(folder=None):
     clav = importlib.import_module('clav')            # its Calf effect writer
     q = PIANO_EQ
     eq = clav.Fx('Equalizer5Band', 'Calf Equalizer 5 Band', 'Equaliser Plugin', p1_active=1, p1_freq=q['p1_freq'], p1_level=clav.db(q['p1_db']),
-                 p1_q=q['p1_q'], p2_active=1, p2_freq=q['p2_freq'], p2_level=clav.db(q['p2_db']), p2_q=q['p2_q'])
+                 p1_q=q['p1_q'], hs_active=1, hs_freq=q['hs_freq'], hs_level=clav.db(q['hs_db']))
     export('StageRig Piano', plugin, stable, state, 'Grand K', panel=piano_panel(), effects=clav.effects([eq]))
     if folder: play(p, 'StageRig Piano', folder)
 
@@ -189,9 +201,9 @@ def description(name, fmt, maker, version, file, uid):
             'hasARAExtension="0" uid="%s"/>' % (name, fmt, maker, version, file, uid, uid))
 
 
-def export(name, plugin, stable, state, sound, panel=None, effects=None):
+def export(name, plugin, stable, state, sound, panel=None, effects=None, midi=None):
     slot = {'plugin': plugin, 'state': ps.b64_encode(state), 'enabled': True, 'gainDb': 0.0, 'lowKey': 0, 'highKey': 127,
-            'midiEffects': [], 'effects': [], 'stableId': stable, 'soundName': sound}
+            'midiEffects': midi or [], 'effects': [], 'stableId': stable, 'soundName': sound}
     (EXPORTS / (name + '.json')).write_text(json.dumps(dict({'slot': slot, 'stableId': stable, 'soundName': sound},
                                                             **({'panel': panel} if panel else {}),
                                                             **({'effects': effects} if effects else {})), indent=1))
