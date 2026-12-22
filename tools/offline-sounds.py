@@ -115,9 +115,15 @@ BRASS_KEYS = {'trumpet': (60, 64, 67, 72), 'horn': (48, 55, 60, 64), 'tenor_trom
 # up 3 dB and a shelf 12 dB down over 6.5 kHz: median gap 6.2 dB then, 5.1 now. (A fit to midi2wav's
 # renders came out different, and worse in StageRig: its renders of Grand K have far weaker 2nd and 3rd
 # harmonics in the tenor than the plugin plays. Fit to the engine.)
-PIANO_EQ = dict(p1_freq=1000.0, p1_db=3.0, p1_q=1.3, hs_freq=6500.0, hs_db=-12.0)
+# Sounds 1.28: loud notes without brilliance. Against the Salamander the top (6-12 kHz) rose 9 dB less
+# from mezzo-forte to fortissimo, and soft notes were 12 dB too bright there: too little hammer in the
+# touch. The felt's exponent is up 0.75 on every key (the hammer hardens the harder it strikes), and the
+# equaliser fitted again: 350 Hz down 3, 1 kHz up 3, 4.3 kHz down 3, the shelf 10 dB down over 6.5 kHz.
+# Now soft and mezzo notes within 2 dB at the top and loud ones 3 to 5 dB over: some 16 dB more contrast.
+PIANO_EQ = dict(p1_freq=350.0, p1_db=-3.0, p1_q=1.0, p2_freq=1000.0, p2_db=3.0, p2_q=1.3, p3_freq=4300.0, p3_db=-3.0, p3_q=1.0,
+                hs_freq=6500.0, hs_db=-10.0)
 PIANO = {'mid_hardness': '-4', 'instrument': 'grand_k', 'mic_position': '0', 'board_bass': '14', 'condition': '0', 'variation': '100', 'restrike': '1',
-         'sympathetic': '150', 'bass_hardness': '0', 'felt': ''}
+         'sympathetic': '150', 'bass_hardness': '0', 'felt': 'p:21=0.75'}
 
 
 def piano_panel():
@@ -171,7 +177,9 @@ def stagerig_piano(folder=None):
     clav = importlib.import_module('clav')            # its Calf effect writer
     q = PIANO_EQ
     eq = clav.Fx('Equalizer5Band', 'Calf Equalizer 5 Band', 'Equaliser Plugin', p1_active=1, p1_freq=q['p1_freq'], p1_level=clav.db(q['p1_db']),
-                 p1_q=q['p1_q'], hs_active=1, hs_freq=q['hs_freq'], hs_level=clav.db(q['hs_db']))
+                 p1_q=q['p1_q'], p2_active=1, p2_freq=q['p2_freq'], p2_level=clav.db(q['p2_db']), p2_q=q['p2_q'],
+                 p3_active=1, p3_freq=q['p3_freq'], p3_level=clav.db(q['p3_db']), p3_q=q['p3_q'],
+                 hs_active=1, hs_freq=q['hs_freq'], hs_level=clav.db(q['hs_db']))
     export('StageRig Piano', plugin, stable, state, 'Grand K', panel=piano_panel(), effects=clav.effects([eq]))
     if folder: play(p, 'StageRig Piano', folder)
 
