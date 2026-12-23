@@ -132,12 +132,13 @@ BRASS_KEYS = {'trumpet': (60, 64, 67, 72), 'horn': (48, 55, 60, 64), 'tenor_trom
 # neighbours) and the Sustain at 115 % (no knob: it rebuilds the notes). Level 0.3 dB down.
 PIANO_EQ = dict(p1_freq=350.0, p1_db=-3.0, p1_q=1.0, p2_freq=1000.0, p2_db=3.0, p2_q=1.3, p3_freq=4300.0, p3_db=-3.0, p3_q=1.0,
                 hs_freq=6500.0, hs_db=-5.0)
+GRAND_MID = 3                          # StageRig Grand's Mid hardness (dB)
 BRILLIANCE_DB = (-14.0, 0.0)          # the Brilliance knob's shelf, as gain (Calf's port is linear in it)
 PIANO = {'mid_hardness': '-4', 'instrument': 'grand_k', 'mic_position': '0', 'board_bass': '14', 'condition': '0', 'variation': '100', 'restrike': '1',
          'sympathetic': '150', 'bass_hardness': '0', 'felt': 'p:21=0.75', 'phantom': '25', 'sustain': '115'}
 
 
-def piano_panel():
+def piano_panel(mid=-4.0):
     """Its knobs: (name, where it starts, [(effect, id, parameter, from, to)]); -1000 is the instrument,
     0 the equaliser, 1 the room reverb. Dussek's parameters by name, each over part of its range."""
     def part(lo, hi, a, b): return ((a - lo) / (hi - lo), (b - lo) / (hi - lo))
@@ -147,7 +148,7 @@ def piano_panel():
     def calf_gain(db): return (g(db) - 0.015625) / (64 - 0.015625)      # Calf's port 0.015625-64, as 0-1
     knobs = [('Brightness', 0.5, [(I, '', 'Hammer hardness') + part(-24, 24, -6, 6)]),
              ('Sparkle', 0.5, [(I, '', 'Bass hardness') + part(-24, 24, -10, 10)]),
-             ('Mid brightness', at(-12, 6, -4), [(I, '', 'Mid hardness') + part(-24, 24, -12, 6)]),
+             ('Mid brightness', at(-12, 6, mid), [(I, '', 'Mid hardness') + part(-24, 24, -12, 6)]),
              ('Hammer thump', at(-12, 8, 0), [(I, '', 'Action knock') + part(-40, 12, -12, 8)]),
              ('Bass', at(0, 18, 14), [(I, '', 'Bass') + part(-12, 24, 0, 18)]),
              # the voicing along the keys (dussek.patch): the low and the high keys' loudness, the
@@ -200,6 +201,12 @@ def stagerig_piano(folder=None):
                  hs_active=1, hs_freq=q['hs_freq'], hs_level=clav.db(q['hs_db']))
     export('StageRig Piano', plugin, stable, state, 'Grand K', panel=piano_panel(), effects=clav.effects([eq]))
     if folder: play(p, 'StageRig Piano', folder)
+    # StageRig Grand: the same piano with a brighter middle (Mid hardness +3 dB, not -4): its top over
+    # 5 kHz at medium and hard touch from C3 to G4 was 6-8 dB under a concert grand's, now within 2
+    grand = with_component(start, set_keys(component(start), {**PIANO, 'mid_hardness': str(GRAND_MID)}))
+    p.raw_state = grand
+    export('StageRig Grand', plugin, stable, grand, 'Grand K', panel=piano_panel(GRAND_MID), effects=clav.effects([eq]))
+    if folder: play(p, 'StageRig Grand', folder)
 
 
 MASTER = 0.2        # the KR-106's master volume

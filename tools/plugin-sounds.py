@@ -243,6 +243,8 @@ SOUNDS = [
     # its Grand A in tools/source-builds/dussek.sh), voiced in offline-sounds.py, with a panel of knobs
     own('StageRig Piano', 'Pianos & Keys', 'A bright, full concert grand with no samples in it, so it loads in about a second: knobs for '
         'brightness, sparkle, the middle, hammer thump, bass, the low and the high keys, resonance, brilliance, harmonics and room, on Dussek', 'room'),
+    own('StageRig Grand', 'Pianos & Keys', 'StageRig Piano with a brighter middle: a concert grand that rings out, with no samples in it; '
+        'the same knobs, on Dussek', 'room'),
     own('Modelled Grand Piano', 'Pianos & Keys', 'A grand piano with no samples in it: it loads in about a second, on Dussek', 'room'),
     own('Modelled Upright Piano', 'Pianos & Keys', 'An upright piano with no samples in it, on Dussek', 'room'),
     own('Modelled Harpsichord', 'Pianos & Keys', 'A Flemish harpsichord, on Dussek', 'room'),
