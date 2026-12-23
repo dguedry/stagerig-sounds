@@ -36,6 +36,10 @@ def interp(x, pts):
     return float(pts[-1][1])
 # each key's loudness, A0 to C8: low, middle and high even
 LEVEL = [4.04, 5.3, 3.15, 2.61, 7.72, 9.55, 7.74, 6.96, 6.52, 6.26, 6.52, 6, 8.68, 10.31, 5.11, 5.36, 9.94, 8.77, 8.57, 10.89, 8.56, 4.92, 9.31, 7.66, 10.83, 10.85, 8.41, 7.44, 11.35, 9.12, 8.87, 14, 10.55, 10.89, 11.64, 13.71, 15.13, 14.45, 13.76, 14.61, 11.83, 10.92, 13.26, 11.05, 8.79, 10.61, 11.69, 11.23, 11.18, 12.35, 13.13, 12.9, 13.25, 13.61, 15.22, 14.61, 14.95, 14.03, 14.69, 14.66, 13.16, 13.95, 12.55, 12.5, 11.45, 12.32, 11.89, 12.92, 11.5, 12.95, 12.42, 10.02, 9.24, 11.63, 8.59, 10.23, 11.19, 13.51, 10.7, 13.21, 11.17, 10.48, 6.97, 9.31, 7.89, 6.62, 5.97, 6.13]
+# the bass tuned up (cents, A0 to B1): as Grand A sounds, each octave there was 3 to 11 cents narrow, more
+# the lower it went, so octaves and chords beat; now each key's 4th partial sits 2 cents over the 2nd of the
+# key an octave up, the stretch the tenor already has (measured in StageRig, room off)
+TUNE = {21: 15.2, 22: 14.9, 23: 8.4, 24: 10.9, 25: 10.0, 26: 9.2, 27: 8.0, 28: 7.4, 29: 6.3, 30: 6.3, 31: 5.4, 32: 4.7, 33: 8.3, 34: 4.9, 35: 3.2}
 # the hammer's thump by key: soft in the bass, plain to hear from C5 up
 IMPACT = [(21, -6), (48, -4), (72, 0), (84, 6), (93, 11), (108, 13)]
 d = json.load(open(src + '/instrument.json'))
@@ -44,6 +48,7 @@ for n in d['notes']:
     a = LEVEL[n['note'] - 21]
     n['level_db'] = [[x + a for x in row] for row in n['level_db']]
     n['impact_db'] = interp(n['note'], IMPACT)
+    n['string']['f0'] *= 2 ** (TUNE.get(n['note'], 0.0) / 1200)
 d['impact']['cutoff_hz'] = 2500.0
 # the body rings on under every note (as a grand's soundboard does under the middle and the top):
 # its response at the recording's microphones gets, over 2 s, its own board modes from 35 to 160 Hz as
@@ -81,7 +86,7 @@ d['data']['sha256'] = hashlib.sha256(raw).hexdigest()
 open(out + '/data.bin', 'wb').write(raw)
 json.dump(d, open(out + '/instrument.json', 'w'))
 with open(out + '/LICENSE.md', 'a') as f:
-    f.write('\n\nGrand K is Grand A with each key\'s level, the hammer\'s thump and the body\'s low ring changed by StageRig Sounds\n'
+    f.write('\n\nGrand K is Grand A with each key\'s level, the hammer\'s thump, the body\'s low ring and the bass\'s tuning changed by StageRig Sounds\n'
             '(https://github.com/dguedry/stagerig-sounds, tools/source-builds/dussek.sh), under the same license.\n')
 PY
 rm -rf /out/dussek-linux && cp -a "$D" /out/dussek-linux
