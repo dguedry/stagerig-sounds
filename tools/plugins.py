@@ -130,9 +130,9 @@ PLUGINS = [
          # Built here (tools/source-builds/dussek.sh, after dussek.patch): its maker's 0.5.1 (its Bass
          # hardness, which the StageRig Piano's Sparkle knob turns, came from here) with four added
          # controls for a piano's voicing along the keys (Bass level, Treble level, Treble knock,
-         # Knock tone: offered to its maker, ccoors/dussek#7), with one piano made from its Grand A,
+         # Knock tone: taken by its maker, ccoors/dussek#7 and #9), with one piano made from its Grand A,
          # Grand K; and Weidinger, the brass plugin built from the same source, with lip trills
-         # (ccoors/dussek#8) and an alto saxophone whose lip closes its reed for soft notes (offered
+         # (ccoors/dussek#8, with its quick-slur fix) and an alto saxophone whose lip closes its reed for soft notes (offered
          # to its maker with the lip it plays by, ccoors/dussek#10).
          build='dussek',
          take=[('dussek-linux/dussek.vst3', 'vst3'),
