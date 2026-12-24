@@ -38,10 +38,10 @@ instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
 Plugins pack.
 
 The Plugins pack brings 98 ready sounds of its own, made with its plugins. First
-among them is the **StageRig Piano**: a bright, full concert grand with no
+among them is the **StageRig Piano**: a warm, full concert grand with no
 samples in it, so it loads in about a second, with knobs for brightness,
-sparkle, hammer thump, bass, resonance and room (on Dussek), and the **StageRig
-Grand**, the same piano with a brighter middle. Then a
+hammer thump, bass, warmth, width, resonance and room (on Dussek), and the
+**StageRig Grand**, the same piano with harder, brighter hammers. Then a
 *Clavinet*, *Choir Aahs* and *Voice Oohs* (ZynAddSubFX), a *Hammond B3*
 (setBfree), a *Suitcase Electric Piano*, *Synth Choir*, *Warm Pad*, *Synth
 Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *String Machine* and *Soft String Machine* (String Machine), ten picked from OB-Xf's own patches (*OB-X Brass*, *OB-X Strings*, *OB-X Pad* and more), fourteen picked from Odin 2's (*Odin Electric Piano*, *Odin Warm Pad*, *Odin Analog Bass* and more), an

@@ -241,9 +241,9 @@ SOUNDS = [
     own('Juno Lead', 'Synths', 'A Juno lead, on Ultramaster KR-106'),
     # Dussek's modelled instruments. The first is StageRig's own piano: Dussek's Grand K (made from
     # its Grand A in tools/source-builds/dussek.sh), voiced in offline-sounds.py, with a panel of knobs
-    own('StageRig Piano', 'Pianos & Keys', 'A bright, full concert grand with no samples in it, so it loads in about a second: knobs for '
-        'brightness, sparkle, the middle, hammer thump, bass, the low and the high keys, resonance, brilliance, harmonics and room, on Dussek', 'room'),
-    own('StageRig Grand', 'Pianos & Keys', 'StageRig Piano with a brighter middle: a concert grand that rings out, with no samples in it; '
+    own('StageRig Piano', 'Pianos & Keys', 'A warm, full concert grand with no samples in it, so it loads in about a second: the same hammer and '
+        'touch on every key, with knobs for brightness, hammer thump, bass, warmth, width, resonance, harmonics, room and more, on Dussek', 'room'),
+    own('StageRig Grand', 'Pianos & Keys', 'StageRig Piano with harder hammers: a brighter concert grand that rings out, with no samples in it; '
         'the same knobs, on Dussek', 'room'),
     own('Modelled Grand Piano', 'Pianos & Keys', 'A grand piano with no samples in it: it loads in about a second, on Dussek', 'room'),
     own('Modelled Upright Piano', 'Pianos & Keys', 'An upright piano with no samples in it, on Dussek', 'room'),
@@ -345,7 +345,8 @@ def write(exports):
         assert os.path.expanduser('~') not in json.dumps(slot), name
         lv.turn([slot], levels.get(name, 0.0))
         # an export's own effects (clav.py) come before the reverb
-        program = {'name': name, 'slots': [slot], 'effects': e.get('effects', []) + ([reverb(rev)] if rev else []), 'mappings': []}
+        # and its 'after' ones after it
+        program = {'name': name, 'slots': [slot], 'effects': e.get('effects', []) + ([reverb(rev)] if rev else []) + e.get('after', []), 'mappings': []}
         if e.get('panel'): program['panel'] = e['panel']           # its knobs (offline-sounds.py, clav.py)
         for k in e.get('panel', []):                               # a switch that starts off: what it switches starts off
             for t in k['targets']:
