@@ -147,12 +147,16 @@ PLUGINS = [
                   grand_a grand_b grand_c grand_d grand_e grand_f grand_g grand_h grand_i grand_k guitar handchimes harp
                   harpsichord harpsichord_e harpsichord_f italian kalimba leverharp marimba mavembe mbira nyunga
                   psaltery strumstick tongue_drum upright_a upright_b upright_c upright_d vibraphone xylophone'''.split()],
+         # and Grand L, Grand K with every key set again one by one: too many numbers for the build script, so
+         # the instrument itself is kept here (tools/source-builds/)
+         own=[('dussek-instruments/grand_l', 'vst3/dussek.vst3/Contents/Resources/instruments/grand_l')],
          repo='ccoors/dussek', ref='v0.5.1',
          credit=['Each instrument was measured from freely licensed recordings of a real one; who made',
                  'them is in LICENSE.md in its folder, in dussek.vst3/Contents/Resources/instruments.',
                  'Built by StageRig Sounds from its source with five added controls (Bass level, Treble level,',
-                 'Treble knock, Knock tone, Mid hardness) and one added piano, Grand K, made from its Grand A:',
-                 'tools/source-builds/dussek.sh and dussek.patch. Weidinger, its brass plugin, is built with it,',
+                 'Treble knock, Knock tone, Mid hardness) and two added pianos, Grand K, made from its Grand A,',
+                 'and Grand L, made from Grand K: tools/source-builds/dussek.sh, dussek.patch and',
+                 'dussek-instruments. Weidinger, its brass plugin, is built with it,',
                  'with an added alto saxophone measured from the University of Iowa MIS recordings.']),
     dict(key='aeolus', name='Aeolus', version='0.3.0', maker='Arthur Benilov, after Aeolus by Fons Adriaensen', licence='GPL-3.0',
          kind='instrument', about='A pipe organ with three manuals, pedals and 54 stops to pull, in a church of its own',

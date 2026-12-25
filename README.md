@@ -37,11 +37,13 @@ violas, cellos and basses across the keyboard), *Brass Section*, *Short Strings*
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
 Plugins pack.
 
-The Plugins pack brings 98 ready sounds of its own, made with its plugins. First
+The Plugins pack brings 99 ready sounds of its own, made with its plugins. First
 among them is the **StageRig Piano**: a warm, full concert grand with no
 samples in it, so it loads in about a second, with knobs for brightness,
 hammer thump, bass, warmth, width, resonance and room (on Dussek), and the
-**StageRig Grand**, the same piano with harder, brighter hammers. Then a
+**StageRig Grand**, the same piano with harder, brighter hammers. **StageRig
+Grand 2** has every key matched to its neighbours, fuller in the bass and with
+more hammer in the treble. Then a
 *Clavinet*, *Choir Aahs* and *Voice Oohs* (ZynAddSubFX), a *Hammond B3*
 (setBfree), a *Suitcase Electric Piano*, *Synth Choir*, *Warm Pad*, *Synth
 Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *String Machine* and *Soft String Machine* (String Machine), ten picked from OB-Xf's own patches (*OB-X Brass*, *OB-X Strings*, *OB-X Pad* and more), fourteen picked from Odin 2's (*Odin Electric Piano*, *Odin Warm Pad*, *Odin Analog Bass* and more), an
@@ -78,8 +80,8 @@ built here from their source, with a small change so they find their sounds
 and pictures beside the plugin (`tools/source-builds/`). Dussek is built here
 too, from its 0.5.1 source with five added controls for a piano's voicing along the keys
 (Bass level, Treble level, Treble knock, Knock tone, offered to its maker as
-[ccoors/dussek#7](https://github.com/ccoors/dussek/pull/7), and Mid hardness) and one added piano, Grand K, made from
-its Grand A; Weidinger, its brass plugin, is built with it. One format each
+[ccoors/dussek#7](https://github.com/ccoors/dussek/pull/7), and Mid hardness) and two added pianos, Grand K, made from
+its Grand A, and Grand L, made from Grand K; Weidinger, its brass plugin, is built with it. One format each
 (VST3, LV2 or CLAP), so StageRig lists each once. Calf's editor windows need GTK 2,
 which the package recommends.
 The x42 plugins with a window (setBfree, AVL Drumkits, and x42's Equalizer,

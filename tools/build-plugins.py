@@ -241,6 +241,9 @@ def stage():
                     if folder in ('vst3', 'lv2', 'clap'):
                         formats.add(folder.upper())
                         ids += ids_of(root, folder, m.name)
+            # what StageRig Sounds adds to it, kept in this repository
+            for mine, folder in p.get('own', []):
+                shutil.copytree(RECIPES / mine, root / folder)
             licences(p, tree, root / 'licences' / p['key'])
             # Its sound banks, where the maker publishes them apart from the plugin
             for x in p.get('extras', []):

@@ -200,6 +200,7 @@ def set_keys(c, values):
 def stagerig_piano(folder=None):
     p, plugin, stable = vst3('dussek.vst3', 'Christian Friedrich Coors', '0.5.1')
     assert (PACK / 'vst3/dussek.vst3/Contents/Resources/instruments/grand_k').is_dir()
+    assert (PACK / 'vst3/dussek.vst3/Contents/Resources/instruments/grand_l').is_dir()
     start = p.raw_state
     state = with_component(start, set_keys(component(start), {**PIANO, 'hammer_hardness': str(SOFTER)}))
     p.raw_state = state
@@ -218,6 +219,11 @@ def stagerig_piano(folder=None):
     p.raw_state = grand
     export('StageRig Grand', plugin, stable, grand, 'Grand K', panel=piano_panel(), effects=clav.effects([eq]), after=width)
     if folder: play(p, 'StageRig Grand', folder)
+    # StageRig Grand 2: Grand L, every key set one by one (no variation: it would move the strike points)
+    two = with_component(start, set_keys(component(start), {**PIANO, 'instrument': 'grand_l', 'variation': '0'}))
+    p.raw_state = two
+    export('StageRig Grand 2', plugin, stable, two, 'Grand L', panel=piano_panel(), effects=clav.effects([eq]), after=width)
+    if folder: play(p, 'StageRig Grand 2', folder)
 
 
 MASTER = 0.2        # the KR-106's master volume

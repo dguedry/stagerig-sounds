@@ -245,6 +245,8 @@ SOUNDS = [
         'touch on every key, with knobs for brightness, hammer thump, bass, warmth, width, resonance, harmonics, room and more, on Dussek', 'room'),
     own('StageRig Grand', 'Pianos & Keys', 'StageRig Piano with harder hammers: a brighter concert grand that rings out, with no samples in it; '
         'the same knobs, on Dussek', 'room'),
+    own('StageRig Grand 2', 'Pianos & Keys', 'A concert grand with every key matched to its neighbours: one hammer and one tone from '
+        'bottom to top, full in the bass and singing on top, with no samples in it; the same knobs as StageRig Grand, on Dussek', 'room'),
     own('Modelled Grand Piano', 'Pianos & Keys', 'A grand piano with no samples in it: it loads in about a second, on Dussek', 'room'),
     own('Modelled Upright Piano', 'Pianos & Keys', 'An upright piano with no samples in it, on Dussek', 'room'),
     own('Modelled Harpsichord', 'Pianos & Keys', 'A Flemish harpsichord, on Dussek', 'room'),
