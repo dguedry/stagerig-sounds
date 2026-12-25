@@ -251,9 +251,11 @@ SOUNDS = [
     own('Modelled Upright Piano', 'Pianos & Keys', 'An upright piano with no samples in it, on Dussek', 'room'),
     own('Modelled Harpsichord', 'Pianos & Keys', 'A Flemish harpsichord, on Dussek', 'room'),
     own('Modelled Clavichord', 'Pianos & Keys', 'A clavichord of about 1740: quiet, and it answers to touch, on Dussek', 'room'),
-    # Dussek's clavichord as a pickup hears it, through a pickup's tone, a hot preamp and a wah (tools/clav.py)
-    own('Superstition Clav', 'Pianos & Keys', 'A funk clavinet with bite: modelled strings through a pickup, a hot preamp and a wah '
-        'to switch on, with knobs for bite, honk and brightness, on Dussek', 'room'),
+    # Dussek's clavichord made into a clavinet (source-builds/dussek-instruments), and it through a hot preamp (tools/clav.py)
+    own('Modelled Clavinet', 'Pianos & Keys', 'A clavinet that answers to touch: one string a key heard by a pickup, warm when played softly '
+        'and biting when dug into, with knobs for bite, honk, bass, brightness and a wah, on Dussek', 'room'),
+    own('Superstition Clav', 'Pianos & Keys', 'A funk clavinet with bite that answers to touch: one string a key heard by a pickup, a hot preamp '
+        'and a wah to switch on, with knobs for bite, honk and brightness, on Dussek', 'room'),
     own('Modelled Concert Harp', 'Guitars', 'A concert harp, on Dussek', 'hall'),
     own('Modelled Celtic Harp', 'Guitars', 'A Celtic lever harp, on Dussek', 'hall'),
     own('Modelled Vibraphone', 'Mallets & Bells', 'A vibraphone with its motor running, on Dussek', 'room'),

@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""Superstition Clav: Dussek's modelled clavichord made into a funk clavinet.
+"""The two modelled clavinets: Modelled Clavinet, plain, and Superstition Clav, funk with bite.
 
-    tools/clav.py                 writes tools/plugin-sound-exports/Superstition Clav.json
-    tools/clav.py effects FILE    its chain alone, as ready effects (to try it on a recording)
+    tools/clav.py                 writes their exports into tools/plugin-sound-exports
+    tools/clav.py effects FILE    Superstition Clav's chain alone, as ready effects (to try it on a recording)
 
-A clavinet is a clavichord with pickups, so the strings and the tangents are
-Dussek's clavichord, heard close and dry, and the rest is what a pickup, a
+The strings are Dussek's, on its clavinet (source-builds/dussek-instruments: its
+clavichord with one string a key, heard by a pickup), dry. The rest is what a
 preamp and a pedal do, with Calf's effects (LV2, in this pack):
 
-    Equalizer 8 Band   the pickup: no lows, a nasal peak, the top rolled off
-    Compressor         the keys evened out
-    Saturator          the preamp's colour
-    Limiter            the preamp driven hot: the attacks flattened, the notes' bodies brought up
+    Equalizer 8 Band   the pickup's switches: the lows, a nasal peak, the top
+    Compressor         the keys evened out              (Superstition Clav)
+    Saturator          the preamp's colour              (Superstition Clav)
+    Limiter            the preamp driven: the attacks flattened, the notes' bodies brought up
     Filter             a wah (a band-pass that a knob or a pedal sweeps), off until switched on
 
 An LV2 plugin's state in a StageRig sound is a Turtle preset in JUCE's base64:
 written here from Calf's port lists, so no program has to run to make it.
-The numbers in FIT were fitted by measurement to a reference render of the
-same phrase (the band levels from 60 Hz to 12 kHz, the crest and the spread
-of loud to quiet notes)."""
+FIT was fitted by measurement to the Superstition Clav of Sounds 1.23, on the
+clavichord (its tone and crest), but loud notes are 11 dB over soft ones: that
+one had 1 to 2, for its limiter took the touch away."""
 import json, os, re, sys
 from pathlib import Path
 
@@ -29,15 +29,15 @@ NAME = 'Superstition Clav'
 URI = 'http://calf.sourceforge.net/plugins/'
 TABLE = '.ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+'
 
-# The clavichord as a pickup hears it: the recording's microphones, no room
-INSTRUMENT = {'mic_position': '0', 'room': '-40'}
+# The strings alone: no room, no key noises
+INSTRUMENT = {'instrument': 'clavinet', 'mic_position': '0', 'room': '-40', 'release': '0', 'knock': '0', 'condition': '0', 'sympathetic': '0'}
 
-FIT = dict(hp=140.0, lp=9500.0, ls=-3.0, f1=1700.0, g1=9.0, q1=1.1, f2=3400.0, g2=3.0, q2=1.4, f3=480.0, g3=4.5, q3=0.9,
-           c1_thr=-24.0, c1_make=6.0, drive=8.0, blend=10.0, sat_in=12.0, sat_out=-6.0, lim_in=18.0, lim=-6.0, lim_rel=20.0)
-LEVEL = -10.9      # dB after the limiter: as loud as the other ready sounds (-23 LUFS on the probe's notes)
+FIT = dict(hp=190.0, lp=15000.0, ls=-4.0, f1=1700.0, g1=12.5, q1=1.1, f2=6000.0, g2=8.0, q2=0.8, f3=480.0, g3=0.0, q3=0.9,
+           c1_thr=-28.0, c1_ratio=3.0, c1_make=6.0, drive=6.0, blend=10.0, sat_in=14.0, sat_out=-9.0, lim_in=16.0, lim=-5.0, lim_rel=40.0)
+LEVEL = -10.8      # dB after the limiter: as loud as the other ready sounds (a level before the effects would change the bite)
 WAH = (350.0, 2200.0)       # the wah's sweep, heel to toe (Hz)
 WAH_Q = 4.0
-WAH_GAIN = 6.0      # dB after it: a band-pass takes level away
+WAH_GAIN = 10.0      # dB after it: a band-pass takes level away
 
 
 def juce_base64(b):
@@ -103,7 +103,7 @@ def chain(c=FIT):
            ls_active=1, ls_freq=250.0, ls_level=db(c['ls']), p1_active=1, p1_freq=c['f1'], p1_level=db(c['g1']), p1_q=c['q1'],
            p2_active=1, p2_freq=c['f2'], p2_level=db(c['g2']), p2_q=c['q2'],
            p3_active=1, p3_freq=c['f3'], p3_level=db(c['g3']), p3_q=c['q3']),
-        Fx('Compressor', 'Calf Compressor', 'Compressor Plugin', threshold=db(c['c1_thr']), ratio=4.0, attack=3.0, release=90.0, makeup=db(c['c1_make'])),
+        Fx('Compressor', 'Calf Compressor', 'Compressor Plugin', threshold=db(c['c1_thr']), ratio=c['c1_ratio'], attack=8.0, release=90.0, makeup=db(c['c1_make'])),
         Fx('Saturator', 'Calf Saturator', 'Distortion Plugin', drive=c['drive'], blend=c['blend'], level_in=db(c['sat_in']), level_out=db(c['sat_out']), mix=1.0),
         Fx('Limiter', 'Calf Limiter', 'Dynamics Plugin', level_in=db(c['lim_in']), limit=db(c['lim']), attack=0.1, release=c['lim_rel'], asc=0.0, auto_level=0.0, level_out=db(LEVEL)),
         Fx('Filter', 'Calf Filter', 'Filter Plugin', mode=7.0, freq=(WAH[0] * WAH[1]) ** 0.5, res=WAH_Q, inertia=20.0, level_out=db(WAH_GAIN)),
@@ -114,27 +114,49 @@ def effects(fx, wah=False):
     return [{'plugin': f.plugin(), 'state': f.state(), 'bypassed': f.ttl == 'Filter' and not wah} for f in fx]
 
 
-def panel(fx, c=FIT, room=None):
-    """Its knobs. `room`: the reverb's place in the chain (after these effects), or None for the chain alone."""
-    eq, lim, wah = fx[0], fx[3], fx[4]
-    def knob(name, value, targets, switch=False):
-        k = {'name': name, 'value': round(value, 4), 'slot': -1, 'targets': targets}
-        if switch: k['switch'] = True
-        return k
-    def mid(lo, hi, v): return (v - lo) / (hi - lo)
-    bite = (c['lim_in'] - 14.0, c['lim_in'] + 8.0)      # the preamp from clean to hotter still
-    nasal = (c['g1'] - 9.0, c['g1'] + 4.0)
-    top = (max(1500.0, c['lp'] * 0.4), min(16000.0, c['lp'] * 2.0))
-    knobs = [knob('Bite', mid(*bite, c['lim_in']), [lim.target(3, 'level_in', db(bite[0]), db(bite[1]))]),
-             knob('Honk', mid(*nasal, c['g1']), [eq.target(0, 'p1_level', db(nasal[0]), db(nasal[1]))]),
-             knob('Brightness', mid(*top, c['lp']), [eq.target(0, 'lp_freq', *top)]),
-             knob('Wah', 0.5, [wah.target(4, 'freq', *WAH)]),
-             knob('Wah on', 0.0, [{'effect': 4, 'paramId': '#on', 'paramName': 'on / off', 'min': 0.0, 'max': 1.0}], switch=True)]
+def knob(name, value, targets, switch=False):
+    k = {'name': name, 'value': round(value, 4), 'slot': -1, 'targets': targets}
+    if switch: k['switch'] = True
+    return k
+
+
+def mid(lo, hi, v): return (v - lo) / (hi - lo)
+
+
+def wah_and_room(fx, room=None):
+    """The knobs both have. `room`: the reverb's place in the chain (after these effects), or None for the chain alone."""
+    at = len(fx) - 1
+    knobs = [knob('Wah', 0.5, [fx[at].target(at, 'freq', *WAH)]),
+             knob('Wah on', 0.0, [{'effect': at, 'paramId': '#on', 'paramName': 'on / off', 'min': 0.0, 'max': 1.0}], switch=True)]
     if room is not None:
         knobs += [knob('Room', 0.25, [{'effect': room, 'paramId': 'sym:late_level', 'paramName': 'Late Level', 'min': 0.0, 'max': 0.5},
                                       {'effect': room, 'paramId': 'sym:early_level', 'paramName': 'Early Level', 'min': 0.0, 'max': 0.25}]),
                   knob('Room on', 0.0, [{'effect': room, 'paramId': '#on', 'paramName': 'on / off', 'min': 0.0, 'max': 1.0}], switch=True)]
     return knobs
+
+
+def panel(fx, c=FIT, room=None):
+    eq, lim = fx[0], fx[3]
+    bite = (db(c['lim_in'] - 6.0), db(c['lim_in'] + 12.0))      # the preamp from clean to hotter still
+    nasal = (db(c['g1'] - 9.0), db(c['g1'] + 5.0))
+    top = (1500.0, 16000.0)
+    return [knob('Bite', mid(*bite, db(c['lim_in'])), [lim.target(3, 'level_in', *bite)]),
+            knob('Honk', mid(*nasal, db(c['g1'])), [eq.target(0, 'p1_level', *nasal)]),
+            knob('Brightness', mid(*top, c['lp']), [eq.target(0, 'lp_freq', *top)])] + wah_and_room(fx, room)
+
+
+def plain():
+    """Modelled Clavinet's chain and knobs: nothing but the wah touches the sound until a knob is turned."""
+    eq = Fx('Equalizer8Band', 'Calf Equalizer 8 Band', 'Equaliser Plugin', hp_active=1, hp_mode=0, hp_freq=35.0, lp_active=1, lp_mode=0, lp_freq=9500.0,
+            p1_active=1, p1_freq=1700.0, p1_level=1.0, p1_q=1.1, ls_active=1, ls_freq=200.0, ls_level=1.0)
+    lim = Fx('Limiter', 'Calf Limiter', 'Dynamics Plugin', level_in=1.0, limit=db(-0.6), attack=0.1, release=20.0, asc=0.0, auto_level=0.0, level_out=1.0)
+    wah = Fx('Filter', 'Calf Filter', 'Filter Plugin', mode=7.0, freq=(WAH[0] * WAH[1]) ** 0.5, res=WAH_Q, inertia=20.0, level_out=db(14.0))
+    fx = [eq, lim, wah]
+    knobs = [knob('Bite', 0.0, [lim.target(1, 'level_in', db(0), db(24)), lim.target(1, 'level_out', db(0), db(-12))]),
+             knob('Honk', 0.5, [eq.target(0, 'p1_level', db(-9), db(9))]),
+             knob('Bass', 0.5, [eq.target(0, 'ls_level', db(-9), db(9))]),
+             knob('Brightness', mid(1500.0, 16000.0, 9500.0), [eq.target(0, 'lp_freq', 1500.0, 16000.0)])]
+    return fx, knobs + wah_and_room(fx, len(fx))
 
 
 def main():
@@ -150,9 +172,11 @@ def main():
     slot = e['slot']
     state = ps.b64_decode(slot['state'])
     slot['state'] = ps.b64_encode(off.with_component(state, off.set_keys(off.component(state), INSTRUMENT)))
-    (EXPORTS / (NAME + '.json')).write_text(json.dumps({'slot': slot, 'stableId': e['stableId'], 'soundName': 'Clavichord',
-                                                        'effects': effects(fx), 'panel': panel(fx, room=len(fx))}, indent=1))
-    print(EXPORTS / (NAME + '.json'))
+    chained = chain()
+    for name, (fx, knobs) in {NAME: (chained, panel(chained, room=len(chained))), 'Modelled Clavinet': plain()}.items():
+        (EXPORTS / (name + '.json')).write_text(json.dumps({'slot': dict(slot, soundName='Clavinet'), 'stableId': e['stableId'], 'soundName': 'Clavinet',
+                                                            'effects': effects(fx), 'panel': knobs}, indent=1))
+        print(EXPORTS / (name + '.json'))
 
 
 if __name__ == '__main__':

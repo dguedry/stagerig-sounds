@@ -126,7 +126,7 @@ PLUGINS = [
                  'as the plugin carries them. Roland and Juno are trademarks of Roland Corporation.',
                  'On request of a rights holder it is removed.']),
     dict(key='dussek', name='Dussek', version='0.5.1', maker='Christian Friedrich Coors', licence='AGPL-3.0-or-later (instruments CC BY 4.0, Upright C CC BY-SA 4.0)',
-         kind='instrument', about='Physically modelled pianos, harpsichords, a clavichord, harps and mallets: no samples, so it loads in about a second. With it Weidinger, its brass: a trumpet, a horn, trombones and a tuba, and its reeds, a clarinet and an alto saxophone',
+         kind='instrument', about='Physically modelled pianos, harpsichords, a clavichord, a clavinet, harps and mallets: no samples, so it loads in about a second. With it Weidinger, its brass: a trumpet, a horn, trombones and a tuba, and its reeds, a clarinet and an alto saxophone',
          # Built here (tools/source-builds/dussek.sh, after dussek.patch): its maker's 0.5.1 (its Bass
          # hardness, which the StageRig Piano's Sparkle knob turns, came from here) with four added
          # controls for a piano's voicing along the keys (Bass level, Treble level, Treble knock,
@@ -149,13 +149,15 @@ PLUGINS = [
                   psaltery strumstick tongue_drum upright_a upright_b upright_c upright_d vibraphone xylophone'''.split()],
          # and Grand L, Grand K with every key set again one by one: too many numbers for the build script, so
          # the instrument itself is kept here (tools/source-builds/)
-         own=[('dussek-instruments/grand_l', 'vst3/dussek.vst3/Contents/Resources/instruments/grand_l')],
+         own=[('dussek-instruments/grand_l', 'vst3/dussek.vst3/Contents/Resources/instruments/grand_l'),
+              # a clavinet made from its clavichord: one string a key, heard by a pickup
+              ('dussek-instruments/clavinet', 'vst3/dussek.vst3/Contents/Resources/instruments/clavinet')],
          repo='ccoors/dussek', ref='v0.5.1',
          credit=['Each instrument was measured from freely licensed recordings of a real one; who made',
                  'them is in LICENSE.md in its folder, in dussek.vst3/Contents/Resources/instruments.',
                  'Built by StageRig Sounds from its source with five added controls (Bass level, Treble level,',
                  'Treble knock, Knock tone, Mid hardness) and two added pianos, Grand K, made from its Grand A,',
-                 'and Grand L, made from Grand K: tools/source-builds/dussek.sh, dussek.patch and',
+                 'Grand L, made from Grand K, and a clavinet made from its clavichord: tools/source-builds/dussek.sh, dussek.patch and',
                  'dussek-instruments. Weidinger, its brass plugin, is built with it,',
                  'with an added alto saxophone measured from the University of Iowa MIS recordings.']),
     dict(key='aeolus', name='Aeolus', version='0.3.0', maker='Arthur Benilov, after Aeolus by Fons Adriaensen', licence='GPL-3.0',
