@@ -31,7 +31,7 @@ URL="${STAGERIG_SOUNDS_URL:-$BASE}"
 # What a release carries itself is small: the list, the updates, this command.
 zip_release() {
     case "$1" in
-        StageRig-Sound-Effects.zip) echo v1.38 ;;
+        StageRig-Sound-Effects.zip) echo v1.39 ;;
         *) echo v1.21 ;;
     esac
 }

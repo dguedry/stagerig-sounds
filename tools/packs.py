@@ -52,8 +52,9 @@ CREDITS = {
     'scc':      ('SCC Expressive Strings 1.0', 'S. Christian Collins (www.schristiancollins.com), from samples in free SoundFont banks',
                  '"Use at your own risk": its maker found no licence with the samples (its readme.txt says more)',
                  'https://www.schristiancollins.com/orchestral'),
-    'sfx':      ('Sound Effects, from free-sfx-library', 'Wyzowl, Soundza, Ben Burnes, Kenney, garsipal, Fugue State Audio, Code for FUKUI and the '
-                 'makers of the packs in the lavender.pet CC0 collection (Sources.txt names who made each recording); gathered by Robj1925',
+    'sfx':      ('Sound Effects, from free-sfx-library and Freesound', 'Wyzowl, Soundza, Maximilian Feix, Ben Burnes, Kenney, The Motion Monkey, Team Forbidden, garsipal, Fugue State Audio, Code for FUKUI, the '
+                 'recordists of the Crowds on Freesound and the '
+                 'makers of the packs in the lavender.pet CC0 collection (Sources.txt names who made each recording); free-sfx-library was gathered by Robj1925',
                  'CC0 1.0, public domain or the Unlicense, each recording as Sources.txt says', 'https://github.com/Robj1925/free-sfx-library'),
     'bigcat':   ('Karoryfer x bigcat cello', 'Karoryfer Samples and bigcat instruments; played by Kamila Borowiak', 'CC0 1.0',
                  'https://github.com/sfzinstruments/karoryfer-bigcat.cello'),
@@ -97,8 +98,9 @@ OURS = {'sfx'}
 # What a pack's CREDITS.txt says was added to a library, beyond the usual changes.
 NOTES = {
     'sfx': 'this library was put together for StageRig by tools/sound-effects (fetch.py, make.py), which\n'
-           'chose about 200 of free-sfx-library\'s recordings and wrote the six programs. The recordings are\n'
-           'stored as FLAC (the WAVs bit for bit, the Ogg Vorbis ones as they decode) and renamed by key and\n'
+           'chose about 440 of free-sfx-library\'s recordings, and 22 crowds from Freesound, and wrote the fourteen programs. The recordings are\n'
+           'stored as FLAC (the WAVs bit for bit, the Ogg Vorbis ones as they decode; the Crowds stay Ogg Vorbis)\n'
+           'and renamed by key and\n'
            'what they are; none is edited. Each program sets its sounds\' levels, skips the silence a file\n'
            'starts with, and makes the ambiences go round while a key is held. Keys.txt says what is on\n'
            'each key, Sources.txt where each recording came from, and licenses/ holds the licence texts.',
@@ -244,6 +246,7 @@ PACKS = [
   ('StageRig Sound Effects', [
     ('sfx', L + 'sound-effects/x', 'Sound Effects', [
         (k + '.sfz', 'Sound Effects - ' + k, False) for k in
-        ('Stage and Show', 'Weather and Ambience', 'Comedy and Cartoon', 'Impacts and Whooshes', 'Sci-Fi and Arcade', 'Everyday')]),
+        ('Stage and Show', 'Crowds', 'Weather and Ambience', 'Animals and Outdoors', 'Vehicles', 'Everyday', 'Footsteps and Games',
+         'Comedy and Cartoon', 'Jingles', 'Announcer', 'Impacts and Whooshes', 'Explosions and Battle', 'Horror', 'Sci-Fi and Arcade')]),
   ]),
 ]

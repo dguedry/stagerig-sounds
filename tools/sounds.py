@@ -217,7 +217,15 @@ SOUNDS = [
         ('Comedy and Cartoon', 'Slide whistles, boings, springs, pops, a tumble down the stairs and more for a laugh'),
         ('Impacts and Whooshes', 'Film drums and slams, booms, braams, explosions, risers, whooshes and magic sparkles'),
         ('Sci-Fi and Arcade', 'Lasers, zaps, power-ups, coins, explosions, engines, computers and an arcade voice'),
-        ('Everyday', 'Doorbells, doors, phones, clocks, bells, a cash register, a camera, paper, water, a cat and a dog'))],
+        ('Everyday', 'Doorbells, doors, phones, clocks, bells, a cash register, a camera, paper, water, a cat and a dog'),
+        ('Crowds', 'A stadium, a roaring crowd, a goal, cheering, an encore, booing, gasps, laughter and a hall before the show, each going round while its key is held'),
+        ('Vehicles', 'Engines idling, starting and revving, horns, skids, crashes, helicopters and trains'),
+        ('Animals and Outdoors', 'Birds, frogs, cats, dogs, roars, waves, rain, wind, thunder, an axe, a falling tree and a fishing line'),
+        ('Explosions and Battle', 'Explosions near and far, bombs, gunshots, a machine gun, ricochets, rockets, blades and shouted orders'),
+        ('Announcer', 'A game announcer: three, two, one, fight, the rounds, you win, you lose, game over, and a woman with ready, set, go and more'),
+        ('Horror', 'Dread, stings, jump scares, a music box, whispers, chains, ghosts, zombies, monsters, screams and a heavy door'),
+        ('Jingles', 'Short tunes for a win, a loss, a level or a high score: game jingles, and sax, pizzicato, steel drum, 8-bit and hit ones'),
+        ('Footsteps and Games', 'Footsteps on ten grounds, cards, chips and dice, doors, levers and locks, and things breaking'))],
 ]
 
 # The reverbs, as StageRig describes them: Dragonfly's, or Calf's where a Linux
