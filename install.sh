@@ -16,7 +16,7 @@
 # Run it again to update: a pack already there and unchanged is kept, and one
 # whose recordings have not changed gets only its changed files (a small
 # download: <pack>.update, the difference from the pack's zip).
-# Packs: pianos electric-pianos band drums orchestra organs-and-mallets world-and-percussion plugins
+# Packs: pianos electric-pianos band drums orchestra organs-and-mallets world-and-percussion sound-effects plugins
 set -eu
 
 MODE=user                   # the package's copy says "system"
@@ -31,6 +31,7 @@ URL="${STAGERIG_SOUNDS_URL:-$BASE}"
 # What a release carries itself is small: the list, the updates, this command.
 zip_release() {
     case "$1" in
+        StageRig-Sound-Effects.zip) echo v1.38 ;;
         *) echo v1.21 ;;
     esac
 }
@@ -43,7 +44,7 @@ else DEST="${STAGERIG_SOUNDS_DEST:-$HOME/.local/share/sounds/sfz}"; fi
 # The plugins are programs, not sounds: they have a place of their own
 if [ "$MODE" = system ]; then PLUGDEST="${STAGERIG_PLUGINS_DEST:-/usr/lib/stagerig}"
 else PLUGDEST="${STAGERIG_PLUGINS_DEST:-$HOME/.local/share/stagerig}"; fi
-ALL="pianos electric-pianos band drums orchestra organs-and-mallets world-and-percussion plugins"
+ALL="pianos electric-pianos band drums orchestra organs-and-mallets world-and-percussion sound-effects plugins"
 STAMP=.stagerig-sounds.sha256
 USTAMP=.stagerig-update.sha256      # which update is unpacked over the pack
 
@@ -83,6 +84,7 @@ name_of() { # pianos -> StageRig-Pianos
         orchestra) echo StageRig-Orchestra ;;
         organs-and-mallets) echo StageRig-Organs-and-Mallets ;;
         world-and-percussion) echo StageRig-World-and-Percussion ;;
+        sound-effects) echo StageRig-Sound-Effects ;;
         plugins) echo StageRig-Plugins ;;
         *) die "there is no pack called '$1'. The packs are: $ALL" ;;
     esac

@@ -12,7 +12,7 @@ regions and samples as the original, or the build stops.
 """
 import os, re, sys, shutil, subprocess, codecs, wave
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from packs import PACKS, CREDITS, TO_FLAC, NOTES, ADD
+from packs import PACKS, CREDITS, TO_FLAC, NOTES, ADD, OURS
 from even import even
 
 CHECK, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
@@ -158,6 +158,8 @@ def build(name, libs):
         for f in os.listdir(root):                      # the maker's licence and readme
             if os.path.isfile(os.path.join(root, f)) and DOCS.match(f) and not f.lower().endswith(AUDIO + ('.sfz',)):
                 shutil.copy2(os.path.join(root, f), os.path.join(dst, f))
+        if key in OURS and os.path.isdir(os.path.join(root, 'licenses')):      # the licence texts of what it was made from
+            shutil.copytree(os.path.join(root, 'licenses'), os.path.join(dst, 'licenses'))
         chosen = {os.path.join(dst, p[0]): p[1] for p in programs}
         # Every SFZ but the chosen programs becomes .sfzh, and what includes it says so.
         for d, _, fs in os.walk(dst):
@@ -199,7 +201,7 @@ def build(name, libs):
                            for k in credits if k in TO_FLAC))
                 + ('These programs also have each note\'s level, start and tuning evened out (the .sfz\n'
                    'files only; the recordings are as they were): %s.\n\n' % ', '.join(evened) if evened else '')
-                + ''.join('%s: %s\n\n' % (CREDITS[k][0], NOTES[k]) for k in credits if k in NOTES and k in added) +
+                + ''.join('%s: %s\n\n' % (CREDITS[k][0], NOTES[k]) for k in credits if k in NOTES and (k in added or k in OURS)) +
                 'Programs:\n' + ''.join('  %s  (%s)\n' % x for x in listing))
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(top) for f in fs)
     print('%s: %d programs, %.0f MB' % (name, len(listing), size / 1e6))

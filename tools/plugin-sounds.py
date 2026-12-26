@@ -180,6 +180,10 @@ SOUNDS = [
      SURGE_VST3 + '|' + SURGE + 'Keys/Soft Suitcase.fxp', None),
     ('Hammond B3', 'Organs', 'A tonewheel organ with drawbars and a Leslie, from setBfree',
      'LV2|http://gareus.org/oss/lv2/b_synth|', 'room'),
+    # The same organ, warm and a little gritty, on a slow Leslie with a tape echo (tools/eagle.py)
+    own('Fly Like an Eagle Organ', 'Organs', 'A warm Hammond with a little grit on a slow Leslie, and a tape echo, for the chords under "time keeps on '
+        'slippin\'": the sustain pedal speeds the Leslie up and slows it again, an expression pedal swells it; knobs for the echo, its repeats, '
+        'brightness, bass and room, on setBfree', 'hall'),
     ('Choir Aahs', 'Voices', 'A choir singing "aah", from ZynAddSubFX',
      ZYN + '|Choir and Voice: 0001-AHH Choir 1.xiz', 'hall'),
     ('Voice Oohs', 'Voices', 'Voices singing "ooh", from ZynAddSubFX',

@@ -1,8 +1,8 @@
 # StageRig Sounds
 
 Free sampled instruments for [StageRig](https://stagerig.org), chosen and
-tested for playing live: 103 instruments in seven packs, from a concert grand to
-a drum kit, a choir and a bagpipe. Every one is free to use in your music, on stage and in
+tested for playing live: 109 instruments in eight packs, from a concert grand to
+a drum kit, a choir, a bagpipe and a keyboard of sound effects. Every one is free to use in your music, on stage and in
 recordings, with nothing to pay and nobody to ask.
 
 StageRig plays them itself, in its built-in sampler. No plugin to install.
@@ -25,11 +25,12 @@ same on every Linux, whatever its own repositories carry.
 | **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Orchestra.zip) (1.1 GB) | Violins and Cellos (bowed, pizzicato, short, tremolo), Violas (bowed, short, tremolo), Double Bass (bowed, short), Solo Violin, Solo Cello (bowed and pizzicato), Harp, Trumpet (and a slurring one, up to C7, for solos and lip trills; with a harmon or a straight mute), French Horn, Trombone, Tuba (all four brass in short notes too), Flute, Piccolo, Oboe, Clarinet, Bassoon, Timpani, an Orchestra Hit (the whole orchestra in one stab: minor, major, open and the Petrushka clash), a Mixed Choir (sopranos, altos, tenors and basses singing aah, ooh or oh), and Expressive Strings (a string ensemble that swells and brightens with an expression pedal or the mod wheel; the keys at both ends switch it between bowed, staccato, tremolo and pizzicato) |
 | **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Organs-and-Mallets.zip) (320 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Steel Pan, Harmonica (in F and in C), Accordion |
 | **World and Percussion** | [StageRig-World-and-Percussion.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-World-and-Percussion.zip) (340 MB) | A Percussion Kit on the General MIDI percussion keys (tambourine, cowbell, bongos, congas, shakers, claves, triangles and more, to play beside a drum kit), Congas, Bongos, Cajon, Darbuka, Frame Drum, Slit Drum, Gong, Wind Chimes, Kalimba, Mbira, Balafon, Hand Bells, Glass Harp, Folk Harp, Dan Tranh, Psaltery, Strumstick, Ukulele, Banjo, Bagpipe, Recorder, Ocarina, Didgeridoo |
+| **Sound Effects** | [StageRig-Sound-Effects.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.38/StageRig-Sound-Effects.zip) (55 MB) | About 200 sound effects in six kits, one sound a key from C2 up: Stage and Show (applause, fanfares, drum rolls, stingers), Weather and Ambience (thunder, rain, wind, fire, a city), Comedy and Cartoon, Impacts and Whooshes, Sci-Fi and Arcade, and Everyday (doorbells, phones, clocks, animals). A sound plays while its key is down and stops when you let go; the ambiences go round until then. `Keys.txt` in the pack says what is on each key |
 | **Plugins** | [StageRig-Plugins.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Plugins.zip) (646 MB, 64-bit PCs) | Free synths and effects: see [the plugins](#the-plugins) |
 
 Each pack also has **ready sounds**: finished programs made from its
 instruments, with a reverb and set to one loudness, so changing from one to
-the next does not jump in level -- 96 in all, among them *Concert Grand*, *Yamaha Grand*, *Brush Drums*,
+the next does not jump in level -- 102 in all, among them *Concert Grand*, *Yamaha Grand*, *Brush Drums*,
 *Piano and Strings*, *Rhodes with Bass Split*, *String Section* (violins,
 violas, cellos and basses across the keyboard), *Brass Section*, *Short Strings*, *Short Brass*, *Solo Violin*, *Woodwinds*,
 *Church Organ*, *Mixed Choir*, *Choir and Strings*, *Percussion Kit*, *Drums and Percussion*
@@ -37,7 +38,7 @@ violas, cellos and basses across the keyboard), *Brass Section*, *Short Strings*
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
 Plugins pack.
 
-The Plugins pack brings 100 ready sounds of its own, made with its plugins. First
+The Plugins pack brings 101 ready sounds of its own, made with its plugins. First
 among them is the **StageRig Piano**: a warm, full concert grand with no
 samples in it, so it loads in about a second, with knobs for brightness,
 hammer thump, bass, warmth, width, resonance and room (on Dussek), and the
@@ -45,7 +46,7 @@ hammer thump, bass, warmth, width, resonance and room (on Dussek), and the
 Grand 2** has every key matched to its neighbours, fuller in the bass and with
 more hammer in the treble. Then a
 *Clavinet*, *Choir Aahs* and *Voice Oohs* (ZynAddSubFX), a *Hammond B3*
-(setBfree), a *Suitcase Electric Piano*, *Synth Choir*, *Warm Pad*, *Synth
+(setBfree) and a *Fly Like an Eagle Organ* (the same organ, warm and a little gritty, on a slow Leslie with a tape echo, `tools/eagle.py`), a *Suitcase Electric Piano*, *Synth Choir*, *Warm Pad*, *Synth
 Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *String Machine* and *Soft String Machine* (String Machine), ten picked from OB-Xf's own patches (*OB-X Brass*, *OB-X Strings*, *OB-X Pad* and more), fourteen picked from Odin 2's (*Odin Electric Piano*, *Odin Warm Pad*, *Odin Analog Bass* and more), an
 *Acid Bass* (JC303), and twenty of the Yamaha DX7's classic voices on Dexed:
 *DX7 Electric Piano* (E.PIANO 1), *Electric Grand*, *Clavinet*, *Harpsichord*,
@@ -157,7 +158,7 @@ sudo dnf install stagerig-sounds        # Fedora
 sudo pacman -S stagerig-sounds          # Arch, Manjaro, EndeavourOS
 ```
 
-The package itself is small. Installing it downloads all seven packs (about
+The package itself is small. Installing it downloads all eight packs (about
 5.6 GB) from this page's release into `/usr/share/stagerig/instruments`, and
 the plugins into `/usr/lib/stagerig`, where StageRig finds them by itself,
 and checks each one against its checksum. If the download
@@ -189,7 +190,7 @@ curl -fsSL https://github.com/dguedry/stagerig-sounds/releases/latest/download/i
 ```
 
 The names are `pianos`, `electric-pianos`, `band`, `drums`, `orchestra`,
-`organs-and-mallets`, `world-and-percussion` and `plugins`. Running it again updates the packs that changed.
+`organs-and-mallets`, `world-and-percussion`, `sound-effects` and `plugins`. Running it again updates the packs that changed.
 
 An update is small when a pack's recordings have not changed: the pack's zip stays as
 it was, and beside it is `<pack>.update`, only the files that changed since that zip
@@ -241,6 +242,7 @@ have not), and the makers' own licence files.
 | [Ukulele](https://freepats.zenvoid.org/GuitarFamily/ukulele.html), [Bagpipe](https://freepats.zenvoid.org/Ethnic/bagpipe.html) | FreePats (bagpipe recorded by Gilles Sadowski) | CC0 |
 | [ganjo](https://github.com/sfzinstruments/ganjo) (a six-string banjo) | itsclipping | CC0 |
 | [SCC Expressive Strings](https://www.schristiancollins.com/orchestral) | S. Christian Collins, from samples in free SoundFont banks | None given: "use at your own risk" (no licence came with the samples) |
+| [free-sfx-library](https://github.com/Robj1925/free-sfx-library) (the Sound Effects) | Wyzowl, Soundza, Ben Burnes, Kenney, garsipal, Fugue State Audio, Code for FUKUI and the makers of the packs in the lavender.pet CC0 collection (the pack's `Sources.txt` names who made each recording); gathered by Robj1925 | CC0, public domain or the Unlicense |
 
 **If you release music made with them:** CC0 asks for nothing. The CC BY
 libraries ask for credit where it is reasonable to give it. For the Mixed Choir,
@@ -257,6 +259,10 @@ sfizz (the engine StageRig plays SFZ with) loads it under `strace`, and only
 the files it opens are copied. Each one is then loaded again from the pack
 and must have the same regions and recordings as the original, or the build
 stops.
+
+The Sound Effects library is put together here, not shipped by a maker:
+`tools/sound-effects/fetch.py` downloads the chosen recordings of free-sfx-library
+(`kits.py` says which goes on which key) and `make.py` writes the six kits from them.
 
 `tools/make-sounds.py` then writes the ready sounds (`tools/sounds.py` says
 what is in each) into each pack's `Sounds` folder. To set their levels,

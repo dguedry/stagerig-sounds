@@ -20,8 +20,8 @@ Requires:       cairo
 Recommends:     gtk2
 
 %description
-86 free sampled instruments in seven packs -- pianos, electric pianos, band,
-drums, orchestra and choir, organs and mallets, world and percussion -- and
+86 free sampled instruments in eight packs -- pianos, electric pianos, band,
+drums, orchestra and choir, organs and mallets, world and percussion, sound effects -- and
 88 ready sounds made from them, each a finished program with a reverb, set
 to one loudness. Installing this package downloads the packs (about 5.6 GB) into
 /usr/share/stagerig/instruments and checks each one; removing it removes

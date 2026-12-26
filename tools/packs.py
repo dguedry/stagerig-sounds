@@ -52,6 +52,9 @@ CREDITS = {
     'scc':      ('SCC Expressive Strings 1.0', 'S. Christian Collins (www.schristiancollins.com), from samples in free SoundFont banks',
                  '"Use at your own risk": its maker found no licence with the samples (its readme.txt says more)',
                  'https://www.schristiancollins.com/orchestral'),
+    'sfx':      ('Sound Effects, from free-sfx-library', 'Wyzowl, Soundza, Ben Burnes, Kenney, garsipal, Fugue State Audio, Code for FUKUI and the '
+                 'makers of the packs in the lavender.pet CC0 collection (Sources.txt names who made each recording); gathered by Robj1925',
+                 'CC0 1.0, public domain or the Unlicense, each recording as Sources.txt says', 'https://github.com/Robj1925/free-sfx-library'),
     'bigcat':   ('Karoryfer x bigcat cello', 'Karoryfer Samples and bigcat instruments; played by Kamila Borowiak', 'CC0 1.0',
                  'https://github.com/sfzinstruments/karoryfer-bigcat.cello'),
 }
@@ -87,8 +90,18 @@ ADD = {
                                        '#define $sample_dir ../Samples\n#include "main.sfz"\n'},
 }
 
+# Libraries put together here, not shipped by a maker: their note below is always in CREDITS.txt,
+# and their licenses folder goes into the pack.
+OURS = {'sfx'}
+
 # What a pack's CREDITS.txt says was added to a library, beyond the usual changes.
 NOTES = {
+    'sfx': 'this library was put together for StageRig by tools/sound-effects (fetch.py, make.py), which\n'
+           'chose about 200 of free-sfx-library\'s recordings and wrote the six programs. The recordings are\n'
+           'stored as FLAC (the WAVs bit for bit, the Ogg Vorbis ones as they decode) and renamed by key and\n'
+           'what they are; none is edited. Each program sets its sounds\' levels, skips the silence a file\n'
+           'starts with, and makes the ambiences go round while a key is held. Keys.txt says what is on\n'
+           'each key, Sources.txt where each recording came from, and licenses/ holds the licence texts.',
     'vsco': 'Trumpet - Slurred.sfz is added: the same trumpet, evened out in loudness, with notes\n'
             'slurred when a key is pressed while another is held. Its notes above C6 are\n'
             'from the University of Iowa Electronic Music Studios, free to use for any project\n'
@@ -226,5 +239,11 @@ PACKS = [
     ('ukulele', L + 'ukulele/x/Ukulele SFZ+FLAC-20260811', 'Ukulele', [('Ukulele 20260811.sfz', 'Ukulele', False)]),
     ('ganjo', L + 'ganjo/x/ganjo-main', 'ganjo', [('ganjo.sfz', 'Banjo', False)]),
     ('bagpipe', L + 'bagpipe/x/Bagpipe SFZ+FLAC-20260806', 'Bagpipe', [('Bagpipe 20260806.sfz', 'Bagpipe', False)]),
+  ]),
+  # Made by tools/sound-effects (fetch.py, then make.py) into libraries/sound-effects/x
+  ('StageRig Sound Effects', [
+    ('sfx', L + 'sound-effects/x', 'Sound Effects', [
+        (k + '.sfz', 'Sound Effects - ' + k, False) for k in
+        ('Stage and Show', 'Weather and Ambience', 'Comedy and Cartoon', 'Impacts and Whooshes', 'Sci-Fi and Arcade', 'Everyday')]),
   ]),
 ]

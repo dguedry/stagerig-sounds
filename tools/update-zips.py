@@ -25,7 +25,7 @@ TOP = Path(__file__).resolve().parent.parent
 BUILD, DIST = TOP / 'build', TOP / 'dist'
 FIXED_TIME = 1767225600   # 2026-01-01, as zip-packs.py
 PACKS = ['StageRig Pianos', 'StageRig Electric Pianos', 'StageRig Band', 'StageRig Drums', 'StageRig Orchestra',
-         'StageRig Organs and Mallets', 'StageRig World and Percussion', 'StageRig Plugins']
+         'StageRig Organs and Mallets', 'StageRig World and Percussion', 'StageRig Sound Effects', 'StageRig Plugins']
 REMOVED = '.stagerig-removed'
 
 

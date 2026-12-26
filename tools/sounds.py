@@ -9,8 +9,8 @@ then says it needs that pack until it is installed. reverb is 'hall', 'room',
 all play at one loudness.
 """
 
-P, EP, BAND, DR, ORCH, OM, WP = ('StageRig Pianos', 'StageRig Electric Pianos', 'StageRig Band', 'StageRig Drums',
-                                 'StageRig Orchestra', 'StageRig Organs and Mallets', 'StageRig World and Percussion')
+P, EP, BAND, DR, ORCH, OM, WP, FX = ('StageRig Pianos', 'StageRig Electric Pianos', 'StageRig Band', 'StageRig Drums', 'StageRig Orchestra',
+                                     'StageRig Organs and Mallets', 'StageRig World and Percussion', 'StageRig Sound Effects')
 
 GRAND = P + '/Accurate-Salamander Grand Piano/sfz_live/Grand Piano.sfz'
 BRIGHT = P + '/Accurate-Salamander Grand Piano/sfz_live/Bright Grand Piano.sfz'
@@ -209,6 +209,15 @@ SOUNDS = [
     (WP, 'Recorder', 'Woodwinds', 'An alto recorder', *one(W('Aerophones/Edge-blown Aerophones/Recorder'), 'room')),
     (WP, 'Ocarina', 'Woodwinds', 'An ocarina', *one(W('Aerophones/Edge-blown Aerophones/Ocarina'), 'room')),
     (WP, 'Didgeridoo', 'Woodwinds', 'A didgeridoo', *one(W('Aerophones/Lip Aerophones/Didgeridoo'), 'room')),
+    # Sound effects: one a key from C2 up, dry (Keys.txt in the pack says what is on each key)
+    *[(FX, 'Sound Effects - ' + k, 'Other', about + '. One sound a key from C2 up: it plays while the key is down; Keys.txt in the pack lists them',
+       *one(FX + '/Sound Effects/Sound Effects - ' + k + '.sfz', None)) for k, about in (
+        ('Stage and Show', 'Applause, fanfares, a drum roll, ba-dum-tss, the sad trombone, buzzers, a record scratch and more for a show'),
+        ('Weather and Ambience', 'Thunder, then rain, water, wind, fire, a city, eerie places and more that go round while a key is held'),
+        ('Comedy and Cartoon', 'Slide whistles, boings, springs, pops, a tumble down the stairs and more for a laugh'),
+        ('Impacts and Whooshes', 'Film drums and slams, booms, braams, explosions, risers, whooshes and magic sparkles'),
+        ('Sci-Fi and Arcade', 'Lasers, zaps, power-ups, coins, explosions, engines, computers and an arcade voice'),
+        ('Everyday', 'Doorbells, doors, phones, clocks, bells, a cash register, a camera, paper, water, a cat and a dog'))],
 ]
 
 # The reverbs, as StageRig describes them: Dragonfly's, or Calf's where a Linux
