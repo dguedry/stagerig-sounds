@@ -118,7 +118,8 @@ def build(p):
     print('  building in', BUILD_IMAGE, '(a few minutes)')
     log = BUILT / (p['key'] + '.log')
     with open(log, 'w') as f:
-        r = subprocess.run(['docker', 'run', '--rm', '-e', 'OWNER=%d:%d' % (os.getuid(), os.getgid()),
+        r = subprocess.run(['docker', 'run', '--rm', '--cpus', os.environ.get('STAGERIG_BUILD_CPUS', '6'), '--memory', os.environ.get('STAGERIG_BUILD_MEMORY', '10g'),
+                            '-e', 'OWNER=%d:%d' % (os.getuid(), os.getgid()),
                             '-v', '%s:/src:ro' % src, '-v', '%s:/out' % out, '-v', '%s:/b.sh:ro' % script,
                             BUILD_IMAGE, 'bash', '/b.sh'], stdout=f, stderr=subprocess.STDOUT)
     if r.returncode != 0:

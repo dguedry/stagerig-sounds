@@ -47,6 +47,8 @@ ROCK = DR + '/Big Rusty Drums/Programs/Rock Drum Kit.sfz'
 STUDIO = DR + '/MuldjordKit/Studio Drum Kit.sfz'
 SESSION = DR + '/Naked Drums/User/Session Drum Kit.sfz'
 BRUSHES = DR + '/Swirly Drums/Programs/Brush Drum Kit.sfz'
+E808 = DR + '/Drum Machines/808 Drum Kit.sfz'
+GRITTY808 = DR + '/Drum Machines/Gritty 808 Drum Kit.sfz'
 V = lambda n: ORCH + '/VSCO 2 CE/' + n + '.sfz'
 VCSL = OM + '/VCSL/'
 ORGAN = VCSL + 'Aerophones/Edge-blown Aerophones/Pipe Organ.sfz'
@@ -112,6 +114,9 @@ SOUNDS = [
      *one(SESSION, None)),
     (DR, 'Brush Drums', 'Drums & Percussion', 'A jazz kit played with brushes, on the General MIDI drum keys (snare stirs on keys 60 to 64)',
      *one(BRUSHES, 'room')),
+    (DR, '808 Drums', 'Drums & Percussion', 'The sixteen voices of a Roland TR-08, the remake of the TR-808 drum machine, on the General MIDI drum keys',
+     *one(E808, None)),
+    (DR, 'Gritty 808 Drums', 'Drums & Percussion', 'A dirtier set of 808 drum hits, on the General MIDI drum keys', *one(GRITTY808, None)),
     # Orchestra
     (ORCH, 'String Section', 'Strings', 'Violins, violas, cellos and basses across the keyboard',
      [(V('Violins'), 55, 127, 0.0), (V('Violas'), 48, 76, -3.0), (V('Cellos'), 0, 62, 0.0),

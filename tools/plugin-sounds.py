@@ -253,6 +253,9 @@ SOUNDS = [
         'bottom to top, full in the bass and singing on top, with no samples in it; the same knobs as StageRig Grand, on Dussek', 'room'),
     own('Modelled Grand Piano', 'Pianos & Keys', 'A grand piano with no samples in it: it loads in about a second, on Dussek', 'room'),
     own('Modelled Upright Piano', 'Pianos & Keys', 'An upright piano with no samples in it, on Dussek', 'room'),
+    # Grand M, fitted key by key (tools/sound-export.py wrote it from the sound as fitted; its room is its own)
+    own('StageRig Grand 3', 'Pianos & Keys', 'A concert grand fitted key by key: every string with its own overtones and decay, a strike that '
+        'changes with touch, notes that sing on and a body that rings, with no samples in it; the same knobs as StageRig Grand, on Dussek'),
     own('Modelled Harpsichord', 'Pianos & Keys', 'A Flemish harpsichord, on Dussek', 'room'),
     own('Modelled Clavichord', 'Pianos & Keys', 'A clavichord of about 1740: quiet, and it answers to touch, on Dussek', 'room'),
     # Dussek's clavichord made into a clavinet (source-builds/dussek-instruments), and it through a hot preamp (tools/clav.py)
@@ -260,6 +263,17 @@ SOUNDS = [
         'and biting when dug into, with knobs for bite, honk, bass, brightness and a wah, on Dussek', 'room'),
     own('Superstition Clav', 'Pianos & Keys', 'A funk clavinet with bite that answers to touch: one string a key heard by a pickup, a hot preamp '
         'and a wah to switch on, with knobs for bite, honk and brightness, on Dussek', 'room'),
+    # the StageRig Clavinet: that clavinet fitted key by key, and seven sounds of it through effects (tools/sound-export.py)
+    own('StageRig Clavinet', 'Pianos & Keys', 'A clavinet modelled key by key: every string with its own overtones, touch, key thump and release, '
+        'dry and direct like the instrument\'s own output, with knobs for bite, honk, bass, brightness and a wah, on Dussek'),
+    own('StageRig Clavinet - Superstition', 'Pianos & Keys', 'The funk clavinet of the seventies: bright, nasal and squeezed, every note with a bite '
+        'at its start, on the clavinet modelled key by key; a wah waits on a switch'),
+    own('StageRig Clavinet - Wah', 'Pianos & Keys', 'The StageRig Clavinet through a wah pedal: give the Wah knob to an expression pedal and rock it with the rhythm'),
+    own('StageRig Clavinet - Auto-Wah', 'Pianos & Keys', 'The StageRig Clavinet through an envelope filter: the harder the key, the wider it opens, quacking on every note'),
+    own('StageRig Clavinet - Overdrive', 'Pianos & Keys', 'The StageRig Clavinet into an overdriven amplifier: thick, snarling rock riffs, with a wah on a switch'),
+    own('StageRig Clavinet - Phaser', 'Pianos & Keys', 'The StageRig Clavinet through a phaser, slowly swirling: seventies soul and fusion'),
+    own('StageRig Clavinet - Chorus', 'Pianos & Keys', 'The StageRig Clavinet spread wide by a chorus: the glossy pop and funk of the eighties'),
+    own('StageRig Clavinet - Mellow', 'Pianos & Keys', 'The StageRig Clavinet with the top rolled off: round and woody, for ballads, reggae and quiet comping'),
     own('Modelled Concert Harp', 'Guitars', 'A concert harp, on Dussek', 'hall'),
     own('Modelled Celtic Harp', 'Guitars', 'A Celtic lever harp, on Dussek', 'hall'),
     own('Modelled Vibraphone', 'Mallets & Bells', 'A vibraphone with its motor running, on Dussek', 'room'),
@@ -312,7 +326,7 @@ SOUNDS = [
 ]
 
 
-FIRST = {'StageRig Piano'}
+FIRST = {'StageRig Grand 3'}
 
 
 def out_file(exports, name):

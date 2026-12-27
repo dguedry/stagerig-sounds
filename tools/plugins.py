@@ -151,13 +151,19 @@ PLUGINS = [
          # the instrument itself is kept here (tools/source-builds/)
          own=[('dussek-instruments/grand_l', 'vst3/dussek.vst3/Contents/Resources/instruments/grand_l'),
               # a clavinet made from its clavichord: one string a key, heard by a pickup
-              ('dussek-instruments/clavinet', 'vst3/dussek.vst3/Contents/Resources/instruments/clavinet')],
+              ('dussek-instruments/clavinet', 'vst3/dussek.vst3/Contents/Resources/instruments/clavinet'),
+              # Grand M, Grand L fitted again key by key (StageRig Grand 3), and the StageRig Clavinet, that clavinet
+              # fitted key by key: both need the engine as dussek.patch makes it (each partial's own decay, touch and phase)
+              ('dussek-instruments/grand_m', 'vst3/dussek.vst3/Contents/Resources/instruments/grand_m'),
+              ('dussek-instruments/clavinet_k', 'vst3/dussek.vst3/Contents/Resources/instruments/clavinet_k')],
          repo='ccoors/dussek', ref='v0.5.1',
          credit=['Each instrument was measured from freely licensed recordings of a real one; who made',
                  'them is in LICENSE.md in its folder, in dussek.vst3/Contents/Resources/instruments.',
                  'Built by StageRig Sounds from its source with five added controls (Bass level, Treble level,',
                  'Treble knock, Knock tone, Mid hardness) and two added pianos, Grand K, made from its Grand A,',
-                 'Grand L, made from Grand K, and a clavinet made from its clavichord: tools/source-builds/dussek.sh, dussek.patch and',
+                 'Grand L, made from Grand K, Grand M, made from Grand L, a clavinet made from its clavichord and the StageRig',
+                 'Clavinet, made from that; the engine also gives each overtone of a key its own decay, answer to touch and',
+                 'phase, and a key its own thump: tools/source-builds/dussek.sh, dussek.patch and',
                  'dussek-instruments. Weidinger, its brass plugin, is built with it,',
                  'with an added alto saxophone measured from the University of Iowa MIS recordings.']),
     dict(key='aeolus', name='Aeolus', version='0.3.0', maker='Arthur Benilov, after Aeolus by Fons Adriaensen', licence='GPL-3.0',

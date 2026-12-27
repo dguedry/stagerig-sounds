@@ -39,6 +39,8 @@ CREDITS = {
                  'https://github.com/sfzinstruments/BengtNilsson.HeadroomPiano'),
     'naked':    ('Naked Drums', 'Wilkinson Audio; SFZ by kinwie', 'CC BY 4.0', 'https://github.com/sfzinstruments/WilkinsonAudio.NakedDrums'),
     'swirly':   ('Swirly Drums', 'Karoryfer Samples', 'CC0 1.0', 'https://github.com/sfzinstruments/karoryfer.swirly-drums'),
+    'dm':       ('Drum Machines: two sets of 808 drum hits from Freesound', 'Karman_Lyne (a Roland TR-08) and Uberproduktion', 'CC0 1.0',
+                 'https://freesound.org/people/Karman_Lyne/packs/29226/ and https://freesound.org/people/Uberproduktion/packs/25700/'),
     'shiny':    ('Shinyguitar', 'Karoryfer Samples; an archtop guitar played and mapped by D. Smolken', 'CC0 1.0',
                  'https://github.com/sfzinstruments/karoryfer.shinyguitar'),
     'smolken':  ('Double bass (a 1958 Otto Rubner)', 'D. Smolken', 'CC0 1.0', 'https://github.com/sfzinstruments/dsmolken.double-bass'),
@@ -93,10 +95,12 @@ ADD = {
 
 # Libraries put together here, not shipped by a maker: their note below is always in CREDITS.txt,
 # and their licenses folder goes into the pack.
-OURS = {'sfx'}
+OURS = {'sfx', 'dm'}
 
 # What a pack's CREDITS.txt says was added to a library, beyond the usual changes.
 NOTES = {
+    'dm': 'this library was put together for StageRig by tools/drum-machines/make.py, which laid the sixteen voices of each set out on\n'
+          'the General MIDI drum keys. The recordings are Freesound\'s Ogg Vorbis previews, unchanged; Sources.txt names each one.',
     'sfx': 'this library was put together for StageRig by tools/sound-effects (fetch.py, make.py), which\n'
            'chose about 440 of free-sfx-library\'s recordings, and 22 crowds from Freesound, and wrote the fourteen programs. The recordings are\n'
            'stored as FLAC (the WAVs bit for bit, the Ogg Vorbis ones as they decode; the Crowds stay Ogg Vorbis)\n'
@@ -170,6 +174,7 @@ PACKS = [
     ('naked', L + 'naked-drums/x/WilkinsonAudio.NakedDrums-master/Wilkinson Audio/Naked Drums', 'Naked Drums', [
         ('User/Naked Drums GM.sfz', 'Session Drum Kit', False)]),
     ('swirly', L + 'swirly-drums/x', 'Swirly Drums', [('Programs/Full_kit.sfz', 'Brush Drum Kit', False)]),
+    ('dm', L + 'drum-machines/x', 'Drum Machines', [('808 Drum Kit.sfz', '808 Drum Kit', False), ('Gritty 808 Drum Kit.sfz', 'Gritty 808 Drum Kit', False)]),
   ]),
   ('StageRig Orchestra', [
     ('vsco', L + 'vsco2-ce/x/VSCO-2-CE-1.1.0', 'VSCO 2 CE', [

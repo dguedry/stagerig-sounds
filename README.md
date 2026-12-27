@@ -1,7 +1,7 @@
 # StageRig Sounds
 
 Free sampled instruments for [StageRig](https://stagerig.org), chosen and
-tested for playing live: 117 instruments in eight packs, from a concert grand to
+tested for playing live: 119 instruments in eight packs, from a concert grand to
 a drum kit, a choir, a bagpipe and a keyboard of sound effects. Every one is free to use in your music, on stage and in
 recordings, with nothing to pay and nobody to ask.
 
@@ -21,7 +21,7 @@ same on every Linux, whatever its own repositories carry.
 | **Pianos** | [StageRig-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Pianos.zip) (1 GB) | Grand Piano (and a Bright one, and a Lite one for small computers), Yamaha Grand Piano (and a Soft one), Upright Piano, Honky-tonk Piano |
 | **Electric Pianos** | [StageRig-Electric-Pianos.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Electric-Pianos.zip) (120 MB) | Rhodes (and with vibrato), Wurlitzer, CP-80 electric grand, Pianet, FM electric piano |
 | **Band** | [StageRig-Band.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Band.zip) (1.4 GB) | Electric Bass, Upright Bass (plucked and bowed), Jazz Upright Bass (and bowed), Electric Guitar, Jazz Guitar, Acoustic Guitar, Nylon Guitar, Soprano, Alto, Tenor and Baritone Sax |
-| **Drums** | [StageRig-Drums.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Drums.zip) (1.8 GB) | Rock Drum Kit, Studio Drum Kit, Session Drum Kit, Brush Drum Kit, all on the General MIDI drum keys (kick on key 36, snare on 38), so drum pads and drum patterns play them |
+| **Drums** | [StageRig-Drums.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Drums.zip) (1.8 GB) | Rock Drum Kit, Studio Drum Kit, Session Drum Kit, Brush Drum Kit, and two drum machines, the 808 Drum Kit (a Roland TR-08) and the Gritty 808 Drum Kit, all on the General MIDI drum keys (kick on key 36, snare on 38), so drum pads and drum patterns play them |
 | **Orchestra** | [StageRig-Orchestra.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Orchestra.zip) (1.1 GB) | Violins and Cellos (bowed, pizzicato, short, tremolo), Violas (bowed, short, tremolo), Double Bass (bowed, short), Solo Violin, Solo Cello (bowed and pizzicato), Harp, Trumpet (and a slurring one, up to C7, for solos and lip trills; with a harmon or a straight mute), French Horn, Trombone, Tuba (all four brass in short notes too), Flute, Piccolo, Oboe, Clarinet, Bassoon, Timpani, an Orchestra Hit (the whole orchestra in one stab: minor, major, open and the Petrushka clash), a Mixed Choir (sopranos, altos, tenors and basses singing aah, ooh or oh), and Expressive Strings (a string ensemble that swells and brightens with an expression pedal or the mod wheel; the keys at both ends switch it between bowed, staccato, tremolo and pizzicato) |
 | **Organs and Mallets** | [StageRig-Organs-and-Mallets.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-Organs-and-Mallets.zip) (320 MB) | Pipe Organ, Renaissance Organ, Harpsichord, Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular Bells, Steel Pan, Harmonica (in F and in C), Accordion |
 | **World and Percussion** | [StageRig-World-and-Percussion.zip](https://github.com/dguedry/stagerig-sounds/releases/download/v1.21/StageRig-World-and-Percussion.zip) (340 MB) | A Percussion Kit on the General MIDI percussion keys (tambourine, cowbell, bongos, congas, shakers, claves, triangles and more, to play beside a drum kit), Congas, Bongos, Cajon, Darbuka, Frame Drum, Slit Drum, Gong, Wind Chimes, Kalimba, Mbira, Balafon, Hand Bells, Glass Harp, Folk Harp, Dan Tranh, Psaltery, Strumstick, Ukulele, Banjo, Bagpipe, Recorder, Ocarina, Didgeridoo |
@@ -38,13 +38,13 @@ violas, cellos and basses across the keyboard), *Brass Section*, *Short Strings*
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
 Plugins pack.
 
-The Plugins pack brings 101 ready sounds of its own, made with its plugins. First
-among them is the **StageRig Piano**: a warm, full concert grand with no
-samples in it, so it loads in about a second, with knobs for brightness,
-hammer thump, bass, warmth, width, resonance and room (on Dussek), and the
-**StageRig Grand**, the same piano with harder, brighter hammers. **StageRig
-Grand 2** has every key matched to its neighbours, fuller in the bass and with
-more hammer in the treble. Then a
+The Plugins pack brings 110 ready sounds of its own, made with its plugins. First
+among them is **StageRig Grand 3**: a concert grand with no samples in it, fitted key by
+key (every string's overtones and decay, a strike that changes with touch), so it loads
+in about a second, with knobs for brightness, hammer thump, bass, warmth, width,
+resonance and room (on Dussek). The earlier pianos stay: the **StageRig Piano**, warm and
+full, the **StageRig Grand**, the same piano with harder, brighter hammers, and **StageRig
+Grand 2**, every key matched to its neighbours. Then a
 *Clavinet*, *Choir Aahs* and *Voice Oohs* (ZynAddSubFX), a *Hammond B3*
 (setBfree) and a *Fly Like an Eagle Organ* (the same organ, warm and a little gritty, on a slow Leslie with a tape echo, `tools/eagle.py`), a *Suitcase Electric Piano*, *Synth Choir*, *Warm Pad*, *Synth
 Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *String Machine* and *Soft String Machine* (String Machine), ten picked from OB-Xf's own patches (*OB-X Brass*, *OB-X Strings*, *OB-X Pad* and more), fourteen picked from Odin 2's (*Odin Electric Piano*, *Odin Warm Pad*, *Odin Analog Bass* and more), an
@@ -56,8 +56,9 @@ Strings*, *Synth Brass*, *Synth Bass* and a *Classic Synth Lead* (Surge XT), *St
 are the Juno-106's (*Juno Strings*, *Juno Pad*, *Juno Bass*...), on Ultramaster
 KR-106; eight more are modelled instruments with no samples in them (*Modelled Grand
 Piano*, *Modelled Clavichord*, *Modelled Celtic Harp*...), on Dussek; *Modelled
-Clavinet* is a clavinet with a pickup, and *Superstition Clav* the same through a hot preamp, each with a wah
-(`tools/clav.py`); seven are modelled brass and reeds, on Weidinger, *Modelled Alto Sax* among them; five are a
+Clavinet* is a clavinet with a pickup, and *Superstition Clav* the same through a hot preamp, each with a wah (`tools/clav.py`);
+the *StageRig Clavinet* is that clavinet fitted key by key (each string's overtones, touch, thump and release), with seven sounds of it
+through effects (*Superstition*, *Wah*, *Auto-Wah*, *Overdrive*, *Phaser*, *Chorus*, *Mellow*), and *StageRig Grand 3* a grand fitted the same way (`tools/sound-export.py`); seven are modelled brass and reeds, on Weidinger, *Modelled Alto Sax* among them; five are a
 pipe organ with different stops drawn (*Pipe Organ Full*, *Pipe Organ
 Flutes*...), on Aeolus; and seven are Six Sines' (*Six Sines Electric Piano*,
 *Six Sines Bell Pad*...).
@@ -82,7 +83,8 @@ and pictures beside the plugin (`tools/source-builds/`). Dussek is built here
 too, from its 0.5.1 source with five added controls for a piano's voicing along the keys
 (Bass level, Treble level, Treble knock, Knock tone, offered to its maker as
 [ccoors/dussek#7](https://github.com/ccoors/dussek/pull/7), and Mid hardness) two added pianos, Grand K, made from
-its Grand A, and Grand L, made from Grand K, and a clavinet made from its clavichord; Weidinger, its brass plugin, is built with it. One format each
+its Grand A, Grand L, made from Grand K, and Grand M, made from Grand L, a clavinet made from its clavichord and the StageRig Clavinet made from that,
+and an engine that gives each overtone of a key its own decay, answer to touch and phase (`tools/source-builds/dussek.patch`); Weidinger, its brass plugin, is built with it. One format each
 (VST3, LV2 or CLAP), so StageRig lists each once. Calf's editor windows need GTK 2,
 which the package recommends.
 The x42 plugins with a window (setBfree, AVL Drumkits, and x42's Equalizer,
@@ -243,6 +245,7 @@ have not), and the makers' own licence files.
 | [ganjo](https://github.com/sfzinstruments/ganjo) (a six-string banjo) | itsclipping | CC0 |
 | [SCC Expressive Strings](https://www.schristiancollins.com/orchestral) | S. Christian Collins, from samples in free SoundFont banks | None given: "use at your own risk" (no licence came with the samples) |
 | [free-sfx-library](https://github.com/Robj1925/free-sfx-library) (the Sound Effects) | Wyzowl, Soundza, Maximilian Feix, Ben Burnes, Kenney, The Motion Monkey, Team Forbidden, garsipal, Fugue State Audio, Code for FUKUI and the makers of the packs in the lavender.pet CC0 collection (the pack's `Sources.txt` names who made each recording); gathered by Robj1925 | CC0, public domain or the Unlicense |
+| Freesound packs [29226](https://freesound.org/people/Karman_Lyne/packs/29226/) and [25700](https://freesound.org/people/Uberproduktion/packs/25700/) (the 808 drum kits, laid out by `tools/drum-machines/make.py`) | Karman_Lyne (a Roland TR-08), Uberproduktion | CC0 |
 | [Freesound](https://freesound.org) (the Crowds of the Sound Effects) | benfree, itmightgetloud, neilraouf, D.jones, bmadore, kyles, FoolBoyMedia, fxcv, SoundsLikeYukon, mglennsound, noah0189, dreamstobecome, HowardV, Kinoton, Islabonita, IENBA, Robo9418 and one who has since left the site | CC0 |
 
 **If you release music made with them:** CC0 asks for nothing. The CC BY

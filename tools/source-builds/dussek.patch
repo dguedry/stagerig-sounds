@@ -227,10 +227,31 @@ index 368d56b..59e9f01 100644
  }
  
 diff --git a/engine/src/engine.rs b/engine/src/engine.rs
-index 47fac0d..5a66001 100644
+index 47fac0d..8bee40b 100644
 --- a/engine/src/engine.rs
 +++ b/engine/src/engine.rs
-@@ -299,6 +299,16 @@ pub struct Params {
+@@ -106,9 +106,17 @@ const PHANTOM_REF: f64 = 0.55;
+ /// shared accumulators (+30–50 % load on all 88 keys).
+ const PHANTOM_BASS: (f64, f64) = (36.0, 48.0);
+ 
+-/// The share of the phantom partials key `note` plays (`PHANTOM_BASS`): 1 … 0.
+-fn phantom_share(note: f64) -> f64 {
+-    ((PHANTOM_BASS.1 - note) / (PHANTOM_BASS.1 - PHANTOM_BASS.0)).clamp(0.0, 1.0)
++/// The share of the phantom partials key `note` plays: 1 … 0 over the instrument's own keys
++/// (`Instrument::phantom_keys`; without them `PHANTOM_BASS`), times its level along the keys
++/// (`Instrument::phantom_db`).
++fn phantom_share(note: f64, keys: Option<[f64; 2]>, db: &[[f64; 2]]) -> f64 {
++    let (full, none) = keys.map_or(PHANTOM_BASS, |k| (k[0], k[1]));
++    let share = ((none - note) / (none - full)).clamp(0.0, 1.0);
++    if db.is_empty() || share == 0.0 {
++        share
++    } else {
++        share * 10f64.powf(interp(note, db) / 20.0)
++    }
+ }
+ 
+ /// Damper engagement for a pedal depth: 1 resting … 0 lifted (smoothstep, quantized).
+@@ -299,6 +307,16 @@ pub struct Params {
      /// (> 0.5; `voice::Voice::set_restrike`, `Voice::mallet_meets`), else as from rest; from the
      /// next strike (off by default)
      pub restrike: f32,
@@ -247,7 +268,7 @@ index 47fac0d..5a66001 100644
      /// a brass instrument's own controls (`Instrument::brass`; others ignore them)
      pub brass: crate::brass::BrassParams,
  }
-@@ -342,11 +352,31 @@ impl Default for Params {
+@@ -342,11 +360,31 @@ impl Default for Params {
              dynamics: crate::velocity::DYNAMICS_DB as f32,
              variation: VARIATION_DEFAULT,
              restrike: 0.0,
@@ -279,7 +300,98 @@ index 47fac0d..5a66001 100644
  /// Running counts, for timing and diagnostics.
  pub struct Stats {
      pub voices: usize,
-@@ -1805,13 +1835,26 @@ impl Engine {
+@@ -489,6 +527,15 @@ pub struct Engine {
+     /// an ff E1's peak bridge force (scale of rattle and phantom partials)
+     ff_force: f64,
+     rattle_hp: crate::noise::HighPass,
++    /// the board's low end under the upper strings (`Instrument::low_cut`): per key its row + 1 (0:
++    /// none), and per row its strings' lanes and bridge forces (v, h) of the sub-block, the lowpass
++    /// of each (two second-order stages) and the share taken off
++    cut_of: Vec<u8>,
++    cut_acc: Vec<[Vec<Lane>; 2]>,
++    cut_buf: Vec<[Vec<f64>; 2]>,
++    cut_lp: Vec<[[LowPass2; 2]; 2]>,
++    /// the same filters per key, for a string rendered on its own
++    cut_own: Vec<[[LowPass2; 2]; 2]>,
+     rattle_out: Vec<f64>,
+     queue: VecDeque<(u64, Event)>,
+     now: u64,
+@@ -575,6 +622,43 @@ impl RadiationCache {
+     }
+ }
+ 
++/// A second-order low shelf (two in a row, each half the cut: `Instrument::low_cut`).
++#[derive(Clone, Copy, Default)]
++struct LowPass2 {
++    b: [f64; 3],
++    a: [f64; 2],
++    z: [f64; 2],
++}
++
++impl LowPass2 {
++    /// below fc: db (this stage's share)
++    fn new(fc: f64, db: f64, sr: f64) -> Self {
++        let a = 10f64.powf(db / 40.0);
++        let w = std::f64::consts::TAU * (fc / sr).min(0.45);
++        let (sn, cs) = w.sin_cos();
++        let al = sn * std::f64::consts::FRAC_1_SQRT_2;
++        let rt = 2.0 * a.sqrt() * al;
++        let a0 = (a + 1.0) + (a - 1.0) * cs + rt;
++        LowPass2 {
++            b: [a * ((a + 1.0) - (a - 1.0) * cs + rt) / a0, 2.0 * a * ((a - 1.0) - (a + 1.0) * cs) / a0, a * ((a + 1.0) - (a - 1.0) * cs - rt) / a0],
++            a: [-2.0 * ((a - 1.0) + (a + 1.0) * cs) / a0, ((a + 1.0) + (a - 1.0) * cs - rt) / a0],
++            z: [0.0; 2],
++        }
++    }
++
++    #[inline]
++    fn tick(&mut self, x: f64) -> f64 {
++        let y = self.b[0] * x + self.z[0];
++        self.z[0] = self.b[1] * x - self.a[0] * y + self.z[1];
++        self.z[1] = self.b[2] * x - self.a[1] * y;
++        y
++    }
++
++    fn reset(&mut self) {
++        self.z = [0.0; 2];
++    }
++}
++
+ /// Radiation of one microphone setup.
+ struct Radiator {
+     /// soundboard per bridge zone and polarization (L/R; one zone, fed by the total, at
+@@ -1116,6 +1200,11 @@ impl Engine {
+             rattle_th: 0.0,
+             ff_force: 1.0,
+             rattle_hp: crate::noise::HighPass::new(RATTLE_HP, sr),
++            cut_of: inst.notes.iter().map(|n| inst.low_cut.iter().rposition(|r| n.note as f64 >= r[0]).map_or(0, |i| i as u8 + 1)).collect(),
++            cut_acc: inst.low_cut.iter().map(|_| [vec![[0.0; LANES]; BASE], vec![[0.0; LANES]; BASE]]).collect(),
++            cut_buf: inst.low_cut.iter().map(|_| [vec![0.0; BASE], vec![0.0; BASE]]).collect(),
++            cut_lp: inst.low_cut.iter().map(|r| [[LowPass2::new(r[1], r[2] / 2.0, sr); 2]; 2]).collect(),
++            cut_own: inst.notes.iter().map(|n| [[inst.low_cut.iter().rev().find(|r| n.note as f64 >= r[0]).map_or(LowPass2::default(), |r| LowPass2::new(r[1], r[2] / 2.0, sr)); 2]; 2]).collect(),
+             rattle_out: vec![0.0; BASE],
+             voicing: {
+                 let mut v = [0.0; 88];
+@@ -1248,6 +1337,9 @@ impl Engine {
+         self.overlays.clear();
+         self.overlays.extend_from_slice(&old.overlays);
+         self.rattle_hp = old.rattle_hp;
++        if self.cut_lp.len() == old.cut_lp.len() {
++            self.cut_lp.clone_from(&old.cut_lp);
++        }
+         // the input's response is the instrument's (not the microphones'): its state goes on
+         std::mem::swap(&mut self.in_conv, &mut old.in_conv);
+         std::mem::swap(&mut self.in_buf, &mut old.in_buf);
+@@ -1439,6 +1531,8 @@ impl Engine {
+             b.fill(0.0);
+         }
+         self.rattle_hp.reset();
++        self.cut_lp.iter_mut().flatten().flatten().for_each(LowPass2::reset);
++        self.cut_own.iter_mut().flatten().flatten().for_each(LowPass2::reset);
+         self.clear_input();
+     }
+ 
+@@ -1805,13 +1899,26 @@ impl Engine {
                          let anchors = self.mallet().map_or(self.inst.velocity_speed, |m| m.speed);
                          level_gain(t, speed, &anchors)
                      };
@@ -308,6 +420,85 @@ index 47fac0d..5a66001 100644
                      self.voices[j].set_variation(p.variation as f64);
                      // a hammer's or a mallet's strike; the kalimba's thumb plucks
                      self.voices[j].set_restrike(p.restrike > 0.5 && self.inst.body() != crate::mic::Body::Kalimba);
+@@ -1983,6 +2090,12 @@ impl Engine {
+         let tube_gain = &self.tube_gain[..n];
+         self.blk_v[r.clone()].fill(0.0);
+         self.blk_h[r.clone()].fill(0.0);
++        for (acc, buf) in self.cut_acc.iter_mut().zip(&mut self.cut_buf) {
++            for pol in 0..2 {
++                acc[pol][..n].fill(zero);
++                buf[pol][..n].fill(0.0);
++            }
++        }
+         let paper = if self.params.prep == Prep::Paper { self.params.paper as f64 } else { 0.0 };
+         let (grooves, buzz) = (self.params.grooves as f64, (self.params.damper_buzz as f64).max(paper));
+         // the instrument's own phantom partials plus the control's, in the bass
+@@ -1990,6 +2103,7 @@ impl Engine {
+         // the buzz on the sympathetic control (no bar rings along by coupling)
+         let membrane = self.inst.membrane.map_or(0.0, |m| m.level * if m.sympathetic { self.params.sympathetic as f64 } else { 1.0 });
+         let ff_force = self.ff_force;
++        let (phantom_keys, phantom_db) = (self.inst.phantom_keys, &self.inst.phantom_db);
+         let zoned = self.rad.zoned() || self.fading.iter().any(|f| f.live() && f.zoned());
+         let fill = self.fill;
+         if zoned {
+@@ -2004,7 +2118,7 @@ impl Engine {
+             if !voice.active {
+                 continue;
+             }
+-            let phantom = phantom_all * phantom_share(note.spec.note as f64);
++            let phantom = phantom_all * phantom_share(note.spec.note as f64, phantom_keys, phantom_db);
+             if voice.buzzing() || phantom > 0.0 || zoned || membrane > 0.0 {
+                 // on its own: damper buzz, phantom partials and a membrane need this string's bridge force
+                 let (av, ah, at, ot, ov, oh, ob) = (
+@@ -2044,6 +2158,18 @@ impl Engine {
+                 if membrane > 0.0 {
+                     voice.membrane(membrane * note.membrane_gain, ov, ob);
+                 }
++                if self.cut_of[key] > 0 {
++                    // an upper string on its own: its low end taken down here, before the zones
++                    let [[va, vb], [ha, hb]] = &mut self.cut_own[key];
++                    for (v, b) in ov.iter_mut().zip(ob.iter_mut()) {
++                        let x = *v + *b;
++                        *v = vb.tick(va.tick(x));
++                        *b = 0.0;
++                    }
++                    for h in oh.iter_mut() {
++                        *h = hb.tick(ha.tick(*h));
++                    }
++                }
+                 for (j, b) in self.blk_v[r.clone()].iter_mut().enumerate() {
+                     *b += ov[j] + ob[j];
+                 }
+@@ -2056,6 +2182,11 @@ impl Engine {
+                         rad.feed(key, ov, ob, oh, fill);
+                     }
+                 }
++            } else if self.cut_of[key] > 0 {
++                let c = self.cut_of[key] as usize - 1;
++                let ([av, ah], [bv, bh]) = (&mut self.cut_acc[c], &mut self.cut_buf[c]);
++                voice.render(note, &mut av[..n], &mut ah[..n], &mut self.acc_t[..n], &mut bv[..n], &mut bh[..n]);
++                voice.grooves(grooves, &mut bv[..n]);
+             } else {
+                 voice.render(note, &mut self.acc_v[..n], &mut self.acc_h[..n], &mut self.acc_t[..n], &mut self.blk_v[r.clone()], &mut self.blk_h[r.clone()]);
+                 voice.grooves(grooves, &mut self.blk_v[r.clone()]);
+@@ -2063,6 +2194,17 @@ impl Engine {
+         }
+         kernel::lane_sums(&self.acc_v[..n], &mut self.blk_v[r.clone()]);
+         kernel::lane_sums(&self.acc_h[..n], &mut self.blk_h[r.clone()]);
++        // the upper strings' forces, their low end taken down, join the others
++        for c in 0..self.cut_buf.len() {
++            for pol in 0..2 {
++                kernel::lane_sums(&self.cut_acc[c][pol][..n], &mut self.cut_buf[c][pol][..n]);
++                let [a, b] = &mut self.cut_lp[c][pol];
++                let out = if pol == 0 { &mut self.blk_v[r.clone()] } else { &mut self.blk_h[r.clone()] };
++                for (o, &x) in out.iter_mut().zip(&self.cut_buf[c][pol][..n]) {
++                    *o += b.tick(a.tick(x));
++                }
++            }
++        }
+         if self.has_tube {
+             let bt = &mut self.blk_t[..n];
+             bt.fill(0.0);
 diff --git a/engine/src/felt.rs b/engine/src/felt.rs
 index 7c8c01f..8952c9d 100644
 --- a/engine/src/felt.rs
@@ -522,6 +713,224 @@ index 5180912..d2149bf 100644
          let mut out = PeFeltKeys::default();
          // SAFETY: valid structs
          unsafe { pe_felt_apply(&k, &f, &mut out) };
+diff --git a/engine/src/instrument.rs b/engine/src/instrument.rs
+index b561ab3..e181086 100644
+--- a/engine/src/instrument.rs
++++ b/engine/src/instrument.rs
+@@ -77,6 +77,13 @@ impl Data {
+ #[derive(Clone, Deserialize)]
+ struct RawKnock {
+     knee: f64,
++    /// this key's own knock (`noise::noise_burst` in place of the action's one shape): its impacts
++    /// (t0 s, level dB, decay s) and 1/3-octave band levels (dB, on the release's `bands_hz`).
++    /// A clavinet's key thumps its string onto the anvil, each key with its own sound. Absent: the action's
++    #[serde(default)]
++    impacts: Vec<[f64; 3]>,
++    #[serde(default)]
++    band_db: Vec<f64>,
+ }
+ 
+ #[derive(Clone, Deserialize)]
+@@ -177,6 +184,15 @@ struct RawString {
+     f_max: f64,
+     #[serde(default)]
+     scatter_cents: f64,
++    /// each partial's own loss on top of the law's (1/s, from the first; absent or past its end: none)
++    #[serde(default)]
++    partial_loss: Vec<f64>,
++    /// each partial's bridge coupling re the string's (dB, from the first; absent or past its end: 0)
++    #[serde(default)]
++    partial_kappa_db: Vec<f64>,
++    /// each partial's horizontal polarization re `horiz_gain` (dB, from the first; absent or past its end: 0)
++    #[serde(default)]
++    partial_horiz_db: Vec<f64>,
+     /// a bar's modes (the vibraphone): ratio, sigma, phi, out per mode
+     #[serde(default)]
+     modes: Option<RawModes>,
+@@ -279,6 +295,9 @@ struct RawPluck {
+     /// the clavichord's tangent (`PluckSpec::tangent`)
+     #[serde(default)]
+     tangent: bool,
++    /// heard by a pickup (`PluckSpec::pickup`)
++    #[serde(default)]
++    pickup: bool,
+ }
+ 
+ fn one() -> f64 {
+@@ -329,6 +348,12 @@ struct RawNote {
+     /// (the project's `level_corrections`)
+     #[serde(default)]
+     level_db: Vec<[f64; 3]>,
++    /// a plucked string's partials by touch (`Note::touch_db`): per partial, dB at pp and at mf re ff
++    #[serde(default)]
++    touch_db: Vec<[f64; 2]>,
++    /// a plucked string's partials' starting phases (`Note::phase`)
++    #[serde(default)]
++    phase: Vec<f64>,
+ }
+ 
+ #[derive(Clone, Deserialize)]
+@@ -588,6 +613,17 @@ struct RawInstrument {
+     /// own sound, the control adds wear on top
+     #[serde(default)]
+     phantom: f64,
++    /// where the phantom partials play: in full up to the first key, none from the second
++    /// (absent: the bass alone, C2 and C3)
++    #[serde(default)]
++    phantom_keys: Option<[f64; 2]>,
++    /// the board's low end under the upper strings (`Instrument::low_cut`; absent: none)
++    #[serde(default)]
++    low_cut: Vec<[f64; 3]>,
++    /// the phantom partials' level along the keys: (key, dB) points, a line between them and level
++    /// beyond their ends (absent: the same on every key)
++    #[serde(default)]
++    phantom_db: Vec<[f64; 2]>,
+     /// the lowest and highest recorded key (the plugin's strip; `info`)
+     #[serde(default)]
+     recorded: Option<[u8; 2]>,
+@@ -658,6 +694,18 @@ pub struct Note {
+     pub release: Release,
+     /// the level corrections per mallet, dB at the pp, mf and ff anchor speeds (empty: none)
+     pub level_db: Vec<[f64; 3]>,
++    /// a plucked string's partials by touch: per partial (from the first; past its end: none), dB at the
++    /// pp and the mf anchor speed re the ff one (`Instrument::velocity_speed`), linear in log2 speed
++    /// between and held beyond. A pickup and its amplifier add overtones of their own as the string
++    /// swings wider, which the pluck's one lowpass cannot follow (the clavinet). Empty: none.
++    pub touch_db: Vec<[f64; 2]>,
++    /// log2 of the anchor speeds `touch_db` is read at
++    pub touch_ln: [f64; 3],
++    /// a plucked string's partials' starting phases (rad, from the first; past its end: the pluck's own):
++    /// partial k sounds a·cos(ωt + phase). What a pickup hears of a string is a train of pulses whose
++    /// shape lies in how the partials line up, and with it how spiky the wave is (which an amplifier
++    /// driven by it answers to). Empty: the pluck's own (all in step).
++    pub phase: Vec<f64>,
+ }
+ 
+ impl std::ops::Deref for Note {
+@@ -742,6 +790,17 @@ pub struct Instrument {
+     pub output_gain_db: f64,
+     /// the phantom partials' level (the Wear control's units), added to the control's
+     pub phantom: f64,
++    /// the phantom partials' keys (in full up to the first, none from the second; None: the bass)
++    pub phantom_keys: Option<[f64; 2]>,
++    /// the board's low end under the upper strings: (first key, Hz, dB) rows in key order, at most
++    /// LOW_CUTS. From a row's first key (up to the next row's) the strings' bridge force below the
++    /// row's frequency drives the board that many dB less (0 or more: no change). A strike's thump
++    /// under a middle or treble note is that force's part below the note's fundamental; where the
++    /// bridge of those strings sits the board gives way less at such frequencies than the one fitted
++    /// response has it. Empty: none.
++    pub low_cut: Vec<[f64; 3]>,
++    /// their level along the keys, (key, dB) points (empty: the same on every key)
++    pub phantom_db: Vec<[f64; 2]>,
+     pub velocity_midi: [f64; 3],
+     pub velocity_speed: [f64; 3],
+     /// a hammer piano's level over its hammer speed per key, as the engine plays it
+@@ -821,6 +880,9 @@ fn radiation(d: &Data, r: &RawRadiation) -> Result<Radiation, Error> {
+     Ok(Radiation { channels: r.channels, ir: all.chunks_exact(r.len).map(<[f32]>::to_vec).collect() })
+ }
+ 
++/// the most rows of `Instrument::low_cut`
++pub const LOW_CUTS: usize = 16;
++
+ /// The keys whose ff level sets a morph's level (`Instrument::ff_level`, instrument.json's `level`).
+ pub const LEVEL_KEYS: [u8; 3] = [48, 60, 72];
+ 
+@@ -1237,6 +1299,7 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+                 bar: p.bar,
+                 order: p.order,
+                 tangent: p.tangent,
++                pickup: p.pickup,
+             }),
+             (None, None) => return Err(err(format!("note {}: no excitation", n.note))),
+         };
+@@ -1278,6 +1341,9 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+                 horiz_detune_cents: st.horiz_detune_cents,
+                 f_max: st.f_max,
+                 scatter_cents: st.scatter_cents,
++                partial_loss: st.partial_loss.clone(),
++                partial_kappa_db: st.partial_kappa_db.clone(),
++                partial_horiz_db: st.partial_horiz_db.clone(),
+                 modes: st.modes.as_ref().map(|m| BarModes {
+                     ratio: m.ratio.clone(),
+                     sigma: m.sigma.clone(),
+@@ -1311,6 +1377,9 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+             membrane_gain: n.membrane_gain.filter(|g| g.is_finite() && *g >= 0.0).unwrap_or(1.0),
+             impact_gain: if n.impact_db.is_finite() { 10f64.powf(n.impact_db.clamp(-60.0, 24.0) / 20.0) } else { 1.0 },
+             level_db: n.level_db.iter().map(|t| t.map(|v| if v.is_finite() { v.clamp(-48.0, 48.0) } else { 0.0 })).collect(),
++            touch_db: n.touch_db.iter().map(|t| t.map(|v| if v.is_finite() { v.clamp(-60.0, 30.0) } else { 0.0 })).collect(),
++            touch_ln: raw.velocity.speed.map(|v| v.max(1e-6).log2()),
++            phase: n.phase.iter().map(|v| if v.is_finite() { *v } else { 0.0 }).collect(),
+             spec,
+             phys: Physics::default(),
+             // noise bursts: synthesized below, in parallel
+@@ -1384,7 +1453,13 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+             scope.spawn(move || {
+                 for (n, (_, rn)) in chunk.iter_mut().zip(raws) {
+                     if let (Some(k), Some(kp)) = (n.knock.as_mut(), kp) {
+-                        k.burst = noise::knock_burst(n.note, kp.decay_s, kp.cutoff_hz, kp.rise_s, sp, rsr).into();
++                        k.burst = match &rn.knock {
++                            Some(own) if !own.band_db.is_empty() && own.band_db.len() == rp.bands_hz.len() && !own.impacts.is_empty() => {
++                                let len = own.impacts.iter().map(|im| im[0] + 8.0 * im[2].max(1e-3)).fold(0.02, f64::max).min(1.0);
++                                noise::noise_burst(9000 + n.note as u64, &own.impacts, &own.band_db, &rp.bands_hz, len, kp.rise_s, sp, rsr).into()
++                            }
++                            _ => noise::knock_burst(n.note, kp.decay_s, kp.cutoff_hz, kp.rise_s, sp, rsr).into(),
++                        };
+                     }
+                     let r = &rn.release;
+                     // a seed per register (register 0: as before)
+@@ -1461,6 +1536,14 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+         reference_sr: raw.reference_sr,
+         output_gain_db: raw.output_gain_db,
+         phantom: raw.phantom,
++        phantom_keys: raw.phantom_keys.filter(|k| k[1] > k[0]),
++        low_cut: {
++            let mut rows: Vec<[f64; 3]> = raw.low_cut.iter().copied().filter(|r| r.iter().all(|x| x.is_finite()) && r[1] > 10.0 && r[2] != 0.0).map(|r| [r[0], r[1], r[2].clamp(-40.0, 18.0)]).collect();
++            rows.sort_by(|a, b| a[0].total_cmp(&b[0]));
++            rows.truncate(LOW_CUTS);
++            rows
++        },
++        phantom_db: raw.phantom_db.clone(),
+         velocity_midi: raw.velocity.midi,
+         velocity_speed: raw.velocity.speed,
+         dynamics: Dynamics::default(),
+@@ -1909,6 +1992,7 @@ fn strings_print(notes: &[Note], sr: f64) -> u64 {
+             core_depth,
+             hammer_mass,
+             horiz_gain,
++            horiz_own,
+             vert,
+             horiz,
+             damper_sigma,
+@@ -1923,7 +2007,7 @@ fn strings_print(notes: &[Note], sr: f64) -> u64 {
+         h.write_usize(*s);
+         h.write_usize(*k);
+         let crate::physics::Sympathetic { f: sym_f, sigma: sym_sigma, kappa: sym_kappa, damper_sigma: sym_damper, buff_sigma: sym_buff } = sym;
+-        for xs in [w, sigma_int, kappa_re, phi_h, bridge, felt_k, core_k, damper_sigma, buff_sigma, f_mean, sym_f, sym_sigma, sym_damper, sym_buff] {
++        for xs in [w, sigma_int, kappa_re, phi_h, bridge, felt_k, core_k, damper_sigma, buff_sigma, f_mean, horiz_own, sym_f, sym_sigma, sym_damper, sym_buff] {
+             f(&mut h, xs);
+         }
+         f(&mut h, &[*modal_mass, *felt_p, *core_depth, *hammer_mass, *horiz_gain]);
+diff --git a/engine/src/instrument/morph.rs b/engine/src/instrument/morph.rs
+index fa3a2fc..18f026a 100644
+--- a/engine/src/instrument/morph.rs
++++ b/engine/src/instrument/morph.rs
+@@ -417,6 +417,7 @@ fn morph_notes(regs: &[&[RawNote]], raws: &[&RawInstrument], datas: &[&Data], w:
+                 bar: ps[h].bar,
+                 order: ar(&|i| ps[i].order),
+                 tangent: ps[h].tangent,
++                pickup: ps[h].pickup,
+             }));
+         } else {
+             return Err(err("morph: a note struck by a hammer and plucked"));
+@@ -434,7 +435,7 @@ fn morph_notes(regs: &[&[RawNote]], raws: &[&RawInstrument], datas: &[&Data], w:
+         };
+         n.knock = ns[h].knock.as_ref().map(|_| {
+             let (idx, wk) = having(w, |i| ns[i].knock.is_some());
+-            RawKnock { knee: scale(&over(&idx, |i| ns[i].knock.as_ref().unwrap().knee), &wk) }
++            RawKnock { knee: scale(&over(&idx, |i| ns[i].knock.as_ref().unwrap().knee), &wk), impacts: Vec::new(), band_db: Vec::new() }
+         });
+         let rel = &mut n.release;
+         rel.impacts = impacts(&over(&all, |i| ns[i].release.impacts.as_slice()), w);
 diff --git a/engine/src/midi2wav/mod.rs b/engine/src/midi2wav/mod.rs
 index 725ac23..29481e1 100644
 --- a/engine/src/midi2wav/mod.rs
@@ -563,6 +972,91 @@ index 725ac23..29481e1 100644
          params.hardness = 1.0;
          if !felt.is_shipped() {
              let rows = inst.level_rows()?;
+diff --git a/engine/src/physics.rs b/engine/src/physics.rs
+index 6834f87..3fd9563 100644
+--- a/engine/src/physics.rs
++++ b/engine/src/physics.rs
+@@ -42,6 +42,16 @@ pub struct StringSpec {
+     /// irregular strings (fitted): each partial of each unison string off by
+     /// scatter_cents·√k·`string_gauss` cents (`string_model.NoteParams.scatter_cents`)
+     pub scatter_cents: f64,
++    /// each partial's own loss on top of the law's (1/s, from the first; past its end: none): a string's
++    /// partials decay unevenly along their numbers (the bridge moves more at some frequencies than at
++    /// others), which the smooth law b1 + b3·ω^q cannot follow. The sum stays above MIN_PARTIAL_LOSS.
++    pub partial_loss: Vec<f64>,
++    /// each partial's bridge coupling re `kappa` (dB; past its end: 0): how fast the partial's first
++    /// part falls (the bridge gives way more at some frequencies than the board's model has it)
++    pub partial_kappa_db: Vec<f64>,
++    /// each partial's horizontal polarization re `horiz_gain` (dB; past its end: 0): how strong the
++    /// partial's after-sound is
++    pub partial_horiz_db: Vec<f64>,
+     /// a bar instead of a string (None: the string's partials): its modes
+     pub modes: Option<BarModes>,
+ }
+@@ -156,12 +166,16 @@ pub struct PluckSpec {
+     pub bar: bool,
+     pub order: f64,
+     pub tangent: bool,
++    /// heard by a magnetic pickup (the clavinet): what sounds is the string's speed, not where it is. A
++    /// string let go from a displacement starts with no speed, so each partial starts from zero
++    /// (sin ωt) and the note begins without the step a displacement heard directly makes
++    pub pickup: bool,
+ }
+ 
+ impl PluckSpec {
+     /// A string's pluck (first-order quill lowpass).
+     pub const fn string(beta: f64, f_q: f64, amp: f64, gain_db_per_step: f64, fq_oct_per_step: f64) -> Self {
+-        PluckSpec { beta, f_q, amp, gain_db_per_step, fq_oct_per_step, bar: false, order: 1.0, tangent: false }
++        PluckSpec { beta, f_q, amp, gain_db_per_step, fq_oct_per_step, bar: false, order: 1.0, tangent: false, pickup: false }
+     }
+ }
+ 
+@@ -213,6 +227,9 @@ pub struct NoteSpec {
+     pub sustain: f64,
+ }
+ 
++/// the least loss a partial keeps under its own correction (`StringSpec::partial_loss`; 1/s)
++const MIN_PARTIAL_LOSS: f64 = 0.02;
++
+ /// ω_ref of the strings' loss law (rad/s)
+ const OMEGA_REF: f64 = 2.0 * PI * 1000.0;
+ 
+@@ -379,6 +396,8 @@ pub struct Physics {
+     pub core_depth: f64,
+     pub hammer_mass: f64,
+     pub horiz_gain: f64,
++    /// per partial: the horizontal polarization's own factor on `horiz_gain` (empty: 1)
++    pub horiz_own: Vec<f64>,
+     pub vert: Polarization,
+     pub horiz: Polarization,
+     pub damper_sigma: Vec<f64>,
+@@ -690,7 +709,7 @@ pub fn compile(spec: &NoteSpec, g: &Globals, sr: f64, tuning: &Tuning, stretch_c
+             // a bar: the mode's own loss (worn: the string's wear factors on it)
+             let own = match bar {
+                 Some(m) => m.sigma[kk as usize - 1] * (1.0 + BOARD_LOSS * wear.soundboard),
+-                None => string_loss(st.b1, st.b3, wv, st.loss_q),
++                None => (string_loss(st.b1, st.b3, wv, st.loss_q) + st.partial_loss.get(j).copied().unwrap_or(0.0)).max(MIN_PARTIAL_LOSS),
+             };
+             sigma_int[i * k + j] = own + extra;
+         }
+@@ -699,7 +718,8 @@ pub fn compile(spec: &NoteSpec, g: &Globals, sr: f64, tuning: &Tuning, stretch_c
+     // the vertical polarization's coupling (and the sympathetic bank's, from y) with the bridge's
+     // mobility at this key; the horizontal polarization's share of the measured modes without it
+     let y: Vec<f64> = f_mean.iter().map(|&f| g.board.admittance_re(f) * g.board.mobility(spec.note as f64, f)).collect();
+-    let kappa_v: Vec<C> = y.iter().map(|&yv| C::new(st.kappa * yv, st.kappa * st.kappa_reactive)).collect();
++    let own_kappa = |j: usize| 10f64.powf(st.partial_kappa_db.get(j).copied().unwrap_or(0.0) / 20.0);
++    let kappa_v: Vec<C> = y.iter().enumerate().map(|(j, &yv)| C::new(st.kappa * yv * own_kappa(j), st.kappa * st.kappa_reactive)).collect();
+     // the horizontal polarization: its own small coupling, plus its share of the measured modes
+     // (a guitar's top mode damps both polarizations; string_model.free_modes)
+     let kappa_h: Vec<C> = f_mean
+@@ -835,6 +855,7 @@ pub fn compile(spec: &NoteSpec, g: &Globals, sr: f64, tuning: &Tuning, stretch_c
+         halo_from: bar.map_or(k, |m| ks.iter().filter(|&&kk| (kk as usize) <= m.halo_from).count()),
+         f_mean: f_mean.clone(),
+         horiz_gain: st.horiz_gain,
++        horiz_own: if st.partial_horiz_db.is_empty() { Vec::new() } else { (0..k).map(|j| 10f64.powf(st.partial_horiz_db.get(j).copied().unwrap_or(0.0) / 20.0)).collect() },
+         vert,
+         horiz,
+         damper_sigma,
 diff --git a/engine/src/spec.rs b/engine/src/spec.rs
 index 13e368a..306761b 100644
 --- a/engine/src/spec.rs
@@ -612,7 +1106,7 @@ index 13e368a..306761b 100644
                  input: d.input,
                  brass: crate::brass::BrassParams {
 diff --git a/engine/src/voice.rs b/engine/src/voice.rs
-index a4674ae..eba0f55 100644
+index a4674ae..6a72047 100644
 --- a/engine/src/voice.rs
 +++ b/engine/src/voice.rs
 @@ -48,18 +48,37 @@ pub struct ImpactFilter {
@@ -655,7 +1149,104 @@ index a4674ae..eba0f55 100644
      }
  
      fn tick(&mut self, x: f64) -> f64 {
-@@ -1478,6 +1497,11 @@ impl Voice {
+@@ -251,6 +270,8 @@ struct Contact {
+     eta_prev: f64,
+     n: usize,
+     separated_for: usize,
++    /// the horizontal bridge force of the last step (`sub_step`)
++    out_h: f64,
+     /// sub-steps per sample (1: the note's shared coefficients) and, beyond 1, this
+     /// strike's own resonator coefficients at the sub-step h = dt/sub
+     sub: usize,
+@@ -284,6 +305,7 @@ impl Contact {
+             eta_prev: 0.0,
+             n: 0,
+             separated_for: 0,
++            out_h: 0.0,
+             sub: 1,
+             h: 0.0,
+             a1: vec![0.0; note.s * note.k],
+@@ -407,7 +429,7 @@ impl Contact {
+             self.force[i] = f;
+             f_sum += f;
+         }
+-        let mut out = 0.0;
++        let (mut out, mut out_h) = (0.0, 0.0);
+         for i in 0..s {
+             let gf = g * self.force[i];
+             for j in (0..kn).filter(|j| (j + 1) % self.harm == 0) {
+@@ -416,8 +438,13 @@ impl Contact {
+                 self.x1[idx] = self.x0[idx];
+                 self.x0[idx] = x_new;
+                 out += x_new * note.bridge[j];
++                if let Some(&own) = note.horiz_own.get(j) {
++                    out_h += x_new * note.bridge[j] * own;
++                }
+             }
+         }
++        // the horizontal force while the hammer is on the strings: each partial at its own after-sound's level
++        self.out_h = if note.horiz_own.is_empty() { out } else { out_h };
+         let dt = self.h;
+         let eta_new = 2.0 * self.eta - self.eta_prev - dt * dt * f_sum / note.hammer_mass;
+         self.eta_prev = self.eta;
+@@ -1094,7 +1121,13 @@ fn insert_partial(out: &mut [Partial; MAX_PARTIALS], n: &mut usize, p: Partial)
+ /// A strike's free decay into both polarizations and the resonator's bank (synchronized).
+ fn add_modes([vert, horiz, tube]: [&mut Modes; 3], harm: &[usize], note: &Note, amp: &dyn Fn(usize, usize) -> Complex64, kn: usize) {
+     vert.add(note, &note.vert, amp, 1.0, kn);
+-    horiz.add(note, &note.horiz, amp, note.horiz_gain, kn);
++    if note.horiz_own.is_empty() {
++        horiz.add(note, &note.horiz, amp, note.horiz_gain, kn);
++    } else {
++        // each partial's own after-sound (`StringSpec::partial_horiz_db`)
++        let own = |i: usize, j: usize| amp(i, j) * note.horiz_own.get(j).copied().unwrap_or(1.0);
++        horiz.add(note, &note.horiz, &own, note.horiz_gain, kn);
++    }
+     if kn > 0 {
+         tube.add_tube(note, &note.vert, amp(0, 0), harm);
+     }
+@@ -1374,6 +1407,22 @@ impl Voice {
+         let f = &note.f_mean;
+         let (halo_from, halo) = (note.halo_from, self.halo_gain);
+         let gain = self.strike_gain * push;
++        // the partial's own level at this touch (`Note::touch_db`)
++        let (tl, td) = (note.touch_ln, &note.touch_db);
++        let touch = |j: usize| -> f64 {
++            let Some(t) = td.get(j) else { return 1.0 };
++            let v = [t[0], t[1], 0.0];
++            let d = if steps <= tl[0] {
++                v[0]
++            } else if steps >= tl[2] {
++                v[2]
++            } else {
++                let (lo, hi) = if steps <= tl[1] { (0, 1) } else { (1, 2) };
++                let w = if tl[hi] > tl[lo] { (steps - tl[lo]) / (tl[hi] - tl[lo]) } else { 0.0 };
++                v[lo] + w * (v[hi] - v[lo])
++            };
++            10f64.powf(d / 20.0)
++        };
+         // a string is released from a displacement (x = A·cos ωt); a struck bar starts from rest
+         // with a velocity (x = A·sin ωt: Re(−jA·e^{jωt})): released all at once from their
+         // amplitudes, the bar's modes summed to a step at the strike, a click
+@@ -1381,12 +1430,15 @@ impl Voice {
+             if i >= strings || (j + 1) % harmonic.max(1) != 0 {
+                 return Complex64::new(0.0, 0.0);
+             }
+-            let a = crate::physics::pluck_amplitude((j + 1) as f64, f[j], p, steps, hardness) * (if j >= halo_from { halo } else { 1.0 }) * gain;
+-            if p.bar { Complex64::new(0.0, -a) } else { Complex64::new(a, 0.0) }
++            let a = crate::physics::pluck_amplitude((j + 1) as f64, f[j], p, steps, hardness) * (if j >= halo_from { halo } else { 1.0 }) * gain * touch(j);
++            if let Some(&ph) = note.phase.get(j) {
++                return Complex64::from_polar(a, ph);
++            }
++            if p.bar || p.pickup { Complex64::new(0.0, -a) } else { Complex64::new(a, 0.0) }
+         };
+         self.sync();
+         add_modes([&mut self.vert, &mut self.horiz, &mut self.tube], &self.harm, note, &amp, self.kn);
+-        let real = |c: Complex64| if p.bar { -c.im } else { c.re };
++        let real = |c: Complex64| if p.bar || p.pickup { -c.im } else { c.re };
+         self.peak = (0..self.kn).map(|j| real(amp(0, j)) * note.bridge[j]).sum::<f64>().abs() * note.s as f64;
+         if p.bar && self.membrane_ref > 0.0 {
+             self.membrane_strike(swing(&|j| real(amp(0, j)), note, self.kn) / self.membrane_ref);
+@@ -1478,6 +1530,11 @@ impl Voice {
          self.impact_lp = f;
      }
  
@@ -667,6 +1258,15 @@ index a4674ae..eba0f55 100644
      /// The impact's lowpass ringing out after the last contact, onto `out_v`.
      fn impact_ring(&mut self, out_v: &mut [f64]) {
          for o in out_v.iter_mut() {
+@@ -1565,7 +1622,7 @@ impl Voice {
+                     }
+                     let out = out * self.contacts[ci].level;
+                     out_v[t] += out;
+-                    out_h[t] += note.horiz_gain * out;
++                    out_h[t] += note.horiz_gain * self.contacts[ci].out_h * self.contacts[ci].level;
+                     self.peak = self.peak.max(out.abs());
+                     if done {
+                         if !finished {
 diff --git a/instruments/alto_sax/LICENSE.md b/instruments/alto_sax/LICENSE.md
 new file mode 100644
 index 0000000..5821bed

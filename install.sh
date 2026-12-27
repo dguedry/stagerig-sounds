@@ -182,6 +182,20 @@ for p in $todo; do
     zip="$(name_of "$p").zip"
     folder=$(folder_of "$p"); d=$(dest_of "$p")
     mkdir -p "$d"
+    # Installed for everyone already (the package), and this is for yourself: the
+    # same pack is on the disk, so it is copied from there, not downloaded again
+    # (StageRig's own update runs this for yourself, and found no pack at home:
+    # a small update became the whole download).
+    if [ "$MODE" = user ]; then
+        if [ "$p" = plugins ]; then sys="${STAGERIG_SYSTEM_PLUGINS:-/usr/lib/stagerig}/$folder"
+        else sys="${STAGERIG_SYSTEM_SOUNDS:-/usr/share/stagerig/instruments}/$folder"; fi
+        if [ -d "$sys" ] && [ "$(cat "$sys/$STAMP" 2>/dev/null || true)" = "$(sum_of "$zip")" ]; then
+            say ""; say "Copying $folder from $sys (already on this computer)..."
+            rm -rf "${d:?}/$folder"
+            if cp -a "$sys" "$d/$folder" 2>/dev/null; then continue; fi
+            rm -rf "${d:?}/$folder"       # could not be copied: downloaded after all
+        fi
+    fi
     say ""; say "Downloading $zip..."
     fetch "$(zip_url "$zip")" "$TMP/$zip" || die "the download of $zip stopped. Run this again to retry."
     if command -v sha256sum >/dev/null 2>&1; then
