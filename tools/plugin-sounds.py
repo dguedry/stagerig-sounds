@@ -255,7 +255,8 @@ SOUNDS = [
     own('Modelled Upright Piano', 'Pianos & Keys', 'An upright piano with no samples in it, on Dussek', 'room'),
     # Grand M, fitted key by key (tools/sound-export.py wrote it from the sound as fitted; its room is its own)
     own('StageRig Grand 3', 'Pianos & Keys', 'A concert grand fitted key by key: every string with its own overtones and decay, a strike that '
-        'changes with touch, notes that sing on and a body that rings, with no samples in it; the same knobs as StageRig Grand, on Dussek'),
+        'changes with touch, notes that sing on and a body that rings under every hammer blow, with no samples in it; Light touch sets how hard '
+        'you have to play, then the same knobs as StageRig Grand, on Dussek'),
     own('Modelled Harpsichord', 'Pianos & Keys', 'A Flemish harpsichord, on Dussek', 'room'),
     own('Modelled Clavichord', 'Pianos & Keys', 'A clavichord of about 1740: quiet, and it answers to touch, on Dussek', 'room'),
     # Dussek's clavichord made into a clavinet (source-builds/dussek-instruments), and it through a hot preamp (tools/clav.py)

@@ -1,3 +1,16 @@
+StageRig Sounds 1.43  (2026-12-26)
+
+Changed
+- StageRig Grand 3 has more body. Every hammer blow now sets the piano's case and soundboard ringing under the note, for about two seconds, as on a real grand: the middle of the keyboard is fuller and the top keys have a real hammer in them instead of a thin tick.
+- StageRig Grand 3: the middle register is evened out (it was scooped around 500 to 1000 Hz against the low end).
+- StageRig Grand 3: a new first knob, Light touch. Turn it up and the piano gives its full, bright tone at an easier touch; turn it down for a heavier action. It starts a little lighter than before. It replaces Touch range.
+- Dussek, the modelled instruments' plugin, can ring an instrument's body after each strike. The other sounds play as before.
+- If you saved your own copy of StageRig Grand 3, it keeps its old knobs; add the sound again from Ready sound to get the new ones.
+
+Where to find it: + Add instrument > Ready sound > Pianos & Keys.
+Download size: about 85 MB for the Plugins pack.
+
+
 StageRig Sounds 1.42  (2026-12-26)
 
 New
