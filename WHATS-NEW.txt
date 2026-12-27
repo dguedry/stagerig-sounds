@@ -1,3 +1,17 @@
+StageRig Sounds 1.41  (2026-12-26)
+
+New
+- StageRig Rhodes: a tine electric piano modelled key by key, with no samples in it. Every tine has its own overtones and decay, it barks when you dig in, and the damper stops a note the way the real one does: at once, with a faint ring after it. It plays on the instrument's own 73 keys, E1 to E7, with the sustain pedal.
+- Nine sounds of it through effects: Suitcase (the wide tremolo), Bright Bell, Phaser, Chorus, Driven, Wah, Auto-Wah, Mellow and Dreamy.
+- All ten have the same knobs after their own: Bass, Treble, Bark, Tremolo speed, Tremolo depth, Tremolo on, Room and Room on. So tremolo and a room are one switch away on any of them.
+
+Changed
+- Dussek, the modelled instruments' plugin, has a damper that lands and then rests lightly, and a menu group for electric pianos. The sounds you already have play as before.
+
+Where to find them: + Add instrument > Ready sound > Pianos & Keys.
+Download size: about 85 MB for the Plugins pack.
+
+
 StageRig Sounds 1.40  (2026-12-26)
 
 New

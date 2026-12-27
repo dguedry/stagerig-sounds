@@ -274,6 +274,18 @@ SOUNDS = [
     own('StageRig Clavinet - Phaser', 'Pianos & Keys', 'The StageRig Clavinet through a phaser, slowly swirling: seventies soul and fusion'),
     own('StageRig Clavinet - Chorus', 'Pianos & Keys', 'The StageRig Clavinet spread wide by a chorus: the glossy pop and funk of the eighties'),
     own('StageRig Clavinet - Mellow', 'Pianos & Keys', 'The StageRig Clavinet with the top rolled off: round and woody, for ballads, reggae and quiet comping'),
+    # the StageRig Rhodes: a tine piano fitted key by key, and nine sounds of it through effects (tools/sound-export.py);
+    # every one has the same Bass, Treble, Bark, Tremolo and Room knobs after its own
+    own('StageRig Rhodes', 'Pianos & Keys', "A tine electric piano modelled key by key: every tine with its own overtones, bark under a hard touch, damper and key thump, dry and direct like the instrument's own output; tremolo and a room wait on switches, on Dussek"),
+    own('StageRig Rhodes - Suitcase', 'Pianos & Keys', 'The suitcase model through its own amplifier: deep bass, soft mids and the wide tremolo that moves from speaker to speaker'),
+    own('StageRig Rhodes - Bright Bell', 'Pianos & Keys', 'The glassy eighties electric piano: bass thinned, the bell of every tine lifted, spread by a chorus; ballads and pop'),
+    own('StageRig Rhodes - Phaser', 'Pianos & Keys', 'A Rhodes through a slow phaser: the sound of seventies soul, jazz-rock and quiet late-night ballads'),
+    own('StageRig Rhodes - Chorus', 'Pianos & Keys', 'A Rhodes widened by a chorus: warm and shimmering, for pop, neo-soul and smooth jazz'),
+    own('StageRig Rhodes - Driven', 'Pianos & Keys', 'A Rhodes pushed into a small valve amplifier: it growls and barks when you dig in; funk, fusion and rock'),
+    own('StageRig Rhodes - Wah', 'Pianos & Keys', 'A Rhodes through a wah pedal: give the Wah knob to an expression pedal for the electric jazz and funk of the early seventies'),
+    own('StageRig Rhodes - Auto-Wah', 'Pianos & Keys', 'A Rhodes through an envelope filter: the harder the key, the wider it opens; funk comping that talks'),
+    own('StageRig Rhodes - Mellow', 'Pianos & Keys', 'A Rhodes with the top rolled off: round, dark and close, for ballads and quiet comping'),
+    own('StageRig Rhodes - Dreamy', 'Pianos & Keys', 'A Rhodes drifting in a slow wide tremolo, a chorus and a long room: intros, film cues and anything that should float'),
     own('Modelled Concert Harp', 'Guitars', 'A concert harp, on Dussek', 'hall'),
     own('Modelled Celtic Harp', 'Guitars', 'A Celtic lever harp, on Dussek', 'hall'),
     own('Modelled Vibraphone', 'Mallets & Bells', 'A vibraphone with its motor running, on Dussek', 'room'),
