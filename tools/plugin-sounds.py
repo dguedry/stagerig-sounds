@@ -277,7 +277,7 @@ SOUNDS = [
     own('StageRig Clavinet - Mellow', 'Pianos & Keys', 'The StageRig Clavinet with the top rolled off: round and woody, for ballads, reggae and quiet comping'),
     # the StageRig Rhodes: a tine piano fitted key by key, and nine sounds of it through effects (tools/sound-export.py);
     # every one has the same Bass, Treble, Bark, Tremolo and Room knobs after its own
-    own('StageRig Rhodes', 'Pianos & Keys', "A tine electric piano modelled key by key: every tine with its own overtones, bark under a hard touch, damper and key thump, dry and direct like the instrument's own output; tremolo and a room wait on switches, on Dussek"),
+    own('StageRig Rhodes', 'Pianos & Keys', "A tine electric piano modelled key by key: every tine with its own overtones, bark under a hard touch, damper and key thump, with the damper's zing as a key comes up and the slow tremolo that drifts from side to side (Tremolo on switches it off); a room waits on its switch, on Dussek"),
     own('StageRig Rhodes - Suitcase', 'Pianos & Keys', 'The suitcase model through its own amplifier: deep bass, soft mids and the wide tremolo that moves from speaker to speaker'),
     own('StageRig Rhodes - Bright Bell', 'Pianos & Keys', 'The glassy eighties electric piano: bass thinned, the bell of every tine lifted, spread by a chorus; ballads and pop'),
     own('StageRig Rhodes - Phaser', 'Pianos & Keys', 'A Rhodes through a slow phaser: the sound of seventies soul, jazz-rock and quiet late-night ballads'),

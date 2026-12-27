@@ -1,3 +1,16 @@
+StageRig Sounds 1.44  (2026-12-27)
+
+Changed
+- StageRig Rhodes is no longer flat and centred. It now starts with the slow tremolo that drifts from side to side, as the instrument's own preamp does; before, it came from one spot with nothing moving. Tremolo on switches it off, Tremolo speed and Tremolo depth set it.
+- All ten StageRig Rhodes sounds have their bite back. A hard touch on the upper half of the keyboard now starts with the bright ring of the tine, which falls away in a fraction of a second; before, those notes began as dull as they ended.
+- All ten StageRig Rhodes sounds: letting a key go now has its sound. After a firm touch the damper meets the ringing tine with a short zing, and after a soft one it lands quietly. Until now the note simply stopped.
+- Dussek, the modelled instruments' plugin, lets that release sound fade the longer a key is held, as the note under the damper has. The other sounds play as before.
+- If you saved your own copy of StageRig Rhodes, it keeps the tremolo switched off; add the sound again from Ready sound, or switch Tremolo on.
+
+Where to find it: + Add instrument > Ready sound > Pianos & Keys.
+Download size: about 85 MB for the Plugins pack.
+
+
 StageRig Sounds 1.43  (2026-12-26)
 
 Changed

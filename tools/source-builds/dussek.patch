@@ -227,7 +227,7 @@ index 368d56b..59e9f01 100644
  }
  
 diff --git a/engine/src/engine.rs b/engine/src/engine.rs
-index 47fac0d..1e504ea 100644
+index 47fac0d..3c599bc 100644
 --- a/engine/src/engine.rs
 +++ b/engine/src/engine.rs
 @@ -106,9 +106,17 @@ const PHANTOM_REF: f64 = 0.55;
@@ -536,7 +536,16 @@ index 47fac0d..1e504ea 100644
                  // the key's knock (register 0's), when it plucks anything
                  if let (Some(k), Some((amp, q)), true) = (&self.inst.notes[i].knock, self.inst.knock, mask != 0) {
                      // the mallet's own (the instruments with several)
-@@ -1983,6 +2125,12 @@ impl Engine {
+@@ -1876,6 +2018,8 @@ impl Engine {
+                 // the thump: louder for a faster release, smaller for a key that was hardly down
+                 let held_s = self.now.saturating_sub(self.down_at[i]) as f64 * self.voices[0].dt();
+                 let rv_gain = release_velocity_gain(rv) * (RELEASE_HELD_MIN + (1.0 - RELEASE_HELD_MIN) * (held_s / RELEASE_HELD_FULL_S).min(1.0));
++                // ... and smaller as the note under the damper has died away
++                let rv_gain = rv_gain * self.inst.release_held_fade_s.map_or(1.0, |t| (-held_s / t).exp());
+                 if let Some(speed) = self.struck[i].take() {
+                     // a release noise per register its note-on excited (each jack falls)
+                     let plucked = self.plucked[i];
+@@ -1983,6 +2127,12 @@ impl Engine {
          let tube_gain = &self.tube_gain[..n];
          self.blk_v[r.clone()].fill(0.0);
          self.blk_h[r.clone()].fill(0.0);
@@ -549,7 +558,7 @@ index 47fac0d..1e504ea 100644
          let paper = if self.params.prep == Prep::Paper { self.params.paper as f64 } else { 0.0 };
          let (grooves, buzz) = (self.params.grooves as f64, (self.params.damper_buzz as f64).max(paper));
          // the instrument's own phantom partials plus the control's, in the bass
-@@ -1990,6 +2138,7 @@ impl Engine {
+@@ -1990,6 +2140,7 @@ impl Engine {
          // the buzz on the sympathetic control (no bar rings along by coupling)
          let membrane = self.inst.membrane.map_or(0.0, |m| m.level * if m.sympathetic { self.params.sympathetic as f64 } else { 1.0 });
          let ff_force = self.ff_force;
@@ -557,7 +566,7 @@ index 47fac0d..1e504ea 100644
          let zoned = self.rad.zoned() || self.fading.iter().any(|f| f.live() && f.zoned());
          let fill = self.fill;
          if zoned {
-@@ -2004,7 +2153,7 @@ impl Engine {
+@@ -2004,7 +2155,7 @@ impl Engine {
              if !voice.active {
                  continue;
              }
@@ -566,7 +575,7 @@ index 47fac0d..1e504ea 100644
              if voice.buzzing() || phantom > 0.0 || zoned || membrane > 0.0 {
                  // on its own: damper buzz, phantom partials and a membrane need this string's bridge force
                  let (av, ah, at, ot, ov, oh, ob) = (
-@@ -2044,6 +2193,18 @@ impl Engine {
+@@ -2044,6 +2195,18 @@ impl Engine {
                  if membrane > 0.0 {
                      voice.membrane(membrane * note.membrane_gain, ov, ob);
                  }
@@ -585,7 +594,7 @@ index 47fac0d..1e504ea 100644
                  for (j, b) in self.blk_v[r.clone()].iter_mut().enumerate() {
                      *b += ov[j] + ob[j];
                  }
-@@ -2056,6 +2217,11 @@ impl Engine {
+@@ -2056,6 +2219,11 @@ impl Engine {
                          rad.feed(key, ov, ob, oh, fill);
                      }
                  }
@@ -597,7 +606,7 @@ index 47fac0d..1e504ea 100644
              } else {
                  voice.render(note, &mut self.acc_v[..n], &mut self.acc_h[..n], &mut self.acc_t[..n], &mut self.blk_v[r.clone()], &mut self.blk_h[r.clone()]);
                  voice.grooves(grooves, &mut self.blk_v[r.clone()]);
-@@ -2063,6 +2229,17 @@ impl Engine {
+@@ -2063,6 +2231,17 @@ impl Engine {
          }
          kernel::lane_sums(&self.acc_v[..n], &mut self.blk_v[r.clone()]);
          kernel::lane_sums(&self.acc_h[..n], &mut self.blk_h[r.clone()]);
@@ -615,7 +624,7 @@ index 47fac0d..1e504ea 100644
          if self.has_tube {
              let bt = &mut self.blk_t[..n];
              bt.fill(0.0);
-@@ -2111,6 +2288,7 @@ impl Engine {
+@@ -2111,6 +2290,7 @@ impl Engine {
  
          // one-shots, mixed after radiation
          let (knock, release, pdown, pup) = (&self.knock, &self.release, &self.thumps_down, &self.thumps_up);
@@ -623,7 +632,7 @@ index 47fac0d..1e504ea 100644
          let out = &mut self.blk_out;
          let p = self.params;
          let action = 10f32.powf(ACTION_WEAR_DB as f32 * p.action_wear / 20.0);
-@@ -2118,6 +2296,7 @@ impl Engine {
+@@ -2118,6 +2298,7 @@ impl Engine {
          self.overlays.retain_mut(|o| {
              let (buf, level) = match o.kind {
                  OneShot::Knock => (knock[o.note].as_deref().unwrap_or(&[]), p.knock),
@@ -846,7 +855,7 @@ index 5180912..d2149bf 100644
          // SAFETY: valid structs
          unsafe { pe_felt_apply(&k, &f, &mut out) };
 diff --git a/engine/src/instrument.rs b/engine/src/instrument.rs
-index b561ab3..95b11e0 100644
+index b561ab3..1eba8d9 100644
 --- a/engine/src/instrument.rs
 +++ b/engine/src/instrument.rs
 @@ -77,6 +77,13 @@ impl Data {
@@ -962,7 +971,18 @@ index b561ab3..95b11e0 100644
  }
  
  #[derive(Clone, Deserialize)]
-@@ -588,6 +666,23 @@ struct RawInstrument {
+@@ -447,6 +525,10 @@ struct RawReleaseParams {
+     bands_hz: Vec<f64>,
+     length_s: f64,
+     rise_s: f64,
++    /// the release noise falls with how long the key was held, as the note under the damper has:
++    /// seconds to 1/e (absent: it does not fall)
++    #[serde(default)]
++    held_fade_s: Option<f64>,
+ }
+ 
+ #[derive(Clone, Deserialize)]
+@@ -588,6 +670,23 @@ struct RawInstrument {
      /// own sound, the control adds wear on top
      #[serde(default)]
      phantom: f64,
@@ -986,7 +1006,7 @@ index b561ab3..95b11e0 100644
      /// the lowest and highest recorded key (the plugin's strip; `info`)
      #[serde(default)]
      recorded: Option<[u8; 2]>,
-@@ -652,12 +747,29 @@ pub struct Note {
+@@ -652,12 +751,29 @@ pub struct Note {
      pub membrane_gain: f64,
      /// this key's hammer impact re the instrument's `impact` (linear; the export's impact_db)
      pub impact_gain: f64,
@@ -1016,7 +1036,7 @@ index b561ab3..95b11e0 100644
  }
  
  impl std::ops::Deref for Note {
-@@ -742,6 +854,25 @@ pub struct Instrument {
+@@ -742,6 +858,27 @@ pub struct Instrument {
      pub output_gain_db: f64,
      /// the phantom partials' level (the Wear control's units), added to the control's
      pub phantom: f64,
@@ -1037,12 +1057,14 @@ index b561ab3..95b11e0 100644
 +    /// the body's ring after each strike: its sound at the reference rate (channel-major) and its
 +    /// growth with the hammer's speed; each key's share is `Note::ring_gain`
 +    pub ring: Option<(std::sync::Arc<[f32]>, f64)>,
++    /// the release noise's fall with the time a key was held (s to 1/e; none: it does not fall)
++    pub release_held_fade_s: Option<f64>,
 +    /// their level along the keys, (key, dB) points (empty: the same on every key)
 +    pub phantom_db: Vec<[f64; 2]>,
      pub velocity_midi: [f64; 3],
      pub velocity_speed: [f64; 3],
      /// a hammer piano's level over its hammer speed per key, as the engine plays it
-@@ -821,6 +952,9 @@ fn radiation(d: &Data, r: &RawRadiation) -> Result<Radiation, Error> {
+@@ -821,6 +958,9 @@ fn radiation(d: &Data, r: &RawRadiation) -> Result<Radiation, Error> {
      Ok(Radiation { channels: r.channels, ir: all.chunks_exact(r.len).map(<[f32]>::to_vec).collect() })
  }
  
@@ -1052,7 +1074,7 @@ index b561ab3..95b11e0 100644
  /// The keys whose ff level sets a morph's level (`Instrument::ff_level`, instrument.json's `level`).
  pub const LEVEL_KEYS: [u8; 3] = [48, 60, 72];
  
-@@ -1237,6 +1371,8 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+@@ -1237,6 +1377,8 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
                  bar: p.bar,
                  order: p.order,
                  tangent: p.tangent,
@@ -1061,7 +1083,7 @@ index b561ab3..95b11e0 100644
              }),
              (None, None) => return Err(err(format!("note {}: no excitation", n.note))),
          };
-@@ -1278,6 +1414,9 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+@@ -1278,6 +1420,9 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
                  horiz_detune_cents: st.horiz_detune_cents,
                  f_max: st.f_max,
                  scatter_cents: st.scatter_cents,
@@ -1071,7 +1093,7 @@ index b561ab3..95b11e0 100644
                  modes: st.modes.as_ref().map(|m| BarModes {
                      ratio: m.ratio.clone(),
                      sigma: m.sigma.clone(),
-@@ -1311,6 +1450,11 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+@@ -1311,6 +1456,11 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
              membrane_gain: n.membrane_gain.filter(|g| g.is_finite() && *g >= 0.0).unwrap_or(1.0),
              impact_gain: if n.impact_db.is_finite() { 10f64.powf(n.impact_db.clamp(-60.0, 24.0) / 20.0) } else { 1.0 },
              level_db: n.level_db.iter().map(|t| t.map(|v| if v.is_finite() { v.clamp(-48.0, 48.0) } else { 0.0 })).collect(),
@@ -1083,7 +1105,7 @@ index b561ab3..95b11e0 100644
              spec,
              phys: Physics::default(),
              // noise bursts: synthesized below, in parallel
-@@ -1384,7 +1528,13 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+@@ -1384,7 +1534,13 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
              scope.spawn(move || {
                  for (n, (_, rn)) in chunk.iter_mut().zip(raws) {
                      if let (Some(k), Some(kp)) = (n.knock.as_mut(), kp) {
@@ -1098,7 +1120,7 @@ index b561ab3..95b11e0 100644
                      }
                      let r = &rn.release;
                      // a seed per register (register 0: as before)
-@@ -1461,6 +1611,16 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+@@ -1461,6 +1617,17 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
          reference_sr: raw.reference_sr,
          output_gain_db: raw.output_gain_db,
          phantom: raw.phantom,
@@ -1110,12 +1132,13 @@ index b561ab3..95b11e0 100644
 +            rows
 +        },
 +        damper_settle: raw.damper_settle.filter(|s| s.iter().all(|x| x.is_finite()) && s[0] > 0.0 && s[1] >= 0.0).map(|s| [s[0].min(1.0), s[1].min(5.0), s[2].clamp(0.0, 1.0)]),
++        release_held_fade_s: raw.release.held_fade_s.filter(|v| v.is_finite() && *v > 0.0),
 +        ring: raw.strike_ring.as_ref().filter(|r| r.q.is_finite() && !r.parts.is_empty() && r.parts.len() <= 256).map(|r| (strike_ring(r, raw.reference_sr).into(), r.q.clamp(0.0, 6.0))),
 +        phantom_db: raw.phantom_db.clone(),
          velocity_midi: raw.velocity.midi,
          velocity_speed: raw.velocity.speed,
          dynamics: Dynamics::default(),
-@@ -1909,6 +2069,7 @@ fn strings_print(notes: &[Note], sr: f64) -> u64 {
+@@ -1909,6 +2076,7 @@ fn strings_print(notes: &[Note], sr: f64) -> u64 {
              core_depth,
              hammer_mass,
              horiz_gain,
@@ -1123,7 +1146,7 @@ index b561ab3..95b11e0 100644
              vert,
              horiz,
              damper_sigma,
-@@ -1923,7 +2084,7 @@ fn strings_print(notes: &[Note], sr: f64) -> u64 {
+@@ -1923,7 +2091,7 @@ fn strings_print(notes: &[Note], sr: f64) -> u64 {
          h.write_usize(*s);
          h.write_usize(*k);
          let crate::physics::Sympathetic { f: sym_f, sigma: sym_sigma, kappa: sym_kappa, damper_sigma: sym_damper, buff_sigma: sym_buff } = sym;
