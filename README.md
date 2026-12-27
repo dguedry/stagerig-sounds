@@ -215,6 +215,9 @@ and checksum) and adds its line to `SHA256SUMS`. Then `packaging/build.sh <versi
 for the rpm and Arch ones). Upload it to the release `v<version>` (the zips only as said above);
 StageRig's next package-repository build picks up the packages.
 
+`WHATS-NEW.txt` says what each release added and changed, newest first, in plain text: StageRig's download
+window shows it. A release adds its section on top and uploads the file with the rest.
+
 ## Who made them
 
 These are the work of the people below. StageRig Sounds chose the

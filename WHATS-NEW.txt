@@ -1,0 +1,62 @@
+StageRig Sounds 1.40  (2026-12-26)
+
+New
+- StageRig Grand 3: a concert grand fitted key by key, with no samples in it. Every string has its own overtones and decay, the strike changes with touch, notes sing on and the body rings. It now leads Pianos & Keys; the earlier StageRig pianos stay.
+- StageRig Clavinet: a clavinet modelled key by key: each string's overtones, its answer to touch, the key's thump and its release. It plays on a clavinet's own sixty keys, F1 to E6. Knobs for bite, honk, bass, brightness and a wah.
+- Seven sounds of it through effects: Superstition, Wah, Auto-Wah, Overdrive, Phaser, Chorus and Mellow.
+- 808 Drums and Gritty 808 Drums: two drum machine kits on the General MIDI drum keys (Drums pack).
+
+Changed
+- Dussek, the modelled instruments' plugin, has a new engine underneath: each overtone of a key can have its own decay, answer to touch and phase, and each key its own thump. The sounds you already have play as before.
+- Updating from StageRig no longer downloads a whole pack again when it is already installed for everyone on the computer: it is copied from there and only the changes are fetched.
+
+Where to find them: + Add instrument > Ready sound > Pianos & Keys, and Drums & Percussion.
+Download size: about 85 MB for the Plugins pack, under 1 MB for Drums.
+
+
+StageRig Sounds 1.39  (2026-12-26)
+
+- Eight more kits in the Sound Effects pack, which now has fourteen kits and about 460 sounds.
+- Crowds: a stadium, a roaring crowd, a goal, arena and concert cheering, an encore, a standing ovation, booing, gasps, laughter and a hall before the show. Each one keeps going for as long as you hold its key.
+- Also new: Vehicles, Animals and Outdoors, Explosions and Battle, Announcer ("three, two, one, fight", "you win", "game over"), Horror, Jingles, and Footsteps and Games (cards, chips, dice, doors).
+- Fixed: Clock ticking in the Everyday kit was silent for its first second.
+- To play them: + Add instrument > Ready sound > Other. Keys.txt in the pack says what is on each key.
+- The pack is a new 87 MB download, also for those who have the first version. StageRig offers it under Options > Free sounds; from a terminal, install.sh sound-effects gets just this pack.
+- The crowds are CC0 recordings from Freesound, and the rest come from free-sfx-library: free to use anywhere, with nobody to credit. Sources.txt in the pack names who made each one.
+
+
+StageRig Sounds 1.38  (2026-12-26)
+
+- New pack: Sound Effects. About 200 sound effects in six kits, one sound on each key from C2 up: Stage and Show (applause, fanfares, drum rolls), Weather and Ambience (thunder, rain, wind, fire), Comedy and Cartoon, Impacts and Whooshes, Sci-Fi and Arcade, and Everyday (doorbells, phones, clocks, animals).
+- A sound plays while you hold its key and stops when you let go. Rain, wind and the other ambiences keep going round for as long as the key is down.
+- To play them: + Add instrument > Ready sound > Other. Keys.txt in the pack says what is on each key.
+- The pack is a 55 MB download. StageRig offers it under Options > Free sounds; from a terminal, install.sh sound-effects gets just this pack.
+- The recordings come from free-sfx-library and are CC0, public domain or Unlicense: free to use anywhere, with nobody to credit.
+- New: Fly Like an Eagle Organ. A warm Hammond with a little grit on a slow Leslie, and a tape echo. The sustain pedal switches the Leslie between slow and fast, and an expression pedal swells it. It is under Ready sound > Organs, and comes in an update to the Plugins pack.
+
+
+StageRig Sounds 1.37  (2026-12-25)
+
+- New: Modelled Clavinet. A clavinet that answers to your touch: warm when you play softly, biting when you dig in. It has knobs for bite, honk, bass and brightness, plus a wah. It has no samples in it, so it loads in about a second.
+- Superstition Clav is rebuilt on the new clavinet. The old one played soft and hard notes at almost the same volume. Now hard notes are much louder than soft ones, with the same funky bite.
+- If Superstition Clav is already in your setup, it keeps its old sound. Add it again to get the new one.
+- To play them: + Add instrument > Ready sound > Pianos & Keys.
+- This comes in an update to the Plugins pack.
+
+
+StageRig Sounds 1.36  (2026-12-25)
+
+- New piano: StageRig Grand 2. Every one of its 88 keys is matched to its neighbours, so the hammer and the tone stay the same from bottom to top. It is full in the bass, and the top octaves have a clear hammer and an even fade. It has no samples in it, so it loads in about a second, and it has the same knobs as StageRig Grand.
+- StageRig Piano and StageRig Grand haven't changed, so pianos already in your setups sound as they did.
+- To play it: + Add instrument > Ready sound > Pianos & Keys > StageRig Grand 2.
+- This comes in an update to the Plugins pack.
+
+
+StageRig Sounds 1.35  (2026-12-24)
+
+- StageRig Piano and StageRig Grand are now one even piano from bottom to top. Brightness, loudness and touch run smoothly over all 88 keys. Before, the low end was thin, the octave below middle C was dull and slow to respond, and the hammer was only clear at the top.
+- All 88 keys are tuned again, and notes no longer waver as they ring.
+- Low notes ring and fade the way a grand's do.
+- Two new knobs, Warmth and Width. StageRig Piano is now the warmer of the two, with softer hammers; StageRig Grand is brighter.
+- To get the new knob settings, add the sound again. A piano already in your setup keeps its own knob settings but plays on the new instrument, so it will sound different.
+- This comes in an update to the Plugins pack.
