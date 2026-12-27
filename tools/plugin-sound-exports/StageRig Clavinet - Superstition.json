@@ -75,6 +75,20 @@
    ]
   },
   {
+   "name": "Bass",
+   "value": 0.5,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 0,
+     "paramId": "",
+     "paramName": "Level L",
+     "min": 0.00325,
+     "max": 0.02755
+    }
+   ]
+  },
+  {
    "name": "Brightness",
    "value": 0.931,
    "slot": -1,
@@ -85,6 +99,20 @@
      "paramName": "LP Freq",
      "min": 0.07454,
      "max": 0.7999
+    }
+   ]
+  },
+  {
+   "name": "Overtones",
+   "value": 0.25,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": -1000,
+     "paramId": "",
+     "paramName": "Hammer hardness",
+     "min": 0.375,
+     "max": 0.875
     }
    ]
   },

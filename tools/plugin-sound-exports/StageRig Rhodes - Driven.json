@@ -134,6 +134,20 @@
    ]
   },
   {
+   "name": "Overtones",
+   "value": 0.25,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": -1000,
+     "paramId": "",
+     "paramName": "Hammer hardness",
+     "min": 0.375,
+     "max": 0.875
+    }
+   ]
+  },
+  {
    "name": "Tremolo speed",
    "value": 0.4211,
    "slot": -1,

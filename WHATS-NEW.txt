@@ -1,3 +1,17 @@
+StageRig Sounds 1.42  (2026-12-26)
+
+New
+- Overtones, a knob on every StageRig Clavinet and StageRig Rhodes sound. It strengthens the upper overtones of each string or tine where they are made, so the sound gets brighter and richer in a way an equaliser cannot: there is far more to turn up than Brightness or Treble had. It starts where the sound was; all the way up is very bright.
+- All eight StageRig Clavinet sounds now have the same knobs after their own: Bite, Honk, Bass, Brightness, Overtones, Wah, Wah on, Room and Room on.
+
+Changed
+- StageRig Grand 3, Grand 2, Grand and Piano: Brightness and Brilliance go much further up (harder hammers, and up to 9 dB more top). Both start where they were, so the pianos sound the same until you turn them.
+- If you saved your own copy of one of these sounds, it keeps its old knobs; add the sound again from Ready sound to get the new ones.
+
+Where to find them: + Add instrument > Ready sound > Pianos & Keys.
+Download size: about 85 MB for the Plugins pack.
+
+
 StageRig Sounds 1.41  (2026-12-26)
 
 New

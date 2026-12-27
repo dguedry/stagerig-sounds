@@ -30,6 +30,11 @@
    "bypassed": false
   },
   {
+   "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Calf Filter\" format=\"LV2\" category=\"Filter Plugin\" manufacturer=\"Calf Studio Gear\" version=\"\" file=\"http://calf.sourceforge.net/plugins/Filter\" uniqueId=\"5f56479f\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"2\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"5f56479f\"/>",
+   "state": "511.7fFczAmNu7xXgwlYtL2a0I2XkY1axcVYt3VYz8BbrU2Yo41buXTZrQWYx8xbgYWYjMEcgQWY9nPBgABbyUFc5.kbkMWYzAxNJj.a1IiNgAGbrkVYyQ0afvCZzQGb57xKiEFal4xbuUmbiUlYuI2Yk4hakQ2KvwVcmklay8hQowFckImOfriBIvlcxnCbuIGcfrkBIj.a1IiNykWah8FafHhX4AWXyMmHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHhYxUVbh.xNJjPBvMWYzoicgwVckABN2biKzjiMzLCN2LSNxDiLxnPBcABKfrkBIj.a1IiNykWah8FafHRZtUlbzkVXh.xNJjPBvMWYzoicgwVckAhLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvVY1UFaeklah.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHrUlckw1WuUGch.xNJjPBvMWYzoicgwVckAxLtjCNw.yMwbCL0TyLzjyMxHiBIzEHr.xVJjPBrYmL5LWdsI1arAhHs8FYkIBH6nPBI.2bkQmN1EFa0UFH23BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhHWYyIBH6nPBI.2bkQmN1EFa0UFHz3BLJjPWf3hBJ.",
+   "bypassed": true
+  },
+  {
    "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Dragonfly Room Reverb\" format=\"LV2\" category=\"Reverb Plugin\" manufacturer=\"Michael Willis\" version=\"\" file=\"urn:dragonfly:room\" uniqueId=\"75fdafbe\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"2\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"75fdafbe\"/>",
    "state": "",
    "bypassed": true
@@ -79,20 +84,6 @@
    ]
   },
   {
-   "name": "Bite",
-   "value": 0.1667,
-   "slot": -1,
-   "targets": [
-    {
-     "effect": 2,
-     "paramId": "",
-     "paramName": "Input Gain",
-     "min": 0.01538,
-     "max": 0.24746
-    }
-   ]
-  },
-  {
    "name": "Filter on",
    "value": 1.0,
    "slot": -1,
@@ -108,19 +99,118 @@
    "switch": true
   },
   {
+   "name": "Bite",
+   "value": 0.1667,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 2,
+     "paramId": "",
+     "paramName": "Input Gain",
+     "min": 0.01538,
+     "max": 0.24746
+    }
+   ]
+  },
+  {
+   "name": "Honk",
+   "value": 0.5,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 0,
+     "paramId": "",
+     "paramName": "Level 1",
+     "min": 0.0053,
+     "max": 0.0438
+    }
+   ]
+  },
+  {
+   "name": "Bass",
+   "value": 0.5,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 0,
+     "paramId": "",
+     "paramName": "Level L",
+     "min": 0.0053,
+     "max": 0.0438
+    }
+   ]
+  },
+  {
+   "name": "Brightness",
+   "value": 1.0,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 0,
+     "paramId": "",
+     "paramName": "LP Freq",
+     "min": 0.07454,
+     "max": 0.7999
+    }
+   ]
+  },
+  {
+   "name": "Overtones",
+   "value": 0.25,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": -1000,
+     "paramId": "",
+     "paramName": "Hammer hardness",
+     "min": 0.375,
+     "max": 0.875
+    }
+   ]
+  },
+  {
+   "name": "Wah",
+   "value": 0.5,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 3,
+     "paramId": "",
+     "paramName": "Frequency",
+     "min": 0.01701,
+     "max": 0.10955
+    }
+   ]
+  },
+  {
+   "name": "Wah on",
+   "value": 0.0,
+   "slot": -1,
+   "targets": [
+    {
+     "effect": 3,
+     "paramId": "#on",
+     "paramName": "on / off",
+     "min": 0.0,
+     "max": 1.0
+    }
+   ],
+   "switch": true
+  },
+  {
    "name": "Room",
    "value": 0.25,
    "slot": -1,
    "targets": [
     {
-     "effect": 3,
+     "effect": 4,
      "paramId": "sym:late_level",
      "paramName": "Late Level",
      "min": 0.0,
      "max": 0.5
     },
     {
-     "effect": 3,
+     "effect": 4,
      "paramId": "sym:early_level",
      "paramName": "Early Level",
      "min": 0.0,
@@ -134,7 +224,7 @@
    "slot": -1,
    "targets": [
     {
-     "effect": 3,
+     "effect": 4,
      "paramId": "#on",
      "paramName": "on / off",
      "min": 0.0,

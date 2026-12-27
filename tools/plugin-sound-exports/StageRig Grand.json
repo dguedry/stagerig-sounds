@@ -16,7 +16,7 @@
  "panel": [
   {
    "name": "Brightness",
-   "value": 0.5,
+   "value": 0.2857,
    "slot": -1,
    "targets": [
     {
@@ -24,7 +24,7 @@
      "paramId": "",
      "paramName": "Hammer hardness",
      "min": 0.375,
-     "max": 0.625
+     "max": 0.8125
     }
    ]
   },
@@ -184,7 +184,7 @@
   },
   {
    "name": "Brilliance",
-   "value": 0.4533,
+   "value": 0.1386,
    "slot": -1,
    "targets": [
     {
@@ -192,7 +192,7 @@
      "paramId": "sym:hs_level",
      "paramName": "Level H",
      "min": 0.002874,
-     "max": 0.015385
+     "max": 0.0438
     }
    ]
   },
