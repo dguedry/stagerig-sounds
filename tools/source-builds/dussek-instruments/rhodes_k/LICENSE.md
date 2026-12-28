@@ -24,5 +24,5 @@ The StageRig Clavinet is that Clavinet set again key by key: every string's over
 (https://github.com/dguedry/stagerig-sounds), under the same license.
 
 
-The StageRig Rhodes is a tine electric piano set on that instrument's frame: every key a tine with its own overtones and the fainter in-between ones, each with its level, decay, answer to touch and phase, the key's thump, and a damper that stops the tine at once and then rests on it lightly, by measuring what it plays against a sampled tine piano (none of whose audio is contained here), by StageRig Sounds
+The StageRig Rhodes is a tine electric piano set on that instrument's frame: every key a tine with its own overtones and the fainter ones between them, each with its level at every touch from soft to hard, its decay and phase, the hammer's thud, the damper and the thud of the key coming up, by measuring what it plays against a sampled tine piano (none of whose audio is contained here), by StageRig Sounds
 (https://github.com/dguedry/stagerig-sounds), under the same license.

@@ -1,3 +1,18 @@
+StageRig Sounds 1.45  (2026-12-27)
+
+Changed
+- StageRig Rhodes now sounds like a Mark I. The earlier versions were matched to the wrong electric piano, which is why they sounded thin and bright, closer to a clavinet. This one is fitted key by key to recordings of a Mark I stage piano: round and warm when you play softly, with the bark coming in as you dig in, and notes that ring as long as they should.
+- All ten StageRig Rhodes sounds use the new instrument, and their levels are matched again.
+- StageRig Rhodes starts with its tremolo off, dry and direct. Tremolo on brings it back, and Suitcase has it on from the start.
+- Dussek, the modelled instruments' plugin, can follow a key's tone at many strengths of touch. The other sounds play as before.
+- A StageRig Rhodes already in your setup plays the new instrument but keeps its old settings and level; add the sound again from Ready sound to get the new ones.
+
+Known limits: Overtones does very little above about C5 on these sounds.
+
+Where to find it: + Add instrument > Ready sound > Pianos & Keys.
+Download size: about 85 MB for the Plugins pack.
+
+
 StageRig Sounds 1.44  (2026-12-27)
 
 Changed

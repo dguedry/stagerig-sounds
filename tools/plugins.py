@@ -156,7 +156,7 @@ PLUGINS = [
               # fitted key by key: both need the engine as dussek.patch makes it (each partial's own decay, touch and phase)
               ('dussek-instruments/grand_m', 'vst3/dussek.vst3/Contents/Resources/instruments/grand_m'),
               ('dussek-instruments/clavinet_k', 'vst3/dussek.vst3/Contents/Resources/instruments/clavinet_k'),
-              # the StageRig Rhodes, a tine piano fitted key by key as a bar instrument; needs the patch's settling damper
+              # the StageRig Rhodes, a tine piano fitted key by key as a bar instrument; needs the patch's touch curves (touch_points)
               ('dussek-instruments/rhodes_k', 'vst3/dussek.vst3/Contents/Resources/instruments/rhodes_k')],
          repo='ccoors/dussek', ref='v0.5.1',
          credit=['Each instrument was measured from freely licensed recordings of a real one; who made',

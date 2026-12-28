@@ -855,7 +855,7 @@ index 5180912..d2149bf 100644
          // SAFETY: valid structs
          unsafe { pe_felt_apply(&k, &f, &mut out) };
 diff --git a/engine/src/instrument.rs b/engine/src/instrument.rs
-index b561ab3..1eba8d9 100644
+index b561ab3..ce19a29 100644
 --- a/engine/src/instrument.rs
 +++ b/engine/src/instrument.rs
 @@ -77,6 +77,13 @@ impl Data {
@@ -952,7 +952,7 @@ index b561ab3..1eba8d9 100644
  }
  
  fn one() -> f64 {
-@@ -329,6 +395,18 @@ struct RawNote {
+@@ -329,6 +395,21 @@ struct RawNote {
      /// (the project's `level_corrections`)
      #[serde(default)]
      level_db: Vec<[f64; 3]>,
@@ -962,6 +962,9 @@ index b561ab3..1eba8d9 100644
 +    /// a plucked string's partials by touch (`Note::touch_db`): per partial, dB at pp and at mf re ff
 +    #[serde(default)]
 +    touch_db: Vec<[f64; 2]>,
++    /// the same at any number of touches (`Note::touch_points`): per partial, dB at each `velocity.touch_speed`
++    #[serde(default)]
++    touch_points: Vec<Vec<f64>>,
 +    /// a plucked string's partials' starting phases (`Note::phase`)
 +    #[serde(default)]
 +    phase: Vec<f64>,
@@ -971,7 +974,17 @@ index b561ab3..1eba8d9 100644
  }
  
  #[derive(Clone, Deserialize)]
-@@ -447,6 +525,10 @@ struct RawReleaseParams {
+@@ -388,6 +469,9 @@ struct RawRegister {
+ struct RawVelocity {
+     midi: [f64; 3],
+     speed: [f64; 3],
++    /// the speeds the notes' `touch_points` are read at, rising (absent: none)
++    #[serde(default)]
++    touch_speed: Vec<f64>,
+ }
+ 
+ #[derive(Clone, Deserialize)]
+@@ -447,6 +531,10 @@ struct RawReleaseParams {
      bands_hz: Vec<f64>,
      length_s: f64,
      rise_s: f64,
@@ -982,7 +995,7 @@ index b561ab3..1eba8d9 100644
  }
  
  #[derive(Clone, Deserialize)]
-@@ -588,6 +670,23 @@ struct RawInstrument {
+@@ -588,6 +676,23 @@ struct RawInstrument {
      /// own sound, the control adds wear on top
      #[serde(default)]
      phantom: f64,
@@ -1006,7 +1019,7 @@ index b561ab3..1eba8d9 100644
      /// the lowest and highest recorded key (the plugin's strip; `info`)
      #[serde(default)]
      recorded: Option<[u8; 2]>,
-@@ -652,12 +751,29 @@ pub struct Note {
+@@ -652,12 +757,36 @@ pub struct Note {
      pub membrane_gain: f64,
      /// this key's hammer impact re the instrument's `impact` (linear; the export's impact_db)
      pub impact_gain: f64,
@@ -1025,6 +1038,13 @@ index b561ab3..1eba8d9 100644
 +    pub touch_db: Vec<[f64; 2]>,
 +    /// log2 of the anchor speeds `touch_db` is read at
 +    pub touch_ln: [f64; 3],
++    /// a plucked string's or bar's partials by touch at any number of speeds, in place of `touch_db`: per partial
++    /// (from the first; past its end: none), dB at each of `touch_at`, linear in log2 speed between and held
++    /// beyond. A tine in front of its pickup makes overtones that each rise on a curve of their own, some of
++    /// them dipping on the way, which two offsets cannot follow. Empty: `touch_db`.
++    pub touch_points: Vec<Vec<f64>>,
++    /// log2 of the speeds `touch_points` is read at, rising (`velocity.touch_speed`)
++    pub touch_at: std::sync::Arc<[f64]>,
 +    /// a plucked string's partials' starting phases (rad, from the first; past its end: the pluck's own):
 +    /// partial k sounds a·cos(ωt + phase). What a pickup hears of a string is a train of pulses whose
 +    /// shape lies in how the partials line up, and with it how spiky the wave is (which an amplifier
@@ -1036,7 +1056,7 @@ index b561ab3..1eba8d9 100644
  }
  
  impl std::ops::Deref for Note {
-@@ -742,6 +858,27 @@ pub struct Instrument {
+@@ -742,6 +871,27 @@ pub struct Instrument {
      pub output_gain_db: f64,
      /// the phantom partials' level (the Wear control's units), added to the control's
      pub phantom: f64,
@@ -1064,7 +1084,7 @@ index b561ab3..1eba8d9 100644
      pub velocity_midi: [f64; 3],
      pub velocity_speed: [f64; 3],
      /// a hammer piano's level over its hammer speed per key, as the engine plays it
-@@ -821,6 +958,9 @@ fn radiation(d: &Data, r: &RawRadiation) -> Result<Radiation, Error> {
+@@ -821,6 +971,9 @@ fn radiation(d: &Data, r: &RawRadiation) -> Result<Radiation, Error> {
      Ok(Radiation { channels: r.channels, ir: all.chunks_exact(r.len).map(<[f32]>::to_vec).collect() })
  }
  
@@ -1074,7 +1094,20 @@ index b561ab3..1eba8d9 100644
  /// The keys whose ff level sets a morph's level (`Instrument::ff_level`, instrument.json's `level`).
  pub const LEVEL_KEYS: [u8; 3] = [48, 60, 72];
  
-@@ -1237,6 +1377,8 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+@@ -1215,6 +1368,12 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+     let raw_notes: Vec<(u8, &RawNote)> =
+         regs.iter().enumerate().flat_map(|(r, (_, ns, _))| ns.iter().map(move |n| (r as u8, n))).collect();
+     let mut notes = Vec::with_capacity(raw_notes.len());
++    // the speeds of the notes' own touch curves (`Note::touch_points`): rising, or none
++    let touch_at: std::sync::Arc<[f64]> = if raw.velocity.touch_speed.iter().all(|v| v.is_finite() && *v > 0.0) && raw.velocity.touch_speed.windows(2).all(|w| w[1] > w[0]) {
++        raw.velocity.touch_speed.iter().map(|v| v.log2()).collect()
++    } else {
++        return Err(err("velocity.touch_speed: speeds above 0, rising"));
++    };
+     for &(register, n) in &raw_notes {
+         let st = &n.string;
+         let hammer = |h: &RawHammer| HammerSpec {
+@@ -1237,6 +1396,8 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
                  bar: p.bar,
                  order: p.order,
                  tangent: p.tangent,
@@ -1083,7 +1116,7 @@ index b561ab3..1eba8d9 100644
              }),
              (None, None) => return Err(err(format!("note {}: no excitation", n.note))),
          };
-@@ -1278,6 +1420,9 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+@@ -1278,6 +1439,9 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
                  horiz_detune_cents: st.horiz_detune_cents,
                  f_max: st.f_max,
                  scatter_cents: st.scatter_cents,
@@ -1093,19 +1126,28 @@ index b561ab3..1eba8d9 100644
                  modes: st.modes.as_ref().map(|m| BarModes {
                      ratio: m.ratio.clone(),
                      sigma: m.sigma.clone(),
-@@ -1311,6 +1456,11 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+@@ -1311,6 +1475,20 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
              membrane_gain: n.membrane_gain.filter(|g| g.is_finite() && *g >= 0.0).unwrap_or(1.0),
              impact_gain: if n.impact_db.is_finite() { 10f64.powf(n.impact_db.clamp(-60.0, 24.0) / 20.0) } else { 1.0 },
              level_db: n.level_db.iter().map(|t| t.map(|v| if v.is_finite() { v.clamp(-48.0, 48.0) } else { 0.0 })).collect(),
 +            ring_gain: if n.ring_db.is_finite() { 10f64.powf(n.ring_db.clamp(-60.0, 30.0) / 20.0) } else { 1.0 },
 +            touch_db: n.touch_db.iter().map(|t| t.map(|v| if v.is_finite() { v.clamp(-60.0, 30.0) } else { 0.0 })).collect(),
 +            touch_ln: raw.velocity.speed.map(|v| v.max(1e-6).log2()),
++            touch_points: if touch_at.is_empty() {
++                Vec::new()
++            } else {
++                n.touch_points
++                    .iter()
++                    .map(|t| (0..touch_at.len()).map(|i| t.get(i).filter(|v| v.is_finite()).map_or(-120.0, |v| v.clamp(-120.0, 60.0))).collect())
++                    .collect()
++            },
++            touch_at: touch_at.clone(),
 +            phase: n.phase.iter().map(|v| if v.is_finite() { *v } else { 0.0 }).collect(),
 +            tilt_power: n.tilt_power.iter().map(|v| if v.is_finite() && *v > 0.0 { *v } else { 0.0 }).collect(),
              spec,
              phys: Physics::default(),
              // noise bursts: synthesized below, in parallel
-@@ -1384,7 +1534,13 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+@@ -1384,7 +1562,13 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
              scope.spawn(move || {
                  for (n, (_, rn)) in chunk.iter_mut().zip(raws) {
                      if let (Some(k), Some(kp)) = (n.knock.as_mut(), kp) {
@@ -1120,7 +1162,7 @@ index b561ab3..1eba8d9 100644
                      }
                      let r = &rn.release;
                      // a seed per register (register 0: as before)
-@@ -1461,6 +1617,17 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
+@@ -1461,6 +1645,17 @@ fn build(dec: Decoded) -> Result<Instrument, Error> {
          reference_sr: raw.reference_sr,
          output_gain_db: raw.output_gain_db,
          phantom: raw.phantom,
@@ -1138,7 +1180,7 @@ index b561ab3..1eba8d9 100644
          velocity_midi: raw.velocity.midi,
          velocity_speed: raw.velocity.speed,
          dynamics: Dynamics::default(),
-@@ -1909,6 +2076,7 @@ fn strings_print(notes: &[Note], sr: f64) -> u64 {
+@@ -1909,6 +2104,7 @@ fn strings_print(notes: &[Note], sr: f64) -> u64 {
              core_depth,
              hammer_mass,
              horiz_gain,
@@ -1146,7 +1188,7 @@ index b561ab3..1eba8d9 100644
              vert,
              horiz,
              damper_sigma,
-@@ -1923,7 +2091,7 @@ fn strings_print(notes: &[Note], sr: f64) -> u64 {
+@@ -1923,7 +2119,7 @@ fn strings_print(notes: &[Note], sr: f64) -> u64 {
          h.write_usize(*s);
          h.write_usize(*k);
          let crate::physics::Sympathetic { f: sym_f, sigma: sym_sigma, kappa: sym_kappa, damper_sigma: sym_damper, buff_sigma: sym_buff } = sym;
@@ -1356,7 +1398,7 @@ index 13e368a..306761b 100644
                  input: d.input,
                  brass: crate::brass::BrassParams {
 diff --git a/engine/src/voice.rs b/engine/src/voice.rs
-index a4674ae..a233251 100644
+index a4674ae..fc7d8e8 100644
 --- a/engine/src/voice.rs
 +++ b/engine/src/voice.rs
 @@ -23,6 +23,8 @@ use crate::telemetry::{KIND_COPY, KIND_HORIZ, MAX_PARTIALS, Partial};
@@ -1463,13 +1505,26 @@ index a4674ae..a233251 100644
      if kn > 0 {
          tube.add_tube(note, &note.vert, amp(0, 0), harm);
      }
-@@ -1374,19 +1409,54 @@ impl Voice {
+@@ -1374,19 +1409,67 @@ impl Voice {
          let f = &note.f_mean;
          let (halo_from, halo) = (note.halo_from, self.halo_gain);
          let gain = self.strike_gain * push;
 +        // the partial's own level at this touch (`Note::touch_db`)
 +        let (tl, td) = (note.touch_ln, &note.touch_db);
 +        let touch = |j: usize| -> f64 {
++            // at any number of touches (`Note::touch_points`)
++            if let Some(t) = note.touch_points.get(j) {
++                let at = &note.touch_at;
++                let hi = at.partition_point(|&a| a < steps);
++                let d = if hi == 0 {
++                    t[0]
++                } else if hi == at.len() {
++                    t[hi - 1]
++                } else {
++                    t[hi - 1] + (steps - at[hi - 1]) / (at[hi] - at[hi - 1]) * (t[hi] - t[hi - 1])
++                };
++                return 10f64.powf(d / 20.0);
++            }
 +            let Some(t) = td.get(j) else { return 1.0 };
 +            let v = [t[0], t[1], 0.0];
 +            let d = if steps <= tl[0] {
@@ -1521,7 +1576,7 @@ index a4674ae..a233251 100644
          self.peak = (0..self.kn).map(|j| real(amp(0, j)) * note.bridge[j]).sum::<f64>().abs() * note.s as f64;
          if p.bar && self.membrane_ref > 0.0 {
              self.membrane_strike(swing(&|j| real(amp(0, j)), note, self.kn) / self.membrane_ref);
-@@ -1478,6 +1548,11 @@ impl Voice {
+@@ -1478,6 +1561,11 @@ impl Voice {
          self.impact_lp = f;
      }
  
@@ -1533,7 +1588,7 @@ index a4674ae..a233251 100644
      /// The impact's lowpass ringing out after the last contact, onto `out_v`.
      fn impact_ring(&mut self, out_v: &mut [f64]) {
          for o in out_v.iter_mut() {
-@@ -1565,7 +1640,7 @@ impl Voice {
+@@ -1565,7 +1653,7 @@ impl Voice {
                      }
                      let out = out * self.contacts[ci].level;
                      out_v[t] += out;
@@ -1542,6 +1597,40 @@ index a4674ae..a233251 100644
                      self.peak = self.peak.max(out.abs());
                      if done {
                          if !finished {
+diff --git a/engine/tests/touch_points.rs b/engine/tests/touch_points.rs
+new file mode 100644
+index 0000000..c9620f5
+--- /dev/null
++++ b/engine/tests/touch_points.rs
+@@ -0,0 +1,28 @@
++//! Partials by touch at any number of speeds (`Note::touch_points`): each follows its own curve, linear in
++//! log2 speed between the points and held beyond them.
++use dussek::Instrument;
++
++#[test]
++fn unreadable_touch_speeds_are_refused() {
++    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../instruments/vibraphone");
++    if !dir.join("instrument.json").exists() {
++        return;
++    }
++    let tmp = std::env::temp_dir().join(format!("dussek-touch-points-{}", std::process::id()));
++    std::fs::create_dir_all(&tmp).unwrap();
++    std::fs::copy(dir.join("data.bin"), tmp.join("data.bin")).unwrap();
++    let mut j: serde_json::Value = serde_json::from_slice(&std::fs::read(dir.join("instrument.json")).unwrap()).unwrap();
++    j["velocity"]["touch_speed"] = serde_json::json!([1.0, 0.5]);
++    std::fs::write(tmp.join("instrument.json"), j.to_string()).unwrap();
++    let falling = Instrument::load(&tmp).is_err();
++    j["velocity"]["touch_speed"] = serde_json::json!([0.5, 1.0, 2.0, 3.0]);
++    j["notes"][40]["touch_points"] = serde_json::json!([[-20.0, -10.0, 0.0]]);
++    std::fs::write(tmp.join("instrument.json"), j.to_string()).unwrap();
++    let inst = Instrument::load(&tmp);
++    std::fs::remove_dir_all(&tmp).unwrap();
++    assert!(falling, "falling speeds load");
++    let inst = inst.unwrap();
++    let n = &inst.notes[40];
++    assert_eq!(n.touch_at.len(), 4);
++    assert_eq!(n.touch_points[0], vec![-20.0, -10.0, 0.0, -120.0], "a missing point is silence");
++}
 diff --git a/instruments/alto_sax/LICENSE.md b/instruments/alto_sax/LICENSE.md
 new file mode 100644
 index 0000000..5821bed
