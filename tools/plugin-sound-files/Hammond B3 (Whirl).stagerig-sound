@@ -1,316 +1,316 @@
 {
-  "stagerigSound": 1,
+ "stagerigSound": 1,
+ "name": "Hammond B3 (Whirl)",
+ "kind": "Organs",
+ "program": {
   "name": "Hammond B3 (Whirl)",
-  "kind": "Organs",
-  "program": {
-    "name": "Hammond B3 (Whirl)",
-    "slots": [
-      {
-        "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"setBfree DSP Tonewheel Organ\" format=\"LV2\" category=\"Plugin\" manufacturer=\"Robin Gareus\" version=\"\" file=\"http://gareus.org/oss/lv2/b_synth\" uniqueId=\"32d8fadd\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"0\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"32d8fadd\"/>",
-        "state": "7937.7fFczAmNu7xYgIWY0MmKuI2Yu71by8Ba1IyKh80b44Fcn8xbgYWYjMEcgQWY9nPBgABbyUFc5.kbkMWYzAxNJj.a1IiNgAGbrkVYyQ0afvCZzQGb57xKmElbkU2bt7lbm8xayM2KrYmLuH1WykmazglOfriBILGcgQWY5LGcgQWYfrkBIj.OnQGcvoyKubVXxUVcy4xaxc1KuM2buvlcx7hXeMWdtQGZiLGcgQWY9.hHhHRSfTGbvUlbtPlbgcmXgIWL1zCLJzDH0AGbkImKjIWX2IVXxUSLyzCLJzDH0AGbkImKjIWX2IVXxgSOyHiBMARcvAWYx4BYxE1chElbzzSLxbiBMARcvAWYx4BYxE1chElbxHyL8DiL2nPSfTGbvUlbtPlbgcmXgImL8DiL2nPSfTGbvUlbtPlbgcmXgIWLyTSOwHyMJzDH0AGbkImKjIWX2IVXxESLyzSLxbiBMARcvAWYx4BYxE1chElbwzSLxbiBMABaucWYx4BYxE1chElbwXSOvnPSfv1a2UlbtPlbgcmXgIWMwLSO3.iBMABaucWYx4BYxE1chElb3zCLJzDHr81ckImKjIWX2IVXxQSOwHyMJzDHr81ckImKjIWX2IVXxIiLyzSLxbiBMABaucWYx4BYxE1chElbxzSLxbiBMABaucWYx4BYxE1chElbwLSM8DiL2nPSfv1a2UlbtPlbgcmXgIWLwLSOwHyMJzDHr81ckImKjIWX2IVXxESOwHyMJzDHvUFYgwlKjIWX2IVXxEiM8.iBMABbkQVXr4BYxE1chElb3zyLxnPSf.WYxMVcyMWZu4lKk4VXhwVY8.iBMABbkI2X0M2bo8latPVYiEVd8DiL2nPSf.WYxMVcyMWZu4lKnElbs8laoMVOvnPSf.WYxMVcyMWZu4lK18Fa00VY8DiL2nPSfXWZhIWXz8lKq41ah0SLxXiBMAhcoIlbgQ2atH2a0QWZtcVOvnPSfXWZhIWXz8lK0AGbkIWOvnPSfXWZhIWXz8lKr81ckIWOvnPSfL2ckwFavUFYgwVL8DiL2nPSfL2ckwFavUFYgwlL8DiL2nPSfH2azElb44xbvUVYj0BbxU1bkQWOvnPSfH2azElb44xbvUVYj0xbkwVYiQWO1.iBMAxa1UlbjIWZ1UlKk4VXhwVY8.iBMAxa1UlbjIWZ1UlKigVXxE1XzUlb8jCLJzDHuYWYxQlboYWYtjlavUGcmEVZt0yL1nPSf7lckIGYxklck4xa0QGb0Q2Ygkla8DCNJzDHxUlckImXtzVZ30CLJLDH2gVZxwlKhkGbgM2b8DiBPARLfrGHf.hag0VY8HhRgomdfDCHgwFah.BKfPlbgcmXgI2b0AGbkIWOhfCN3.BLv.CLf.CLh.BKfXWZhIWXz8VOiMCHr.hcoIlbgQ2a0AGbkIWOu4FHr.BbkI2X87lafvBHvUlbiY2ar0ybuYFcfvBHvUlbiMGbkUFY8XVXyQGHr.BbkI2XnElbs0yLxQFHr.xa1UlbjIWZ1UVOu4FHr.hbuQWXxk2bvUVYj0ybr81cfzmBPAhLfrGHf.hag0VY8HhQxUFYxk1ZyABcl4FHwHBHr.BYxE1chElbyUGbvUlb8HxM0fCH2TyMx.BLvHBH8o.TfLCH6ABHf3VXsUVOhXjbkQlbos1bfPmYtAhLh.BKfPlbgcmXgI2b0AGbkIWOhbSM3.BLwXiLf.CLh.ReJ.EHz.xdf.BHtEVak0iHFIWYjIWZqMGHzYlafLiHfvBHjIWX2IVXxMWcvAWYx0iH2.yLfbSLyDCH0LiHfzmBPARMfrGHf.hag0VY8HxTzElajElbjAhPh.BKfPlbgcmXgI2b0AGbkIWOhfCN3.BLv.CLf.CLh.ReJ.EH1.xdf.BHtEVak0iHSQWXtQVXxQFHBARaoQFH2gVZyQGah.BKfPlbgcmXgI2b0AGbkIWOhfCN3.BLv.CLf.CMh.ReJ.EH2.xdf.BHtEVak0iHG81bvUFah.BKfPlbgcmXgI2b0AGbkIWOhfCN3.BLv.CLf.CNh.ReJ.EH3.xdf.BHtEVak0iHBwVckMGHwHBHr.BYxE1chElbyUGbvUlb8HBN3fCH3.CLv.BLvHBH8o.TfjCH6ABHf3VXsUVOhHDa0U1bfHiHfvBHjIWX2IVXxMWcvAWYx0iH3fSMfLiLzTCH3fiHfzmBPARLv.xdf.BHtEVak0iHR8FYfDjbmUlazIBHr.BYxE1chElbyUGbvUlb8HBN3.CHv.CLv.BLvHBH8o.TfDSLfrGHf.hag0VY8HhPxkVXtARP0cVYxAxLxQlHfvBHjIWX2IVXxMWcvAWYx0iH3fCNfDSLv.CHv.iHfvBH1klXxEFcu0yXy.BKf.WYxMVOu4FHr.BbkI2XnElbs0yLxQFH8o.TfDiLfrGHf.hag0VY8HhRkM2bkAxPxE1cl8lbjIBHr.BYxE1chElbyUGbvUlb8HBNv.CH3.CLv.BLvHBH8o.TfDyLfrGHf.hag0VY8HhRuUVdfPTYFIWXtM1afDiHfvBHjIWX2IVXxMWcvAWYx0iH3fCNfPCLv.CH3.iHfzmBPARLz.xdf.BHtEVak0iHJ8VY4ABQkYjbg41XuAhLh.BKfPlbgcmXgI2b0AGbkIWOhfyL3.BLv.CLf.CLh.BKfXWZhIWXz8VOiMCH8o.TfDSMfrGHf.hag0VY8HhPu81ZkIGHTAhRu4VYyIBHr.BYxE1chElbyUGbvUlb8HBN3fCH1LCLv.BLvHBHr.BbkI2X87lafvBHvUlbigVXx0VOx3FYfzmBPARL1.xdf.BHtEVak0iHGIWYk4FHO4VZu41bfHiHfvBHjIWX2IVXxMWcvAWYx0iH3.CNffCLv.CHvfiHfzmBPARL2.xdf.BHtEVak0iHPI2aiUGaffTXxUWah.BKfPlbgcmXgI2b0AGbkIWOhfCLv.BNvfCLf.CLh.ReJ.EHwfCH6ABHf3VXsUVOhDzUS8DTh.BKfPlbgcmXgI2b0AGbkIWOhXCNv.BNvfCLf.CLh.BKf.WYxMVOu4FHr.BbkI2X18Fa8L2alQGHr.BbkI2XyAWYkQVOlE1bzAReJ.EHwjCH6ABHf3VXsUVOhLEckYWYfbUZtc2auQFHwHBHr.BYxE1chElbyUGbvUlb8HBNzfCH3PCNz.BM3HBH8o.TfHCLfrGHf.hag0VY8HBSk4la4ABQkUFHwHBHr.BYxE1chElbyUGbvUlb8HBNvfCHvfCL3.BL3HBH8o.TfHSLfrGHf.hag0VY8HBSk4la4ABQkUFHxHBHr.BYxE1chElbyUGbvUlb8HhM1bCHvbiM1.BL1HBH8o.TfHiLfrGHf.hag0VY8HxTowVYtMVYh.BKfPlbgcmXgI2b0AGbkIWOh.CLv.BLv.CLf.CLh.ReJ.EHxLCH6ABHf3VXsUVOhfyIfL2ar8lHfvBHjIWX2IVXxMWcvAWYx0iHv.CNf.CLv.CHv.iHfzmBPAhLz.xdf.BHtEVak0iHEImbuwFHG4BHwHBHr.BYxE1chElbyUGbvUlb8HBNv.CHv.CN3.BN3HBH8o.TfHSMfrGHf.hag0VY8HRQxI2arAxQt.hLh.BKfPlbgcmXgI2b0AGbkIWOhfCLv.BLvXiMfXiMh.ReJ.EHxXCH6ABHf3VXsUVOhTjbx8FafbjKfLiHfvBHjIWX2IVXxMWcvAWYx0iH3.CLf.CLzPCHzPiHfzmBPAhL2.xdf.BHtEVak0iHRUlckImXf.BLh.BKfHWY1Ulbh0VZ30CLt.CLv.CLv.ReJ.EHxfCH6ABHf3VXsUVOhHUY1UlbhARL1HBHr.hbkYWYxIVaogWOv3RL1.CLv.CH8o.TfHSNfrGHf.hag0VY8HhTkYWYxIFHxTiHfvBHxUlckImXskFd8.iKxTCLv.CLfzmBPAxLv.xdf.BHtEVak0iHRUlckImXfLyLh.BKfHWY1Ulbh0VZ30CLtLyLv.CLv.ReJ.EHyDCH6ABHf3VXsUVOhHUY1UlbhARMvHBHr.hbkYWYxIVaogWOv3RMv.CLv.CH8o.TfLiLfrGHf.hag0VY8HBTkI2X0M2bo8laf7jQFIBHr.BbkI2X87lYlAReJ.EHyLCH6ABHf3VXsUVOh.UYxMVcyMWZu4FHO4jHfvBHvUlbi0yatAReJ.EHyPCH6ABHf3VXsUVOh.UYxMVcyMWZu4FHS8jQTIBHr.BbkI2X18Fa8L2alQGH8o.TfLSMfrGHf.hag0VY8HBTkI2X0M2bo8laf3zSR0TPLIBHr.BbkI2X18Fa831ax0VXrAReJ.EHyXCH6ABHf3VXsUVOh.UYxMVcyMWZu4FHFEzTTIBHr.BbkI2XyAWYkQVOlE1bzAReJ.EHybCH6ABHf3VXsUVOh.UYxMVcyMWZu4FHSwzSWIBHr.BbkI2XyAWYkQVOyw1a2AReJ.EHyfCH6ABHf3VXsUVOh.kKHElbs8laoMFHx3FYh.BKf.WYxMFZgIWa8HiajAReJ.EHyjCH6ABHf3VXsUVOh.kKHElbs8laoMFHyHGYh.BKf.WYxMFZgIWa8LibjAReJ.EHz.CH6ABHf3VXsUVOh7jckIGYxklckAxSFYjHfvBHuYWYxQlboYWY87lYlAReJ.EHzDCH6ABHf3VXsUVOh7jckIGYxklckAxSNIBHr.xa1UlbjIWZ1UVOu4FH8o.TfPiLfrGHf.hag0VY8HhUoIlbgQ2afXULh.BKfXWZhIWXz8VO1ECH8o.TfPyLfrGHf.hag0VY8HhUoIlbgQ2afXkLh.BKfXWZhIWXz8VO1ICH8o.TfPCMfrGHf.hag0VY8HhUoIlbgQ2afX0Lh.BKfXWZhIWXz8VO1MCH8o.TfPSMfrGHf.hag0VY8HhUoIlbgQ2afLTLh.BKfXWZhIWXz8VOiECH8o.TfPiMfrGHf.hag0VY8HhUoIlbgQ2afLjLh.BKfXWZhIWXz8VOiICH8o.TfPyMfrGHf.hag0VY8HhUoIlbgQ2afLzLh.BKfXWZhIWXz8VOiMCH8o.TfPCNfrGHf.hag0VY8HhUoIFHr81ckIGHu4lHfvBH1klXxEFcuw1a2Ulb87lafzmBPABM4.xdf.BHtEVak0iHVklXfv1a2Ulbf7lYlIBHr.hcoIlbgQ2ar81ckIWOuYlYfzmBPARMv.xdf.BHtEVak0iHVklXfTGbvUlbf7lah.BKfXWZhIWXz8VcvAWYx0yatAReJ.EH0DCH6ABHf3VXsUVOhXUZhARcvAWYxAxalYlHfvBH1klXxEFcuUGbvUlb87lYlAReJ.EH0HCH6ABHf3VXsUVOhH0azElb4AxTT8DTh.BKfH2azElb4MGbkUFY8LGcuAGH8o.TfTyLfrGHf.hag0VY8HhTuQWXxkGHSwzSWIBHr.hbuQWXxk2bvUVYj0ybr81cfzmBPARMz.xdf.BHtEVak0iHR8FcgIWdfXTPSQkHfvBHx8FcgIWdyAWYkQVOlE1bzAReJ.EH0TCH6ABHf3VXsUVOhHUXtQ1asIBHr.BYxE1chElbyUGbvUlb8HWXtQ1asAReJ.EH0XCH6ABHf3VXsUVOhHUXtQ1asIBHr.BYxE1chElbyUGbvUlb8HWXtQ1asAReJ.EH0bCH6ABHf3VXsUVOhvza2I2KUAmbfLEbrkFch.BKfrVY4MGbrkFcr81ckIWO0fCH8o.TfTCNfrGHf.hag0VY8HBTj8BS28RUvAxTvwVZzIBHr.xZkk2bvwVZzw1a2Ulb8XiMfvBHqUVdyAGaoQGbkQVXrMWOzfCHr.BcxM2bvwVZzAWYjEFay0SKwHCH8o.TfTSNfrGHf.hag0VY8HBTjEFauTEbxAxTvwVZzIBHr.xZkk2bvwVZzAWYjEFay0SMz.BKfPmbyMGbrkFcvUFYgw1b8zRLx.ReJ.EH1.CH6ABHf3VXsUVOh3zafLGbrkFch.BKfrVY4MGbrkFcr81ckIWOv.BKfrVY4MGbrkFcvUFYgw1b8.CH8o.TfXSLfrGHf.hag0VY8HhPxE1bykGHvUFYgw1bh.BKfPlbgcmXgI2bvUFYgw1b8HBN3fCHzPCMx.hLwHBH8o.TfXiLfrGHf.hag0VY8HBRuwFaucGHvUFYgw1bh.BKfPlbgcmXgI2bvUFYgw1b8HBNvXCHy.CLv.BLvHBH8o.TfXyLfrGHf.hag0VY8HxP0QWYf.WYjEFayIBHr.BYxE1chElbyAWYjEFay0iH1PCNfHiMv.CHvHiHfzmBPAhMz.xdf.BHtEVak0iHLoyPkwFauIBHr.BYxE1chElbyw1a2Ulb8HBLvPCH0PSMz.BMvHBH8o.TfXSMfrGHf.hag0VY8HBS5XDa0QWYfXBHSQmbo41Yh.BKfPlbgcmXgI2br81ckIWOh.CLz.BMyHiLfHCLh.ReJ.EH1XCH6ABHf3VXsUVOhvjNCwVXxklakQmHfvBHjIWX2IVXxMGaucWYx0iHv.yMfLyMyPCHy.iHfzmBPAhM2.xdf.BHtEVak0iHLoyTgwVZik1atEFah.BKfPlbgcmXgI2br81ckIWOh.CLz.RMzPiLfHiLh.ReJ.EH1fCH6ABHf3VXsUVOhvjNGIWYgQGHt8FHxUVYjMmHfvBHjIWX2IVXxMGaucWYx0iHv.iMfXCMzLCHxHiHfzmBPAhM4.xdf.BHtEVak0iHLoySvUlafPTZgA2ay8lah.BKfPlbgcmXgI2br81ckIWOh.CL0.hMzHiLf.CLh.ReJ.EH2.CH6ABHf3VXsUVOhvjNFUGarAxQxUVXzIBHr.BYxE1chElbyw1a2Ulb8HBLvXCH3PSMz.xLyHBH8o.TfbSLfrGHf.hag0VY8HBS5PUZhkVXfLDagU2bgIBHr.BYxE1chElbyw1a2Ulb8HBLvfCHvLCLv.BLvHBH8o.TfbiLfrGHf.hag0VY8HBS5XTcrwFHGIWYgQGH2kFcnARL1bhHfvBHjIWX2IVXxMGaucWYx0iHzHyMffiM1HCHzPiHfzmBPAxMy.xdf.BHtEVak0iHLoyPkwFauABNmHBHr.BYxE1chElbyw1a2Ulb8HBLvPCH0PSMz.BMvHBH8o.TfbCMfrGHf.hag0VY8HBS5PTcrMVZg4VXffyIh.BKfPlbgcmXgI2br81ckIWOh.CL0.BMyHCLf.CLh.ReJ.EH2TCH6ABHf3VXsUVOhvjNVklXxEFZgIGbffyIh.BKfPlbgcmXgI2br81ckIWOh.CLz.BNv.CLf.CLh.ReJ.EH2XCH6ABHf3VXsUVOhvjNV8FdffyIfXBHTklXoEFHzbhHfvBHjIWX2IVXxMGaucWYx0iHv.yLffCLvPCH1.iHfzmBPAxM2.xdf.BHtEVak0iHLoyTzIWZtcFHAM1Xu0Fbt.BNmHBHr.BYxE1chElbyw1a2Ulb8HBLvXCH0TCMy.hLxHBH8o.TfbCNfrGHf.hag0VY8HBS57Dbk4FHDkVXvE1bu4FH3bhHfvBHjIWX2IVXxMGaucWYx0iHv.SMfXCMxHCHv.iHfzmBPAxM4.xdf.BHtEVak0iHLoiQ0wFafDzXi8Vav4BHwXyIh.BKfPlbgcmXgI2br81ckIWOhPyL0.BMyPyLfLCMh.ReJ.EH3.CH6ABHf3VXsUVOhvjNTklXoEFH3bhHfvBHjIWX2IVXxMGaucWYx0iHv.CNf.yLv.CHv.iHfzmBPABNw.xdf.BHtEVak0iHLoiPu0lXgIGYkARL1bhHfvBHjIWX2IVXxMGaucWYx0iH3PyMfbiM2XCH1XiHfzmBPABNx.xdf.BHtEVak0iHUoyTz8FbvUFYfXDa0QWYh.BKfPlbgcmXgI2b0AGbkIWOh.CL0.xLx.CLf.CLh.ReJ.EH3LCH6ABHf3VXsUVOhTkNDUGaikVXtElHfvBHjIWX2IVXxMWcvAWYx0iHv.CMfPyLx.CHv.iHfzmBPABNz.xdf.BHtEVak0iHUoiQxUlaigFHH8lbtIBHr.BYxE1chElbyUGbvUlb8HBLvfCH2PCLv.BLvHBH8o.TffSMfrGHf.hag0VY8HRU5LUXrk1Xo8lagwlHfvBHjIWX2IVXxMWcvAWYx0iHv.CMfTCMzHCHxHiHfzmBPABN1.xdf.BHtEVak0iHUoiQrUGckMGH3bhIzbhHfvBHjIWX2IVXxMWcvAWYx0iHv.SMfPCLy.CHv.iHfzmBPABN2.xdf.BHtEVak0iHUoySh8VYffzax4lHfvBHjIWX2IVXxMWcvAWYx0iHv.CMfXyM0LCHv.iHfzmBPABN3.xdf.BHtEVak0iHUoyT2UFarABQoEFbgM2atIBHr.BYxE1chElbyUGbvUlb8HBLvTCH1PCMy.hLvHBH8o.TffSNfrGHf.hag0VY8HRU5Pkb00FbkQmHfvBHjIWX2IVXxMWcvAWYx0iHv.iMffyM1TCHz.iHfzmBPARNv.xdf.BHtEVak0iHUoiQ0wFafL0ckwFah.BKfPlbgcmXgI2b0AGbkIWOhLiL2.hMzTiLfHiLh.ReJ.EH4DCH6ABHf3VXsUVOhTkNFIWYtMFZffzax4FH3bhHfvBHjIWX2IVXxMWcvAWYx0iHv.CNfbCMv.CHv.iHfzmBPARNx.xdf.BHtEVak0iHUoCUoIVZgMGH3bhIzbhHfvBHjIWX2IVXxMWcvAWYx0iHv.CNfPCL3.CHvPiHfzmBPARNy.xdf.BHtEVak0iHUoyPrElbo4VYzABNmHBHr.BYxE1chElbyUGbvUlb8HBLvfCHvfCL3.BMvHBH8o.TfjCMfrGHf.hag0VY8HRU53za1UFafL0ar8FH3bhHfvBHjIWX2IVXxMWcvAWYx0iHvfCNffCLvfCH3.iHfzmBPARN0.xdf.BHtEVak0iHUoCUnUVXzIWYfL0ar8FHwXyIh.BKfPlbgcmXgI2b0AGbkIWOhXCL3.BL3fCLf.CLh.ReJ.EH4XCH6ABHf3VXsUVOhTkNOI1akABRuImaffyIh.BKfPlbgcmXgI2b0AGbkIWOh.CLz.hM3TyLf.CLh.ReJ.EH4bCH6ABHf3VXsUVOhTkNFUGarABUoIVZgMGHwXyIh.BKfPlbgcmXgI2b0AGbkIWOhXCL3.BNvbCLf.iMh.ReJ.EH4fCH6ABHf3VXsUVOhTkNTIWcsAWYzABNmHBHr.BYxE1chElbyUGbvUlb8HBLvXCH3fCN1.RMzHBH8o.TfjSNfrGHf.hag0VY8HRU5XTcrwFHTgVYgQmbkAhPxE1byAhHfvBHjIWX2IVXxMWcvAWYx0iH2XCNffyM3XCH1biHfzmBPARLv.CH6ABHf3VXsUVOhLEckYWYfbUZtc2auQFHxHBHr.BYxE1chElbyUGbvUlb8HBN3fCH3fCN3.BN3HBH8o.TfDCLw.xdf.BHtEVak0iHBIWZg4FHAU2YkIGHx3FYh.BKfPlbgcmXgI2b0AGbkIWOhfCN3.RLw.CLf.CLh.BKfXWZhIWXz8VOiMCHr.BbkI2X87lafvBHvUlbigVXx0VOx3FYfzmBPARLvHCH6ABHf3VXsUVOhbjbkUlaf7jao8layARLh.BKfPlbgcmXgI2b0AGbkIWOhfCN3.BNv.CLf.CLh.ReJ.EHw.yLfrGHf.hag0VY8HBUu0FHC81bzUlbffxTg4Fcg4VXoHBHr.BYxE1chElbyUGbvUlb8HBN3fCH3.CLv.BLvHBH8o.TfDCLz.xdf.BHtEVak0iHJkVaskGHS0VZzglHfvBHjIWX2IVXxMWcvAWYx0iH3fCNf.CLv.CHv.iHfvBH1klXxEFcu0yXy.BKf.WYxMVOu4FHr.BbkI2XnElbs0yLxQFH8o.TfDCL0.xdf.BHtEVak0iHJkVaskGHS0VZzgFHPwVcyIBHr.BYxE1chElbyUGbvUlb8HBN3fCH3.CLv.BLvHBHr.hcoIlbgQ2a8L1LfvBHvUlbi0yatABKf.WYxMlcuwVOy8lYzABKf.WYxM1bvUVYj0iYgMGcfvBHvUlbigVXx0VOyHGYfvBHx8FcgIWdyAWYkQVOyw1a2AReJ.EHw.iMfrGHf.hag0VY8HhRuglafvzaxQlHfvBHjIWX2IVXxMWcvAWYx0iH3fCNf.CLv.CHv.iHfvBHvUlbi0yatABKf.WYxMFZgIWa8HiajAReJ.EHw.yMfrGHf.hag0VY8HRQLAEHnrTYoQGZfTTakI2bu4VJh.BKfPlbgcmXgI2b0AGbkIWOhfCN3.BLv.CLf.CLh.ReJ.EHw.CNfrGHf.hag0VY8HBTgUGafLEZgYlYkImHfvBHjIWX2IVXxMWcvAWYx0iH3fCNfbCN3XCH2fiHfvBH1klXxEFcu0yXy.BKfH2azElb4MGbkUFY8XVXyQGH8o.TfDCL4.xdf.BHtEVak0iHRU1YmEVYh.BKfPlbgcmXgI2b0AGbkIWOhfCL3.BLv.CLf.CNh.ReJ.EHwDCLfrGHf.hag0VY8HxUgEVK2EVXffhLtQFHhElboHBHr.BYxE1chElbyUGbvUlb8HBN3fCH3.CLv.BLvHBHr.BbkI2X18Fa8L2alQGHr.BbkI2XyAWYkQVOlE1bzABKf.WYxMFZgIWa8LibjAReJHhHhnPBcAhKJn.",
-        "enabled": true,
-        "gainDb": -1.5,
-        "transpose": 0,
-        "lowKey": 0,
-        "highKey": 127,
-        "lowVelocity": 1,
-        "highVelocity": 127,
-        "velocityCurve": 0.0,
-        "pan": 0.0,
-        "outChannel": 0,
-        "effects": []
-      }
-    ],
-    "effects": [
-      {
-        "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"x42 Whirl - Rotary Speaker\" format=\"LV2\" category=\"Simulator Plugin\" manufacturer=\"Robin Gareus\" version=\"\" file=\"http://gareus.org/oss/lv2/b_whirl#extended\" uniqueId=\"3237f30b\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"1\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"3237f30b\"/>",
-        "state": "2138.7fFczAmNu7xYgIWY0MmKuI2Yu71by8Ba1IyKh80cnklbrMRY3QWYtQVYj8xbgYWYjMEcgQWY9nPBgABbyUFc5.kbkMWYzAxNJj.a1IiNgAGbrkVYyQ0afvCZzQGb57xKmElbkU2bt7lbm8xayM2KrYmLuH1W2gVZxw1HkgGck4FYkQlOfriBIvlcxnCbuIGcfrkBIj.a1IiNykWah8FafHBYxUWagM1XkwlHfriBIj.byUFc5XWXrUWYfPiKwHiM4jSN3XiBIzEHr.xVJjPBrYmL5LWdsI1arAhHjIWcsIlbgsVYh.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHjIWcsQVYiUFah.xNJjPBvMWYzoicgwVckARLtLyMw.CLv.SMJjPWfvBHaoPBIvlcxnyb40lXuwFHhPlb00Fa1wlHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBYxUWaxEFYoU2bh.xNJjPBvMWYzoicgwVckAhLx3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhPlb00lbv0lYgMGch.xNJjPBvMWYzoicgwVckAxL0biKxjSN4fyM2jiBIzEHr.xVJjPBrYmL5LWdsI1arAhHjIWcsIGbsMGaucmHfriBIj.byUFc5XWXrUWYfLiMt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHjIWcscWZjQGZh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHk4VXhwVYh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHlkFazElYxUVbh.xNJjPBvMWYzoicgwVckABM0.CLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHlkFazE1Ygklah.xNJjPBvMWYzoicgwVckARKy.iKvnPBcABKfrkBIj.a1IiNykWah8FafHhYowFcgEmHfriBIj.byUFc5XWXrUWYfHiK2PSM0jSN4jiBIzEHr.xVJjPBrYmL5LWdsI1arAhHlkFazEFc4AWYh.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHlkFazIlYxUVbh.xNJjPBvMWYzoicgwVckAxLv.iKvnPBcABKfrkBIj.a1IiNykWah8FafHhYowFchcVXo4lHfriBIj.byUFc5XWXrUWYfzxLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhXVZrQmXwIBH6nPBI.2bkQmN1EFa0UFHw3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhXVZrQmXzkGbkIBH6nPBI.2bkQmN1EFa0UFH23BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhXVZrQGYlIWYwIBH6nPBI.2bkQmN1EFa0UFH3DSLtjiM4PCNxPiLJjPWfvBHaoPBIvlcxnyb40lXuwFHhXVZrQGYmEVZtIBH6nPBI.2bkQmN1EFa0UFHsLCNtjiL4DCLv.CMJjPWfvBHaoPBIvlcxnyb40lXuwFHhXVZrQGYwIBH6nPBI.2bkQmN1EFa0UFHw3hMvDiMv.CL0nPBcABKfrkBIj.a1IiNykWah8FafHhYowFcjQWdvUlHfriBIj.byUFc5XWXrUWYffiKvnPBcABKfrkBIj.a1IiNykWah8FafHxY0kFcxk1YmUlbh.xNJjPBvMWYzoicgwVckARL2jCNwTiLzPCNt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHn8lbtE1XiUFah.xNJjPBvMWYzoicgwVckABLtDiMwnPBcABKfrkBIj.a1IiNykWah8FafHBZuImahIWXqUFbuMmHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBZuImajU1XkwlHfriBIj.byUFc5XWXrUWYf.iKyHSLv.CLvDiBIzEHr.xVJjPBrYmL5LWdsI1arAhHn8lbtwVYgslHfriBIj.byUFc5XWXrUWYfzRL13BM1jSN4jyLwnPBcABKfrkBIj.a1IiNykWah8FafHBZuImarYGah.xNJjPBvMWYzoicgwVckABNt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHn8lbtIWXjkVcyIBH6nPBI.2bkQmN1EFa0UFHwjiKx.CLv.CL2XiBIzEHr.xVJjPBrYmL5LWdsI1arAhHn8lbtIGbsYVXyQmHfriBIj.byUFc5XWXrUWYfPiLy3xL0jSN3TyL0nPBcABKfrkBIj.a1IiNykWah8FafHBZuImaxAWayw1a2IBH6nPBI.2bkQmN1EFa0UFH0jiKxXyM2TyMzHiBIzEHr.xVJjPBrYmL5LWdsI1arAhHn8lbtcWZjQGZh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHn8lbtg2alYlHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBZuIma58lYlIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvVZtslHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHRaoMVXtcFakIBH6nPBI.2bkQmN1EFa0UFH3DiKvnPBcABKfrkBIj.a1IiNykWah8FafHRaoMFYoMGch.xNJjPBvMWYzoicgwVckARNt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHxQ2WyAWYkQlHfriBIj.byUFc5XWXrUWYffiKvnPBcAhKJn.",
-        "bypassed": false
-      },
-      {
-        "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Dragonfly Room Reverb\" format=\"LV2\" category=\"Reverb Plugin\" manufacturer=\"Michael Willis\" version=\"\" file=\"urn:dragonfly:room\" uniqueId=\"75fdafbe\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"2\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"75fdafbe\"/>",
-        "state": "1050.7TmbtoCYxE1Yu4lYrkmNx81as8xbgYWYjMEcgQWY9nPBgABbyUFc5.kbkMWYzAxNJj.a1IiNgAGbrkVYyQ0afvScx4lNjIWXm8lalwVd5H2au0lOfriBIvlcxnCbuIGcfrkBIj.a1IiNykWah8FafHhXu81bz8kYxUVbh.xNJjPBvMWYzoicgwVckAhMv.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBYkMVX4IBH6nPBI.2bkQmN1EFa0UFHv3BMv.CLv.CLwnPBcABKfrkBIj.a1IiNykWah8FafHBYoYlY0MWYh.xNJjPBvMWYzoicgwVckAxMv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhPlb48EakYWYrIBH6nPBI.2bkQmN1EFa0UFH3.iKvnPBcABKfrkBIj.a1IiNykWah8FafHRYgIGa48EYg0Fbh.xNJjPBvMWYzoicgwVckARLv.CLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhTVXxwVdewVY1UFah.xNJjPBvMWYzoicgwVckARLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhTVXxwVdeMWYtQlHfriBIj.byUFc5XWXrUWYfHCLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHo41Wnk1Yn80X0QmHfriBIj.byUFc5XWXrUWYfDiMv.CLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHo41Wr81ceMVczIBH6nPBI.2bkQmN1EFa0UFHz3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvVXzU1WjEVavIBH6nPBI.2bkQmN1EFa0UFH4PCLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvVXzU1WrUlckwlHfriBIj.byUFc5XWXrUWYfHCLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHr81ceI1auMGch.xNJjPBvMWYzoicgwVckARMv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHh.mbkQVYrEVdh.xNJjPBvMWYzoicgwVckABNt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHykldkIBH6nPBI.2bkQmN1EFa0UFHwHiKvnPBcABKfrkBIj.a1IiNykWah8FafHxbvklah.xNJjPBvMWYzoicgwVckABLtfCLv.CLv.SLJjPWfvBHaoPBIvlcxnyb40lXuwFHhbWXtQVYxIBH6nPBI.2bkQmN1EFa0UFHz.iKvnPBcABKfrkBIj.a1IiNykWah8FafHxcoQFcnIBH6nPBI.2bkQmN1EFa0UFHw.CLt.iBIzEH6nPByQWXzUlNyQWXzUFHaoPBIvScx4lNjk1bzIGZuoCbxU1bkQmOfHRSkQVZ00FHCwVYgIGHR81asIhBIzEHtnfB",
-        "bypassed": false
-      }
-    ],
-    "mappings": [],
-    "panel": [
-      {
-        "name": "Leslie",
-        "switch": true,
-        "value": 1.0,
-        "slot": -1,
-        "cc": 64,
-        "latch": true,
-        "targets": [
-          {
-            "effect": 0,
-            "paramId": "#on",
-            "paramName": "on / off",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "Leslie fast",
-        "switch": true,
-        "value": 1.0,
-        "slot": -1,
-        "cc": 1,
-        "targets": [
-          {
-            "effect": 0,
-            "paramId": "sym:rt_speed",
-            "paramName": "Motors Ac/Dc",
-            "min": 0.5,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "Vibrato",
-        "switch": true,
-        "value": 0.0,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "vibrato.upper",
-            "paramName": "Vibrato on upper manual",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "Type",
-        "value": 1.0,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "vibrato.knob",
-            "paramName": "Vibrato and chorus",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "Percussion",
-        "switch": true,
-        "value": 0.0,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "percussion.enable",
-            "paramName": "Percussion",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "2nd harmonic",
-        "switch": true,
-        "value": 0.0,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "percussion.harmonic",
-            "paramName": "Percussion 2nd harmonic",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "Overdrive",
-        "switch": true,
-        "value": 0.0,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "overdrive.enable",
-            "paramName": "Overdrive",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "Drive",
-        "value": 0.300000011920929,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "overdrive.inputgain",
-            "paramName": "Overdrive input",
-            "min": 0.157499998807907,
-            "max": 0.59060001373291
-          },
-          {
-            "effect": -1000,
-            "paramId": "overdrive.outputgain",
-            "paramName": "Overdrive output",
-            "min": 0.173199996352196,
-            "max": 0.078699998557568
-          }
-        ]
-      },
-      {
-        "name": "Room",
-        "value": 0.400000005960464,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": 1,
-            "paramId": "sym:late_level",
-            "paramName": "Late Level",
-            "min": 0.0,
-            "max": 0.5
-          },
-          {
-            "effect": 1,
-            "paramId": "sym:early_level",
-            "paramName": "Early Level",
-            "min": 0.0,
-            "max": 0.25
-          }
-        ]
-      },
-      {
-        "name": "16'",
-        "value": 1.0,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "upper.drawbar16",
-            "paramName": "Upper drawbar 16'",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "5 1/3'",
-        "value": 1.0,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "upper.drawbar513",
-            "paramName": "Upper drawbar 5 1/3'",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "8'",
-        "value": 0.75,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "upper.drawbar8",
-            "paramName": "Upper drawbar 8'",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "4'",
-        "value": 0.0,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "upper.drawbar4",
-            "paramName": "Upper drawbar 4'",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "2 2/3'",
-        "value": 0.0,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "upper.drawbar223",
-            "paramName": "Upper drawbar 2 2/3'",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "2'",
-        "value": 0.0,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "upper.drawbar2",
-            "paramName": "Upper drawbar 2'",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "1 3/5'",
-        "value": 0.0,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "upper.drawbar135",
-            "paramName": "Upper drawbar 1 3/5'",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "1 1/3'",
-        "value": 0.0,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "upper.drawbar113",
-            "paramName": "Upper drawbar 1 1/3'",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      },
-      {
-        "name": "1'",
-        "value": 0.0,
-        "slot": -1,
-        "targets": [
-          {
-            "effect": -1000,
-            "paramId": "upper.drawbar1",
-            "paramName": "Upper drawbar 1'",
-            "min": 0.0,
-            "max": 1.0
-          }
-        ]
-      }
+  "slots": [
+   {
+    "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"setBfree DSP Tonewheel Organ\" format=\"LV2\" category=\"Plugin\" manufacturer=\"Robin Gareus\" version=\"\" file=\"http://gareus.org/oss/lv2/b_synth\" uniqueId=\"32d8fadd\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"0\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"32d8fadd\"/>",
+    "state": "8032.7fFczAmNu7xYgIWY0MmKuI2Yu71by8Ba1IyKh80b44Fcn8xbgYWYjMEcgQWY9nPBgABbyUFc5.kbkMWYzAxNJj.a1IiNgAGbrkVYyQ0afvCZzQGb57xKmElbkU2bt7lbm8xayM2KrYmLuH1WykmazglOfriBILGcgQWY5LGcgQWYfrkBIj.OnQGcvoyKubVXxUVcy4xaxc1KuM2buvlcx7hXeMWdtQGZiLGcgQWY9.hHhHRSfTGbvUlbtPlbgcmXgIWL1zCLJzDH0AGbkImKjIWX2IVXxUSLyzCLJzDH0AGbkImKjIWX2IVXxgSOyHiBMARcvAWYx4BYxE1chElbzzSLxbiBMARcvAWYx4BYxE1chElbxHyL8DiL2nPSfTGbvUlbtPlbgcmXgImL8DiL2nPSfTGbvUlbtPlbgcmXgIWLyTSOwHyMJzDH0AGbkImKjIWX2IVXxESLyzSLxbiBMARcvAWYx4BYxE1chElbwzSLxbiBMABaucWYx4BYxE1chElbwXSOvnPSfv1a2UlbtPlbgcmXgIWMwLSO3.iBMABaucWYx4BYxE1chElb3zCLJzDHr81ckImKjIWX2IVXxQSOwHyMJzDHr81ckImKjIWX2IVXxIiLyzSLxbiBMABaucWYx4BYxE1chElbxzSLxbiBMABaucWYx4BYxE1chElbwLSM8DiL2nPSfv1a2UlbtPlbgcmXgIWLwLSOwHyMJzDHr81ckImKjIWX2IVXxESOwHyMJzDHvUFYgwlKjIWX2IVXxEiM8.iBMABbkQVXr4BYxE1chElb3zyLxnPSf.WYxMVcyMWZu4lKk4VXhwVY8.iBMABbkI2X0M2bo8latPVYiEVd8DiL2nPSf.WYxMVcyMWZu4lKnElbs8laoMVOvnPSf.WYxMVcyMWZu4lK18Fa00VY8DiL2nPSfXWZhIWXz8lKq41ah0SLxXiBMAhcoIlbgQ2atH2a0QWZtcVOvnPSfXWZhIWXz8lK0AGbkIWOvnPSfXWZhIWXz8lKr81ckIWOvnPSfL2ckwFavUFYgwVL8DiL2nPSfL2ckwFavUFYgwlL8DiL2nPSfH2azElb44xbvUVYj0BbxU1bkQWOvnPSfH2azElb44xbvUVYj0xbkwVYiQWO1.iBMAxa1UlbjIWZ1UlKk4VXhwVY8.iBMAxa1UlbjIWZ1UlKigVXxE1XzUlb8jCLJzDHuYWYxQlboYWYtjlavUGcmEVZt0yL1nPSf7lckIGYxklck4xa0QGb0Q2Ygkla8DCNJzDHxUlckImXtzVZ30CLJLDH2gVZxwlKhkGbgM2b8DiBCARaoQVZtL1atQmbuwFakImK0AGbkImKxDSOuYWYxQlboYWYtjlavUGcmEVZtovPfzVZjklKi8lazI2arwVYx4RcvAWYx4hLxzya1UlbjIWZ1UlKuUGcvUGcmEVZto.TfDCH6ABHf3VXsUVOhnTX5oGHw.RXrwlHfvBHjIWX2IVXxMWcvAWYx0iH3fCNf.CLv.CHv.iHfvBH1klXxEFcu0yXy.BKfXWZhIWXz8VcvAWYx0yatABKf.WYxMVOu4FHr.BbkI2X18Fa8L2alQGHr.BbkI2XyAWYkQVOlE1bzABKf.WYxMFZgIWa8LibjABKf7lckIGYxklck0yatABKfH2azElb4MGbkUFY8LGaucGH8o.TfHCH6ABHf3VXsUVOhXjbkQlbos1bfPmYtARLh.BKfPlbgcmXgI2b0AGbkIWOhbSM3.xM0biLf.CLh.ReJ.EHy.xdf.BHtEVak0iHFIWYjIWZqMGHzYlafHiHfvBHjIWX2IVXxMWcvAWYx0iH2TCNf.SL1HCHv.iHfzmBPABMfrGHf.hag0VY8HhQxUFYxk1ZyABcl4FHyHBHr.BYxE1chElbyUGbvUlb8HxMvLCH2DyLw.RMyHBH8o.TfTCH6ABHf3VXsUVOhLEcg4FYgIGYfHjHfvBHjIWX2IVXxMWcvAWYx0iH3fCNf.CLv.CHv.iHfzmBPAhMfrGHf.hag0VY8HxTzElajElbjAhPfzVZjAxcnk1bzwlHfvBHjIWX2IVXxMWcvAWYx0iH3fCNf.CLv.CHvPiHfzmBPAxMfrGHf.hag0VY8HxQuMGbkwlHfvBHjIWX2IVXxMWcvAWYx0iH3fCNf.CLv.CHvfiHfzmBPABNfrGHf.hag0VY8HhPrUWYyARLh.BKfPlbgcmXgI2b0AGbkIWOhfCN3.BNv.CLf.CLh.ReJ.EH4.xdf.BHtEVak0iHBwVckMGHxHBHr.BYxE1chElbyUGbvUlb8HBN3TCHyHCM0.BN3HBH8o.TfDCLfrGHf.hag0VY8HhTuQFHAI2Yk4Fch.BKfPlbgcmXgI2b0AGbkIWOhfCNv.BLv.CLf.CLh.ReJ.EHwDCH6ABHf3VXsUVOhHjboElafDTcmUlbfLibjIBHr.BYxE1chElbyUGbvUlb8HBN3fCHwDCLv.BLvHBHr.hcoIlbgQ2a8L1LfvBHvUlbi0yatABKf.WYxMFZgIWa8LibjAReJ.EHwHCH6ABHf3VXsUVOhnTYyMWYfLjbgcmYuIGYh.BKfPlbgcmXgI2b0AGbkIWOhfCLv.BNv.CLf.CLh.ReJ.EHwLCH6ABHf3VXsUVOhnzakkGHDUlQxElai8FHwHBHr.BYxE1chElbyUGbvUlb8HBN3fCHz.CLv.BNvHBH8o.TfDCMfrGHf.hag0VY8HhRuUVdfPTYFIWXtM1afHiHfvBHjIWX2IVXxMWcvAWYx0iH3LCNf.CLv.CHv.iHfvBH1klXxEFcu0yXy.ReJ.EHwTCH6ABHf3VXsUVOhHzausVYxABUfnzatU1bh.BKfPlbgcmXgI2b0AGbkIWOhfCN3.hMy.CLf.CLh.BKf.WYxMVOu4FHr.BbkI2XnElbs0iLtQFH8o.TfDiMfrGHf.hag0VY8HxQxUVYtAxStk1atMGHxHBHr.BYxE1chElbyUGbvUlb8HBNvfCH3.CLv.BL3HBH8o.TfDyMfrGHf.hag0VY8HBTx81X0wFHHElb00lHfvBHjIWX2IVXxMWcvAWYx0iH3.CLffCL3.CHv.iHfzmBPARL3.xdf.BHtEVak0iHAc0TOAkHfvBHjIWX2IVXxMWcvAWYx0iH1fCLffCL3.CHv.iHfvBHvUlbi0yatABKf.WYxMlcuwVOy8lYzABKf.WYxM1bvUVYj0iYgMGcfzmBPARL4.xdf.BHtEVak0iHSQWY1UFHWkla281ajARLh.BKfPlbgcmXgI2b0AGbkIWOhfCM3.BNzfCMfPCNh.ReJ.EHx.CH6ABHf3VXsUVOhvTYt4VdfPTYkARLh.BKfPlbgcmXgI2b0AGbkIWOhfCL3.BL3.CNf.CNh.ReJ.EHxDCH6ABHf3VXsUVOhvTYt4VdfPTYkAhLh.BKfPlbgcmXgI2b0AGbkIWOhXiM2.BL2XiMf.iMh.ReJ.EHxHCH6ABHf3VXsUVOhLUZrUlaiUlHfvBHjIWX2IVXxMWcvAWYx0iHv.CLf.CLv.CHv.iHfzmBPAhLy.xdf.BHtEVak0iH3bBHy8FauIBHr.BYxE1chElbyUGbvUlb8HBLvfCHv.CLv.BLvHBH8o.TfHCMfrGHf.hag0VY8HRQxI2arAxQt.RLh.BKfPlbgcmXgI2b0AGbkIWOhfCLv.BLvfCNffCNh.ReJ.EHxTCH6ABHf3VXsUVOhTjbx8FafbjKfHiHfvBHjIWX2IVXxMWcvAWYx0iH3.CLf.CL1XCH1XiHfzmBPAhL1.xdf.BHtEVak0iHEImbuwFHG4BHyHBHr.BYxE1chElbyUGbvUlb8HBNv.CHv.CMz.BMzHBH8o.TfHyMfrGHf.hag0VY8HhTkYWYxIFHf.iHfvBHxUlckImXskFd8.iKv.CLv.CLfzmBPAhL3.xdf.BHtEVak0iHRUlckImXfDiMh.BKfHWY1Ulbh0VZ30CLtDiMv.CLv.ReJ.EHxjCH6ABHf3VXsUVOhHUY1UlbhAhL0HBHr.hbkYWYxIVaogWOv3hL0.CLv.CH8o.TfLCLfrGHf.hag0VY8HhTkYWYxIFHyLiHfvBHxUlckImXskFd8.iKyLCLv.CLfzmBPAxLw.xdf.BHtEVak0iHRUlckImXfTCLh.BKfHWY1Ulbh0VZ30CLtTCLv.CLv.ReJ.EHyHCH6ABHf3VXsUVOh.UYxMVcyMWZu4FHOYjQh.BKf.WYxMVOuYlYfzmBPAxLy.xdf.BHtEVak0iHPUlbiU2byk1atAxSNIBHr.BbkI2X87lafzmBPAxLz.xdf.BHtEVak0iHPUlbiU2byk1atAxTOYDUh.BKf.WYxMlcuwVOy8lYzAReJ.EHyTCH6ABHf3VXsUVOh.UYxMVcyMWZu4FHN8jTMEDSh.BKf.WYxMlcuwVOt8lbsEFafzmBPAxL1.xdf.BHtEVak0iHPUlbiU2byk1atAhQAMEUh.BKf.WYxM1bvUVYj0iYgMGcfzmBPAxL2.xdf.BHtEVak0iHPUlbiU2byk1atAxTL8zUh.BKf.WYxM1bvUVYj0ybr81cfzmBPAxL3.xdf.BHtEVak0iHP4BRgIWau4VZiAhLtQlHfvBHvUlbigVXx0VOx3FYfzmBPAxL4.xdf.BHtEVak0iHP4BRgIWau4VZiAxLxQlHfvBHvUlbigVXx0VOyHGYfzmBPABMv.xdf.BHtEVak0iHOYWYxQlboYWYf7jQFIBHr.xa1UlbjIWZ1UVOuYlYfzmBPABMw.xdf.BHtEVak0iHOYWYxQlboYWYf7jSh.BKf7lckIGYxklck0yatAReJ.EHzHCH6ABHf3VXsUVOhXUZhIWXz8FHVEiHfvBH1klXxEFcu0icw.ReJ.EHzLCH6ABHf3VXsUVOhXUZhIWXz8FHVIiHfvBH1klXxEFcu0icx.ReJ.EHzPCH6ABHf3VXsUVOhXUZhIWXz8FHVMiHfvBH1klXxEFcu0icy.ReJ.EHzTCH6ABHf3VXsUVOhXUZhIWXz8FHCEiHfvBH1klXxEFcu0yXw.ReJ.EHzXCH6ABHf3VXsUVOhXUZhIWXz8FHCIiHfvBH1klXxEFcu0yXx.ReJ.EHzbCH6ABHf3VXsUVOhXUZhIWXz8FHCMiHfvBH1klXxEFcu0yXy.ReJ.EHzfCH6ABHf3VXsUVOhXUZhABaucWYxAxatIBHr.hcoIlbgQ2ar81ckIWOu4FH8o.TfPSNfrGHf.hag0VY8HhUoIFHr81ckIGHuYlYh.BKfXWZhIWXz8FaucWYx0yalYFH8o.TfTCLfrGHf.hag0VY8HhUoIFH0AGbkIGHu4lHfvBH1klXxEFcuUGbvUlb87lafzmBPARMw.xdf.BHtEVak0iHVklXfTGbvUlbf7lYlIBHr.hcoIlbgQ2a0AGbkIWOuYlYfzmBPARMx.xdf.BHtEVak0iHR8FcgIWdfLEUOAkHfvBHx8FcgIWdyAWYkQVOyQ2avAReJ.EH0LCH6ABHf3VXsUVOhH0azElb4AxTL8zUh.BKfH2azElb4MGbkUFY8LGaucGH8o.TfTCMfrGHf.hag0VY8HhTuQWXxkGHFEzTTIBHr.hbuQWXxk2bvUVYj0iYgMGcfzmBPARM0.xdf.BHtEVak0iHRElaj8Vah.BKfPlbgcmXgI2b0AGbkIWOxElaj8VafzmBPARM1.xdf.BHtEVak0iHRElaj8Vah.BKfPlbgcmXgI2b0AGbkIWOxElaj8VafzmBPARM2.xdf.BHtEVak0iHL81cx8RUvIGHSAGaoQmHfvBHqUVdyAGaoQGaucWYx0SM3.ReJ.EH0fCH6ABHf3VXsUVOh.EYuvzcuTEbfLEbrkFch.BKfrVY4MGbrkFcr81ckIWO1XCHr.xZkk2bvwVZzAWYjEFay0CM3.BKfPmbyMGbrkFcvUFYgw1b8zRLx.ReJ.EH0jCH6ABHf3VXsUVOh.EYgw1KUAmbfLEbrkFch.BKfrVY4MGbrkFcvUFYgw1b8TCMfvBHzI2byAGaoQGbkQVXrMWOsDiLfzmBPAhMv.xdf.BHtEVak0iHN8FHyAGaoQmHfvBHqUVdyAGaoQGaucWYx0CLfvBHqUVdyAGaoQGbkQVXrMWOv.ReJ.EH1DCH6ABHf3VXsUVOhHjbgM2b4ABbkQVXrMmHfvBHjIWX2IVXxMGbkQVXrMWOhfCN3.BMzPiLfHSLh.ReJ.EH1HCH6ABHf3VXsUVOhfzarw1a2ABbkQVXrMmHfvBHjIWX2IVXxMGbkQVXrMWOhfCL1.xLv.CLf.CLh.ReJ.EH1LCH6ABHf3VXsUVOhLTczUFHvUFYgw1bh.BKfPlbgcmXgI2bvUFYgw1b8HhMzfCHxXCLv.BLxHBH8o.TfXCMfrGHf.hag0VY8HBS5LTYrw1ah.BKfPlbgcmXgI2br81ckIWOh.CLz.RMzTCMfPCLh.ReJ.EH1TCH6ABHf3VXsUVOhvjNFwVczUFHl.xTzIWZtclHfvBHjIWX2IVXxMGaucWYx0iHv.CMfPyLxHCHx.iHfzmBPAhM1.xdf.BHtEVak0iHLoyPrElbo4VYzIBHr.BYxE1chElbyw1a2Ulb8HBLvbCHybyLz.xLvHBH8o.TfXyMfrGHf.hag0VY8HBS5LUXrk1Xo8lagwlHfvBHjIWX2IVXxMGaucWYx0iHv.CMfTCMzHCHxHiHfzmBPAhM3.xdf.BHtEVak0iHLoyQxUVXzAhauAhbkUFYyIBHr.BYxE1chElbyw1a2Ulb8HBLvXCH1PCMy.hLxHBH8o.TfXSNfrGHf.hag0VY8HBS57Dbk4FHDkVXv81bu4lHfvBHjIWX2IVXxMGaucWYx0iHv.SMfXCMxHCHv.iHfzmBPAxMv.xdf.BHtEVak0iHLoiQ0wFafbjbkEFch.BKfPlbgcmXgI2br81ckIWOh.CL1.BNzTCMfLyLh.ReJ.EH2DCH6ABHf3VXsUVOhvjNTklXoEFHCwVX0MWXh.BKfPlbgcmXgI2br81ckIWOh.CL3.BLy.CLf.CLh.ReJ.EH2HCH6ABHf3VXsUVOhvjNFUGarAxQxUVXzAxcoQGZfDiMmHBHr.BYxE1chElbyw1a2Ulb8HBMxbCH3XiMx.BMzHBH8o.TfbyLfrGHf.hag0VY8HBS5LTYrw1affyIh.BKfPlbgcmXgI2br81ckIWOh.CLz.RMzTCMfPCLh.ReJ.EH2PCH6ABHf3VXsUVOhvjNDUGaikVXtEFH3bhHfvBHjIWX2IVXxMGaucWYx0iHv.SMfPyLx.CHv.iHfzmBPAxM0.xdf.BHtEVak0iHLoiUoIlbggVXxAGH3bhHfvBHjIWX2IVXxMGaucWYx0iHv.CMffCLv.CHv.iHfzmBPAxM1.xdf.BHtEVak0iHLoiUugGH3bBHl.BUoIVZgABMmHBHr.BYxE1chElbyw1a2Ulb8HBLvLCH3.CLz.hMvHBH8o.TfbyMfrGHf.hag0VY8HBS5LEcxklamARPiM1asAmKffyIh.BKfPlbgcmXgI2br81ckIWOh.CL1.RM0PyLfHiLh.ReJ.EH2fCH6ABHf3VXsUVOhvjNOAWYtABQoEFbgM2atABNmHBHr.BYxE1chElbyw1a2Ulb8HBLvTCH1PiLx.BLvHBH8o.TfbSNfrGHf.hag0VY8HBS5XTcrwFHAM1Xu0Fbt.RL1bhHfvBHjIWX2IVXxMGaucWYx0iHzLSMfPyLzLCHyPiHfzmBPABNv.xdf.BHtEVak0iHLoCUoIVZgABNmHBHr.BYxE1chElbyw1a2Ulb8HBLvfCHvLCLv.BLvHBH8o.TffSLfrGHf.hag0VY8HBS5HzasIVXxQVYfDiMmHBHr.BYxE1chElbyw1a2Ulb8HBNzbCH2XyM1.hM1HBH8o.TffiLfrGHf.hag0VY8HRU5LEcuAGbkQFHFwVczUlHfvBHjIWX2IVXxMWcvAWYx0iHv.SMfLiLv.CHv.iHfzmBPABNy.xdf.BHtEVak0iHUoCQ0w1XoElagIBHr.BYxE1chElbyUGbvUlb8HBLvPCHzLiLv.BLvHBH8o.TffCMfrGHf.hag0VY8HRU5Xjbk41XnABRuImah.BKfPlbgcmXgI2b0AGbkIWOh.CL3.xMz.CLf.CLh.ReJ.EH3TCH6ABHf3VXsUVOhTkNSEFaoMVZu4VXrIBHr.BYxE1chElbyUGbvUlb8HBLvPCH0PCMx.hLxHBH8o.TffiMfrGHf.hag0VY8HRU5XDa0QWYyABNmXBMmHBHr.BYxE1chElbyUGbvUlb8HBLvTCHz.yLv.BLvHBH8o.TffyMfrGHf.hag0VY8HRU57jXuUFHH8lbtIBHr.BYxE1chElbyUGbvUlb8HBLvPCH1bSMy.BLvHBH8o.TffCNfrGHf.hag0VY8HRU5L0ckwFafPTZgAWXy8lah.BKfPlbgcmXgI2b0AGbkIWOh.CL0.hMzPyLfHCLh.ReJ.EH3jCH6ABHf3VXsUVOhTkNTIWcsAWYzIBHr.BYxE1chElbyUGbvUlb8HBLvXCH3biM0.BMvHBH8o.TfjCLfrGHf.hag0VY8HRU5XTcrwFHScWYrwlHfvBHjIWX2IVXxMWcvAWYx0iHyHyMfXCM0HCHxHiHfzmBPARNw.xdf.BHtEVak0iHUoiQxUlaigFHH8lbtABNmHBHr.BYxE1chElbyUGbvUlb8HBLvfCH2PCLv.BLvHBH8o.TfjiLfrGHf.hag0VY8HRU5PUZhkVXyABNmXBMmHBHr.BYxE1chElbyUGbvUlb8HBLvfCHz.CNv.BLzHBH8o.TfjyLfrGHf.hag0VY8HRU5LDagIWZtUFcffyIh.BKfPlbgcmXgI2b0AGbkIWOh.CL3.BL3.CNfPCLh.ReJ.EH4PCH6ABHf3VXsUVOhTkNN8lckwFHS8FauABNmHBHr.BYxE1chElbyUGbvUlb8HBL3fCH3.CL3.BNvHBH8o.TfjSMfrGHf.hag0VY8HRU5PEZkEFcxUFHS8FauARL1bhHfvBHjIWX2IVXxMWcvAWYx0iH1.CNf.CN3.CHv.iHfzmBPARN1.xdf.BHtEVak0iHUoySh8VYffzax4FH3bhHfvBHjIWX2IVXxMWcvAWYx0iHv.CMfXCN0LCHv.iHfzmBPARN2.xdf.BHtEVak0iHUoiQ0wFafPUZhkVXyARL1bhHfvBHjIWX2IVXxMWcvAWYx0iH1.CNffCL2.CHvXiHfzmBPARN3.xdf.BHtEVak0iHUoCUxUWavUFcffyIh.BKfPlbgcmXgI2b0AGbkIWOh.CL1.BN3fiMfTCMh.ReJ.EH4jCH6ABHf3VXsUVOhTkNFUGarABUnUVXzIWYfHjbgM2bfHBHr.BYxE1chElbyUGbvUlb8HxM1fCH3bCN1.hM2HBH8o.TfDCLv.xdf.BHtEVak0iHSQWY1UFHWkla281ajAhLh.BKfPlbgcmXgI2b0AGbkIWOhfCN3.BN3fCNffCNh.ReJ.EHw.SLfrGHf.hag0VY8HhPxkVXtARP0cVYxAhLtQlHfvBHjIWX2IVXxMWcvAWYx0iH3fCNfDSLv.CHv.iHfvBH1klXxEFcu0yXy.BKf.WYxMVOu4FHr.BbkI2XnElbs0iLtQFH8o.TfDCLx.xdf.BHtEVak0iHGIWYk4FHO4VZu41bfDiHfvBHjIWX2IVXxMWcvAWYx0iH3fCNffCLv.CHv.iHfzmBPARLvLCH6ABHf3VXsUVOhP0asAxPuMGckIGHnLUXtQWXtEVJh.BKfPlbgcmXgI2b0AGbkIWOhfCN3.BNv.CLf.CLh.ReJ.EHw.CMfrGHf.hag0VY8HhRo0Va4AxTskFcnIBHr.BYxE1chElbyUGbvUlb8HBN3fCHv.CLv.BLvHBHr.hcoIlbgQ2a8L1LfvBHvUlbi0yatABKf.WYxMFZgIWa8LibjAReJ.EHw.SMfrGHf.hag0VY8HhRo0Va4AxTskFcnABTrU2bh.BKfPlbgcmXgI2b0AGbkIWOhfCN3.BNv.CLf.CLh.BKfXWZhIWXz8VOiMCHr.BbkI2X87lafvBHvUlbiY2ar0ybuYFcfvBHvUlbiMGbkUFY8XVXyQGHr.BbkI2XnElbs0yLxQFHr.hbuQWXxk2bvUVYj0ybr81cfzmBPARLvXCH6ABHf3VXsUVOhnzan4FHL8lbjIBHr.BYxE1chElbyUGbvUlb8HBN3fCHv.CLv.BLvHBHr.BbkI2X87lafvBHvUlbigVXx0VOx3FYfzmBPARLvbCH6ABHf3VXsUVOhTDSPABJKUVZzgFHE0VYxM2atkhHfvBHjIWX2IVXxMWcvAWYx0iH3fCNf.CLv.CHv.iHfzmBPARLvfCH6ABHf3VXsUVOh.UX0wFHSgVXlYVYxIBHr.BYxE1chElbyUGbvUlb8HBN3fCH2fCN1.xM3HBHr.hcoIlbgQ2a8L1LfvBHx8FcgIWdyAWYkQVOlE1bzAReJ.EHw.SNfrGHf.hag0VY8HhTkc1YgUlHfvBHjIWX2IVXxMWcvAWYx0iH3.CNf.CLv.CHvfiHfzmBPARLw.CH6ABHf3VXsUVOhbUXg0xcgEFHnHiajAhXgIWJh.BKfPlbgcmXgI2b0AGbkIWOhfCN3.BNv.CLf.CLh.BKf.WYxMlcuwVOy8lYzABKf.WYxM1bvUVYj0iYgMGcfvBHvUlbigVXx0VOyHGYfzmBhHhHJjPWf3hBJ.",
+    "enabled": true,
+    "gainDb": -1.5,
+    "transpose": 0,
+    "lowKey": 0,
+    "highKey": 127,
+    "lowVelocity": 1,
+    "highVelocity": 127,
+    "velocityCurve": 0.0,
+    "pan": 0.0,
+    "outChannel": 0,
+    "effects": []
+   }
+  ],
+  "effects": [
+   {
+    "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"x42 Whirl - Rotary Speaker\" format=\"LV2\" category=\"Simulator Plugin\" manufacturer=\"Robin Gareus\" version=\"\" file=\"http://gareus.org/oss/lv2/b_whirl#extended\" uniqueId=\"3237f30b\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"1\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"3237f30b\"/>",
+    "state": "2138.7fFczAmNu7xYgIWY0MmKuI2Yu71by8Ba1IyKh80cnklbrMRY3QWYtQVYj8xbgYWYjMEcgQWY9nPBgABbyUFc5.kbkMWYzAxNJj.a1IiNgAGbrkVYyQ0afvCZzQGb57xKmElbkU2bt7lbm8xayM2KrYmLuH1W2gVZxw1HkgGck4FYkQlOfriBIvlcxnCbuIGcfrkBIj.a1IiNykWah8FafHBYxUWagM1XkwlHfriBIj.byUFc5XWXrUWYfPiKwHiM4jSN3XiBIzEHr.xVJjPBrYmL5LWdsI1arAhHjIWcsIlbgsVYh.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHjIWcsQVYiUFah.xNJjPBvMWYzoicgwVckARLtLyMw.CLv.SMJjPWfvBHaoPBIvlcxnyb40lXuwFHhPlb00Fa1wlHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBYxUWaxEFYoU2bh.xNJjPBvMWYzoicgwVckAhLx3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhPlb00lbv0lYgMGch.xNJjPBvMWYzoicgwVckAxL0biKxjSN4fyM2jiBIzEHr.xVJjPBrYmL5LWdsI1arAhHjIWcsIGbsMGaucmHfriBIj.byUFc5XWXrUWYfLiMt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHjIWcscWZjQGZh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHk4VXhwVYh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHlkFazElYxUVbh.xNJjPBvMWYzoicgwVckABM0.CLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHlkFazE1Ygklah.xNJjPBvMWYzoicgwVckARKy.iKvnPBcABKfrkBIj.a1IiNykWah8FafHhYowFcgEmHfriBIj.byUFc5XWXrUWYfHiK2PSM0jSN4jiBIzEHr.xVJjPBrYmL5LWdsI1arAhHlkFazEFc4AWYh.xNJjPBvMWYzoicgwVckABLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHlkFazIlYxUVbh.xNJjPBvMWYzoicgwVckAxLv.iKvnPBcABKfrkBIj.a1IiNykWah8FafHhYowFchcVXo4lHfriBIj.byUFc5XWXrUWYfzxLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhXVZrQmXwIBH6nPBI.2bkQmN1EFa0UFHw3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhXVZrQmXzkGbkIBH6nPBI.2bkQmN1EFa0UFH23BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhXVZrQGYlIWYwIBH6nPBI.2bkQmN1EFa0UFH3DSLtjiM4PCNxPiLJjPWfvBHaoPBIvlcxnyb40lXuwFHhXVZrQGYmEVZtIBH6nPBI.2bkQmN1EFa0UFHsLCNtjiL4DCLv.CMJjPWfvBHaoPBIvlcxnyb40lXuwFHhXVZrQGYwIBH6nPBI.2bkQmN1EFa0UFHw3hMvDiMv.CL0nPBcABKfrkBIj.a1IiNykWah8FafHhYowFcjQWdvUlHfriBIj.byUFc5XWXrUWYffiKvnPBcABKfrkBIj.a1IiNykWah8FafHxY0kFcxk1YmUlbh.xNJjPBvMWYzoicgwVckARL2jCNwTiLzPCNt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHn8lbtE1XiUFah.xNJjPBvMWYzoicgwVckABLtDiMwnPBcABKfrkBIj.a1IiNykWah8FafHBZuImahIWXqUFbuMmHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBZuImajU1XkwlHfriBIj.byUFc5XWXrUWYf.iKyHSLv.CLvDiBIzEHr.xVJjPBrYmL5LWdsI1arAhHn8lbtwVYgslHfriBIj.byUFc5XWXrUWYfzRL13BM1jSN4jyLwnPBcABKfrkBIj.a1IiNykWah8FafHBZuImarYGah.xNJjPBvMWYzoicgwVckABNt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHn8lbtIWXjkVcyIBH6nPBI.2bkQmN1EFa0UFHwjiKx.CLv.CL2XiBIzEHr.xVJjPBrYmL5LWdsI1arAhHn8lbtIGbsYVXyQmHfriBIj.byUFc5XWXrUWYfPiLy3xL0jSN3TyL0nPBcABKfrkBIj.a1IiNykWah8FafHBZuImaxAWayw1a2IBH6nPBI.2bkQmN1EFa0UFH0jiKxXyM2TyMzHiBIzEHr.xVJjPBrYmL5LWdsI1arAhHn8lbtcWZjQGZh.xNJjPBvMWYzoicgwVckARLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHn8lbtg2alYlHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBZuIma58lYlIBH6nPBI.2bkQmN1EFa0UFHv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvVZtslHfriBIj.byUFc5XWXrUWYf.iKvnPBcABKfrkBIj.a1IiNykWah8FafHRaoMVXtcFakIBH6nPBI.2bkQmN1EFa0UFH3DiKvnPBcABKfrkBIj.a1IiNykWah8FafHRaoMFYoMGch.xNJjPBvMWYzoicgwVckARNt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHxQ2WyAWYkQlHfriBIj.byUFc5XWXrUWYfPiKvnPBcAhKJn.",
+    "bypassed": false
+   },
+   {
+    "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"Dragonfly Room Reverb\" format=\"LV2\" category=\"Reverb Plugin\" manufacturer=\"Michael Willis\" version=\"\" file=\"urn:dragonfly:room\" uniqueId=\"75fdafbe\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"2\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"75fdafbe\"/>",
+    "state": "1050.7TmbtoCYxE1Yu4lYrkmNx81as8xbgYWYjMEcgQWY9nPBgABbyUFc5.kbkMWYzAxNJj.a1IiNgAGbrkVYyQ0afvScx4lNjIWXm8lalwVd5H2au0lOfriBIvlcxnCbuIGcfrkBIj.a1IiNykWah8FafHhXu81bz8kYxUVbh.xNJjPBvMWYzoicgwVckAhMv.iKvnPBcABKfrkBIj.a1IiNykWah8FafHBYkMVX4IBH6nPBI.2bkQmN1EFa0UFHv3BMv.CLv.CLwnPBcABKfrkBIj.a1IiNykWah8FafHBYoYlY0MWYh.xNJjPBvMWYzoicgwVckAxMv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhPlb48EakYWYrIBH6nPBI.2bkQmN1EFa0UFH3.iKvnPBcABKfrkBIj.a1IiNykWah8FafHRYgIGa48EYg0Fbh.xNJjPBvMWYzoicgwVckARLv.CLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhTVXxwVdewVY1UFah.xNJjPBvMWYzoicgwVckARLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhTVXxwVdeMWYtQlHfriBIj.byUFc5XWXrUWYfHCLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHo41Wnk1Yn80X0QmHfriBIj.byUFc5XWXrUWYfDiMv.CLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHo41Wr81ceMVczIBH6nPBI.2bkQmN1EFa0UFHz3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvVXzU1WjEVavIBH6nPBI.2bkQmN1EFa0UFH4PCLv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHhvVXzU1WrUlckwlHfriBIj.byUFc5XWXrUWYfHCLt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHr81ceI1auMGch.xNJjPBvMWYzoicgwVckARMv3BLJjPWfvBHaoPBIvlcxnyb40lXuwFHh.mbkQVYrEVdh.xNJjPBvMWYzoicgwVckABNt.iBIzEHr.xVJjPBrYmL5LWdsI1arAhHykldkIBH6nPBI.2bkQmN1EFa0UFHwHiKvnPBcABKfrkBIj.a1IiNykWah8FafHxbvklah.xNJjPBvMWYzoicgwVckABLtfCLv.CLv.SLJjPWfvBHaoPBIvlcxnyb40lXuwFHhbWXtQVYxIBH6nPBI.2bkQmN1EFa0UFHz.iKvnPBcABKfrkBIj.a1IiNykWah8FafHxcoQFcnIBH6nPBI.2bkQmN1EFa0UFHw.CLt.iBIzEH6nPByQWXzUlNyQWXzUFHaoPBIvScx4lNjk1bzIGZuoCbxU1bkQmOfHRSkQVZ00FHCwVYgIGHR81asIhBIzEHtnfB",
+    "bypassed": false
+   }
+  ],
+  "mappings": [],
+  "panel": [
+   {
+    "name": "Leslie",
+    "switch": true,
+    "value": 1.0,
+    "slot": -1,
+    "cc": 64,
+    "latch": true,
+    "targets": [
+     {
+      "effect": 0,
+      "paramId": "#on",
+      "paramName": "on / off",
+      "min": 0.0,
+      "max": 1.0
+     }
     ]
-  },
-  "about": "The tonewheel organ setBfree through the x42 Whirl rotary speaker, with every drawbar, the vibrato and chorus (V1 to C3), percussion and overdrive as knobs and switches. A press of the sustain pedal switches the Leslie on and off; the mod wheel speeds it up."
+   },
+   {
+    "name": "Leslie fast",
+    "switch": true,
+    "value": 0.0,
+    "slot": -1,
+    "cc": 1,
+    "targets": [
+     {
+      "effect": 0,
+      "paramId": "sym:rt_speed",
+      "paramName": "Motors Ac/Dc",
+      "min": 0.5,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "Vibrato",
+    "switch": true,
+    "value": 0.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "vibrato.upper",
+      "paramName": "Vibrato on upper manual",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "Type",
+    "value": 1.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "vibrato.knob",
+      "paramName": "Vibrato and chorus",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "Percussion",
+    "switch": true,
+    "value": 0.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "percussion.enable",
+      "paramName": "Percussion",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "2nd harmonic",
+    "switch": true,
+    "value": 0.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "percussion.harmonic",
+      "paramName": "Percussion 2nd harmonic",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "Overdrive",
+    "switch": true,
+    "value": 0.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "overdrive.enable",
+      "paramName": "Overdrive",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "Drive",
+    "value": 0.300000011920929,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "overdrive.inputgain",
+      "paramName": "Overdrive input",
+      "min": 0.157499998807907,
+      "max": 0.59060001373291
+     },
+     {
+      "effect": -1000,
+      "paramId": "overdrive.outputgain",
+      "paramName": "Overdrive output",
+      "min": 0.173199996352196,
+      "max": 0.078699998557568
+     }
+    ]
+   },
+   {
+    "name": "Room",
+    "value": 0.400000005960464,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": 1,
+      "paramId": "sym:late_level",
+      "paramName": "Late Level",
+      "min": 0.0,
+      "max": 0.5
+     },
+     {
+      "effect": 1,
+      "paramId": "sym:early_level",
+      "paramName": "Early Level",
+      "min": 0.0,
+      "max": 0.25
+     }
+    ]
+   },
+   {
+    "name": "16'",
+    "value": 1.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "upper.drawbar16",
+      "paramName": "Upper drawbar 16'",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "5 1/3'",
+    "value": 1.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "upper.drawbar513",
+      "paramName": "Upper drawbar 5 1/3'",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "8'",
+    "value": 0.75,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "upper.drawbar8",
+      "paramName": "Upper drawbar 8'",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "4'",
+    "value": 0.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "upper.drawbar4",
+      "paramName": "Upper drawbar 4'",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "2 2/3'",
+    "value": 0.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "upper.drawbar223",
+      "paramName": "Upper drawbar 2 2/3'",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "2'",
+    "value": 0.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "upper.drawbar2",
+      "paramName": "Upper drawbar 2'",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "1 3/5'",
+    "value": 0.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "upper.drawbar135",
+      "paramName": "Upper drawbar 1 3/5'",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "1 1/3'",
+    "value": 0.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "upper.drawbar113",
+      "paramName": "Upper drawbar 1 1/3'",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "1'",
+    "value": 0.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "upper.drawbar1",
+      "paramName": "Upper drawbar 1'",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   }
+  ]
+ },
+ "about": "The tonewheel organ setBfree through the x42 Whirl rotary speaker, with every drawbar, the vibrato and chorus (V1 to C3), percussion and overdrive as knobs and switches. A press of the sustain pedal switches the Leslie on and off; the mod wheel speeds it up."
 }

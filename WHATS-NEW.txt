@@ -2,9 +2,8 @@ StageRig Sounds 1.46  (2026-12-29)
 
 New
 - Eight tonewheel organs, each with its own knobs: Hammond B3 (Whirl), Soul Ballad Organ, Gospel Organ, Jazz Trio Organ, Soul Groove Organ, Blues Organ, Ballad Whisper Organ and Rock Organ. They play setBfree through the x42 Whirl rotary speaker, both in this pack; the mod wheel or the sustain pedal speeds the speaker up. Until now they were only in the community library.
+- Blues Organ, Rock Organ and Hammond B3 (Whirl) have a Drive knob that works while you play. In the community library's copies it only took effect when the sound was opened.
 - Hammond B3 (Whirl) has every drawbar, the vibrato and chorus, percussion, overdrive, the rotary speaker and the room on its knobs.
-
-Known limits: the Drive knob on Blues Organ, Rock Organ and Hammond B3 (Whirl) sets how hard the amplifier is driven when the sound is opened, but turning it while you play changes nothing yet.
 
 Where to find it: + Add instrument > Ready sound > Organs.
 Download size: about 85 MB for the Plugins pack.
