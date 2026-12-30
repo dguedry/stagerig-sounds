@@ -391,7 +391,28 @@ def write(exports):
         with open(os.path.join(here, name + EXT), 'w') as f:
             json.dump(sound, f, indent=1)
     print('wrote', len(SOUNDS), 'sounds in', here)
+    print('copied', files(here), 'sounds made in StageRig')
+
+
+def files(here):
+    """The sounds made and finished in StageRig, as they are (tools/plugin-sound-files): their
+    instruments, effects, knobs, pedal mappings and levels are the ones they were heard
+    with. The eight tonewheel organs came this way, from the community library, where they
+    were first shared; a sound of one instrument without mappings goes by sound-export.py."""
+    made = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plugin-sound-files')
+    names = {s[0] for s in SOUNDS}
+    n = 0
+    for f in sorted(os.listdir(made)):
+        if not f.endswith(EXT): continue
+        text = open(os.path.join(made, f)).read()
+        sound = json.loads(text)
+        assert sound['stagerigSound'] == 1 and sound['name'] + EXT == f and sound['name'] not in names, f
+        assert os.path.expanduser('~') not in text and '/home/' not in text, f
+        with open(os.path.join(here, f), 'w') as out:
+            json.dump(sound, out, indent=1)
+        n += 1
+    return n
 
 
 if __name__ == '__main__':
-    {'spec': spec, 'write': write}[sys.argv[1]](os.path.abspath(sys.argv[2]))
+    {'spec': spec, 'write': write, 'files': lambda sounds: print('copied', files(sounds))}[sys.argv[1]](os.path.abspath(sys.argv[2]))

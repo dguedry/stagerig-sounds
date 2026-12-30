@@ -1,0 +1,121 @@
+{
+ "stagerigSound": 1,
+ "name": "Jazz Trio Organ",
+ "kind": "Organs",
+ "about": "Three drawbars, chorus and a soft, quick third-harmonic percussion on the first note of a phrase. The mod wheel speeds the rotary speaker up, and so does the sustain pedal while it is held.",
+ "program": {
+  "name": "Jazz Trio Organ",
+  "slots": [
+   {
+    "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"setBfree DSP Tonewheel Organ\" format=\"LV2\" category=\"Plugin\" manufacturer=\"Robin Gareus\" version=\"\" file=\"http://gareus.org/oss/lv2/b_synth\" uniqueId=\"32d8fadd\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"0\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"32d8fadd\"/>",
+    "state": "8241.7fFczAmNu7xYgIWY0MmKuI2Yu71by8Ba1IyKh80b44Fcn8xbgYWYjMEcgQWY9nPBgABbyUFc5.kbkMWYzAxNJj.a1IiNgAGbrkVYyQ0afvCZzQGb57xKmElbkU2bt7lbm8xayM2KrYmLuH1WykmazglOfriBILGcgQWY5LGcgQWYfrkBIj.OnQGcvoyKubVXxUVcy4xaxc1KuM2buvlcx7hXeMWdtQGZiLGcgQWY9.hHhHxPfbGZoIGatHVdvE1by0SLJzDH0AGbkImKjIWX2IVXxEiM8.iBMARcvAWYx4BYxE1chElb0DyL8.iBMARcvAWYx4BYxE1chElb3zCLJzDH0AGbkImKjIWX2IVXxQSOwHyMJzDH0AGbkImKjIWX2IVXxIiLyzSLxbiBMARcvAWYx4BYxE1chElbxzSLxbiBMARcvAWYx4BYxE1chElbwLSM8DiL2nPSfTGbvUlbtPlbgcmXgIWLwLSOwHyMJzDH0AGbkImKjIWX2IVXxESOwHyMJzDHr81ckImKjIWX2IVXxEiM8.iBMABaucWYx4BYxE1chElb0DyL8fCLJzDHr81ckImKjIWX2IVXxgSOvnPSfv1a2UlbtPlbgcmXgIGM8DiL2nPSfv1a2UlbtPlbgcmXgImLxLSOwHyMJzDHr81ckImKjIWX2IVXxISOwHyMJzDHr81ckImKjIWX2IVXxEyL0zSLxbiBMABaucWYx4BYxE1chElbwDyL8DiL2nPSfv1a2UlbtPlbgcmXgIWL8DiL2nPSf.WYjEFatPlbgcmXgIWL1zCLJzDHvUFYgwlKjIWX2IVXxgSOyHiBMABbkI2X0M2bo8latTlagIFak0SLxbiBMABbkI2X0M2bo8latPVYiEVd8DiL2nPSf.WYxMVcyMWZu4lKnElbs8laoMVOvnPSf.WYxMVcyMWZu4lK18Fa00VY8DiL2nPSfXWZhIWXz8lKq41ah0SLxbiBMAhcoIlbgQ2atTGbvUlb8DiL2nPSfXWZhIWXz8lKr81ckIWOvnPSfL2ckwFavUFYgwVL8DiL2nPSfL2ckwFavUFYgwlL8DiL2nPSfH2azElb44xbvUVYj0BbxU1bkQWOvnPSfH2azElb44xbvUVYj0xbkwVYiQWO1.iBMAxa1UlbjIWZ1UlKk4VXhwVY8.iBMAxa1UlbjIWZ1UlKigVXxE1XzUlb8.iBMAhbkYWYxIlKskFd8DyLJ.EHw.xdf.BHtEVak0CWhnTX5oGHw.RXrwFWh.BKfPlbgcmXgI2b0AGbkIWObIBN3fCHv.CLv.BLvvkHfvBH1klXxEFcu0yXy.BKfXWZhIWXz8VcvAWYx0yatABKf.WYxMVOu4FHr.BbkI2X18Fa8L2alQGHr.BbkI2XyAWYkQVOlE1bzABKf.WYxMFZgIWa8LibjABKf7lckIGYxklck0yatABKfH2azElb4MGbkUFY8LGaucGH8o.TfHCH6ABHf3VXsUVObIhQxUFYxk1ZyABcl4FHwvkHfvBHjIWX2IVXxMWcvAWYx0CWhbSM3.xM0biLf.CLbIBH8o.TfLCH6ABHf3VXsUVObIhQxUFYxk1ZyABcl4FHxvkHfvBHjIWX2IVXxMWcvAWYx0CWhbSM3.BLwXiLf.CLbIBH8o.TfPCH6ABHf3VXsUVObIhQxUFYxk1ZyABcl4FHyvkHfvBHjIWX2IVXxMWcvAWYx0CWhbCLy.xMwLSLfTyLbIBH8o.TfTCH6ABHf3VXsUVObIxTzElajElbjAhPbIBHr.BYxE1chElbyUGbvUlb8vkH3fCNf.CLv.CHv.CWh.ReJ.EH1.xdf.BHtEVak0CWhLEcg4FYgIGYfHDHskFYfbGZoMGcrwkHfvBHjIWX2IVXxMWcvAWYx0CWhfCN3.BLv.CLf.CMbIBH8o.TfbCH6ABHf3VXsUVObIxQuMGbkwFWh.BKfPlbgcmXgI2b0AGbkIWObIBN3fCHv.CLv.BL3vkHfzmBPABNfrGHf.hag0VY8vkHBwVckMGHwvkHfvBHjIWX2IVXxMWcvAWYx0CWhfCN3.BNv.CLf.CLbIBH8o.TfjCH6ABHf3VXsUVObIhPrUWYyAhLbIBHr.BYxE1chElbyUGbvUlb8vkH3fSMfLiLzTCH3fCWh.ReJ.EHw.CH6ABHf3VXsUVObIhTuQFHAI2Yk4FcbIBHr.BYxE1chElbyUGbvUlb8vkH3fCLf.CLv.CHv.CWh.ReJ.EHwDCH6ABHf3VXsUVObIhPxkVXtARP0cVYxAxLxQFWh.BKfPlbgcmXgI2b0AGbkIWObIBN3fCHwDCLv.BLvvkHfvBH1klXxEFcu0yXy.BKf.WYxMVOu4FHr.BbkI2XnElbs0yLxQFH8o.TfDiLfrGHf.hag0VY8vkHJU1byUFHCIWX2Y1axQFWh.BKfPlbgcmXgI2b0AGbkIWObIBNv.CH3.CLv.BLvvkHfzmBPARLy.xdf.BHtEVak0CWhnzakkGHDUlQxElai8FHwvkHfvBHjIWX2IVXxMWcvAWYx0CWhfCN3.BMv.CLffCLbIBH8o.TfDCMfrGHf.hag0VY8vkHJ8VY4ABQkYjbg41XuAhLbIBHr.BYxE1chElbyUGbvUlb8vkH3LCNf.CLv.CHv.CWh.BKfXWZhIWXz8VOiMCH8o.TfDSMfrGHf.hag0VY8vkHB81aqUlbfPEHJ8lakMGWh.BKfPlbgcmXgI2b0AGbkIWObIBN3fCH1LCLv.BLvvkHfvBHvUlbi0yatABKf.WYxMFZgIWa8HiajAReJ.EHwXCH6ABHf3VXsUVObIxQxUVYtAxStk1atMGHxvkHfvBHjIWX2IVXxMWcvAWYx0CWhfCL3.BNv.CLf.CNbIBH8o.TfDyMfrGHf.hag0VY8vkHPI2aiUGaffTXxUWabIBHr.BYxE1chElbyUGbvUlb8vkH3.CLffCL3.CHv.CWh.ReJ.EHwfCH6ABHf3VXsUVObIRPWM0SPwkHfvBHjIWX2IVXxMWcvAWYx0CWhXCNv.BNvfCLf.CLbIBHr.BbkI2X87lafvBHvUlbiY2ar0ybuYFcfvBHvUlbiMGbkUFY8XVXyQGH8o.TfDSNfrGHf.hag0VY8vkHSQWY1UFHWkla281ajARLbIBHr.BYxE1chElbyUGbvUlb8vkH3PCNffCM3PCHzfCWh.ReJ.EHx.CH6ABHf3VXsUVObIBSk4la4ABQkUFHwvkHfvBHjIWX2IVXxMWcvAWYx0CWhfCL3.BL3.CNf.CNbIBH8o.TfHSLfrGHf.hag0VY8vkHLUlatkGHDUVYfHCWh.BKfPlbgcmXgI2b0AGbkIWObIhM1bCHvbiM1.BL1vkHfzmBPAhLx.xdf.BHtEVak0CWhLUZrUlaiUFWh.BKfPlbgcmXgI2b0AGbkIWObIBLv.CHv.CLv.BLvvkHfzmBPAhLy.xdf.BHtEVak0CWhfyIfL2ar8FWh.BKfPlbgcmXgI2b0AGbkIWObIBLvfCHv.CLv.BLvvkHfzmBPAhLz.xdf.BHtEVak0CWhTjbx8FafbjKfDCWh.BKfPlbgcmXgI2b0AGbkIWObIBNv.CHv.CN3.BN3vkHfzmBPAhL0.xdf.BHtEVak0CWhTjbx8FafbjKfHCWh.BKfPlbgcmXgI2b0AGbkIWObIBNv.CHv.iM1.hM1vkHfzmBPAhL1.xdf.BHtEVak0CWhTjbx8FafbjKfLCWh.BKfPlbgcmXgI2b0AGbkIWObIBNv.CHv.CMz.BMzvkHfzmBPAhL2.xdf.BHtEVak0CWhHUY1UlbhABHvvkHfvBHxUlckImXskFd8.iKv.CLv.CLfzmBPAhL3.xdf.BHtEVak0CWhHUY1UlbhARL1vkHfvBHxUlckImXskFd8.iKwXCLv.CLfzmBPAhL4.xdf.BHtEVak0CWhHUY1UlbhAhL0vkHfvBHxUlckImXskFd8.iKxTCLv.CLfzmBPAxLv.xdf.BHtEVak0CWhHUY1UlbhAxLyvkHfvBHxUlckImXskFd8.iKyLCLv.CLfzmBPAxLw.xdf.BHtEVak0CWhHUY1UlbhARMvvkHfvBHxUlckImXskFd8.iK0.CLv.CLfzmBPAxLx.xdf.BHtEVak0CWh.UYxMVcyMWZu4FHOYjQbIBHr.BbkI2X87lYlAReJ.EHyLCH6ABHf3VXsUVObIBTkI2X0M2bo8laf7jSbIBHr.BbkI2X87lafzmBPAxLz.xdf.BHtEVak0CWh.UYxMVcyMWZu4FHS8jQTwkHfvBHvUlbiY2ar0ybuYFcfzmBPAxL0.xdf.BHtEVak0CWh.UYxMVcyMWZu4FHN8jTMEDSbIBHr.BbkI2X18Fa831ax0VXrAReJ.EHyXCH6ABHf3VXsUVObIBTkI2X0M2bo8lafXTPSQEWh.BKf.WYxM1bvUVYj0iYgMGcfzmBPAxL2.xdf.BHtEVak0CWh.UYxMVcyMWZu4FHSwzSWwkHfvBHvUlbiMGbkUFY8LGaucGH8o.TfLCNfrGHf.hag0VY8vkHP4BRgIWau4VZiAhLtQFWh.BKf.WYxMFZgIWa8HiajAReJ.EHyjCH6ABHf3VXsUVObIBTtfTXx01atk1XfLibjwkHfvBHvUlbigVXx0VOyHGYfzmBPABMv.xdf.BHtEVak0CWh7jckIGYxklckAxSFYDWh.BKf7lckIGYxklck0yalYFH8o.TfPSLfrGHf.hag0VY8vkHOYWYxQlboYWYf7jSbIBHr.xa1UlbjIWZ1UVOu4FH8o.TfPiLfrGHf.hag0VY8vkHVklXxEFcuAhUwvkHfvBH1klXxEFcu0icw.ReJ.EHzLCH6ABHf3VXsUVObIhUoIlbgQ2afXkLbIBHr.hcoIlbgQ2a8XmLfzmBPABMz.xdf.BHtEVak0CWhXUZhIWXz8FHVMCWh.BKfXWZhIWXz8VO1MCH8o.TfPSMfrGHf.hag0VY8vkHVklXxEFcuAxPwvkHfvBH1klXxEFcu0yXw.ReJ.EHzXCH6ABHf3VXsUVObIhUoIlbgQ2afLjLbIBHr.hcoIlbgQ2a8LlLfzmBPABM2.xdf.BHtEVak0CWhXUZhIWXz8FHCMCWh.BKfXWZhIWXz8VOiMCH8o.TfPCNfrGHf.hag0VY8vkHVklXfv1a2Ulbf7labIBHr.hcoIlbgQ2ar81ckIWOu4FH8o.TfPSNfrGHf.hag0VY8vkHVklXfv1a2Ulbf7lYlwkHfvBH1klXxEFcuw1a2Ulb87lYlAReJ.EH0.CH6ABHf3VXsUVObIhUoIFH0AGbkIGHu4FWh.BKfXWZhIWXz8VcvAWYx0yatAReJ.EH0DCH6ABHf3VXsUVObIhUoIFH0AGbkIGHuYlYbIBHr.hcoIlbgQ2a0AGbkIWOuYlYfzmBPARMx.xdf.BHtEVak0CWhH0azElb4AxTT8DTbIBHr.hbuQWXxk2bvUVYj0ybz8FbfzmBPARMy.xdf.BHtEVak0CWhH0azElb4AxTL8zUbIBHr.hbuQWXxk2bvUVYj0ybr81cfzmBPARMz.xdf.BHtEVak0CWhH0azElb4AhQAMEUbIBHr.hbuQWXxk2bvUVYj0iYgMGcfzmBPARM0.xdf.BHtEVak0CWhHUXtQ1aswkHfvBHjIWX2IVXxMWcvAWYx0ibg4FYu0FH8o.TfTiMfrGHf.hag0VY8vkHRElaj8VabIBHr.BYxE1chElbyUGbvUlb8HWXtQ1asAReJ.EH0bCH6ABHf3VXsUVObIBSucmbuTEbxAxTvwVZzwkHfvBHqUVdyAGaoQGaucWYx0SM3.ReJ.EH0fCH6ABHf3VXsUVObIBTj8BS28RUvAxTvwVZzwkHfvBHqUVdyAGaoQGaucWYx0iM1.BKfrVY4MGbrkFcvUFYgw1b8PCNfvBHzI2byAGaoQGbkQVXrMWOsDiLfzmBPARM4.xdf.BHtEVak0CWh.EYgw1KUAmbfLEbrkFcbIBHr.xZkk2bvwVZzAWYjEFay0SMz.BKfPmbyMGbrkFcvUFYgw1b8zRLx.ReJ.EH1.CH6ABHf3VXsUVObIhSuAxbvwVZzwkHfvBHqUVdyAGaoQGaucWYx0CLfvBHqUVdyAGaoQGbkQVXrMWOv.ReJ.EH1DCH6ABHf3VXsUVObIhPxE1bykGHvUFYgw1bbIBHr.BYxE1chElbyAWYjEFay0CWhfCN3.BMzPiLfHSLbIBH8o.TfXiLfrGHf.hag0VY8vkHH8Far81cf.WYjEFaywkHfvBHjIWX2IVXxMGbkQVXrMWObIBNvXCHy.CLv.BLvvkHfzmBPAhMy.xdf.BHtEVak0CWhLTczUFHvUFYgw1bbIBHr.BYxE1chElbyAWYjEFay0CWhXCM3.hL1.CLf.iLbIBH8o.TfXCMfrGHf.hag0VY8vkHLoyPkwFauwkHfvBHjIWX2IVXxMGaucWYx0CWh.CLz.RMzTCMfPCLbIBH8o.TfXSMfrGHf.hag0VY8vkHLoiQrUGckAhIfLEcxklamwkHfvBHjIWX2IVXxMGaucWYx0CWh.CLz.BMyHiLfHCLbIBH8o.TfXiMfrGHf.hag0VY8vkHLoyPrElbo4VYzwkHfvBHjIWX2IVXxMGaucWYx0CWh.CL2.xL2LCMfLCLbIBH8o.TfXyMfrGHf.hag0VY8vkHLoyTgwVZik1atEFabIBHr.BYxE1chElbyw1a2Ulb8vkHv.CMfTCMzHCHxHCWh.ReJ.EH1fCH6ABHf3VXsUVObIBS5bjbkEFcf31afHWYkQ1bbIBHr.BYxE1chElbyw1a2Ulb8vkHv.iMfXCMzLCHxHCWh.ReJ.EH1jCH6ABHf3VXsUVObIBS57Dbk4FHDkVXv81bu4FWh.BKfPlbgcmXgI2br81ckIWObIBLvTCH1PiLx.BLvvkHfzmBPAxMv.xdf.BHtEVak0CWhvjNFUGarAxQxUVXzwkHfvBHjIWX2IVXxMGaucWYx0CWh.CL1.BNzTCMfLyLbIBH8o.TfbSLfrGHf.hag0VY8vkHLoCUoIVZgAxPrEVcyEFWh.BKfPlbgcmXgI2br81ckIWObIBLvfCHvLCLv.BLvvkHfzmBPAxMx.xdf.BHtEVak0CWhvjNFUGarAxQxUVXzAxcoQGZfDiMmvkHfvBHjIWX2IVXxMGaucWYx0CWhPiL2.BN1XiLfPCMbIBH8o.TfbyLfrGHf.hag0VY8vkHLoyPkwFauABNmvkHfvBHjIWX2IVXxMGaucWYx0CWh.CLz.RMzTCMfPCLbIBH8o.TfbCMfrGHf.hag0VY8vkHLoCQ0w1XoElagABNmvkHfvBHjIWX2IVXxMGaucWYx0CWh.CL0.BMyHCLf.CLbIBH8o.TfbSMfrGHf.hag0VY8vkHLoiUoIlbggVXxAGH3bBWh.BKfPlbgcmXgI2br81ckIWObIBLvPCH3.CLv.BLvvkHfzmBPAxM1.xdf.BHtEVak0CWhvjNV8FdffyIfXBHTklXoEFHzbBWh.BKfPlbgcmXgI2br81ckIWObIBLvLCH3.CLz.hMvvkHfzmBPAxM2.xdf.BHtEVak0CWhvjNSQmbo41YfDzXi8Vav4BH3bBWh.BKfPlbgcmXgI2br81ckIWObIBLvXCH0TCMy.hLxvkHfzmBPAxM3.xdf.BHtEVak0CWhvjNOAWYtABQoEFbgM2atABNmvkHfvBHjIWX2IVXxMGaucWYx0CWh.CL0.hMzHiLf.CLbIBH8o.TfbSNfrGHf.hag0VY8vkHLoiQ0wFafDzXi8Vav4BHwXyIbIBHr.BYxE1chElbyw1a2Ulb8vkHzLSMfPyLzLCHyPCWh.ReJ.EH3.CH6ABHf3VXsUVObIBS5PUZhkVXffyIbIBHr.BYxE1chElbyw1a2Ulb8vkHv.CNf.yLv.CHv.CWh.ReJ.EH3DCH6ABHf3VXsUVObIBS5HzasIVXxQVYfDiMmvkHfvBHjIWX2IVXxMGaucWYx0CWhfCM2.xM1biMfXiMbIBH8o.TffiLfrGHf.hag0VY8vkHUoyTz8FbvUFYfXDa0QWYbIBHr.BYxE1chElbyUGbvUlb8vkHv.SMfLiLv.CHv.CWh.ReJ.EH3LCH6ABHf3VXsUVObIRU5PTcrMVZg4VXbIBHr.BYxE1chElbyUGbvUlb8vkHv.CMfPyLx.CHv.CWh.ReJ.EH3PCH6ABHf3VXsUVObIRU5Xjbk41XnABRuImabIBHr.BYxE1chElbyUGbvUlb8vkHv.CNfbCMv.CHv.CWh.ReJ.EH3TCH6ABHf3VXsUVObIRU5LUXrk1Xo8lagwFWh.BKfPlbgcmXgI2b0AGbkIWObIBLvPCH0PCMx.hLxvkHfzmBPABN1.xdf.BHtEVak0CWhTkNFwVczU1bffyIlPyIbIBHr.BYxE1chElbyUGbvUlb8vkHv.SMfPCLy.CHv.CWh.ReJ.EH3bCH6ABHf3VXsUVObIRU57jXuUFHH8lbtwkHfvBHjIWX2IVXxMWcvAWYx0CWh.CLz.hM2TyLf.CLbIBH8o.TffCNfrGHf.hag0VY8vkHUoyT2UFarABQoEFbgM2atwkHfvBHjIWX2IVXxMWcvAWYx0CWh.CL0.hMzPyLfHCLbIBH8o.TffSNfrGHf.hag0VY8vkHUoCUxUWavUFcbIBHr.BYxE1chElbyUGbvUlb8vkHv.iMffyM1TCHz.CWh.ReJ.EH4.CH6ABHf3VXsUVObIRU5XTcrwFHScWYrwFWh.BKfPlbgcmXgI2b0AGbkIWObIxLxbCH1PSMx.hLxvkHfzmBPARNw.xdf.BHtEVak0CWhTkNFIWYtMFZffzax4FH3bBWh.BKfPlbgcmXgI2b0AGbkIWObIBLvfCH2PCLv.BLvvkHfzmBPARNx.xdf.BHtEVak0CWhTkNTklXoE1bffyIlPyIbIBHr.BYxE1chElbyUGbvUlb8vkHv.CNfPCL3.CHvPCWh.ReJ.EH4LCH6ABHf3VXsUVObIRU5LDagIWZtUFcffyIbIBHr.BYxE1chElbyUGbvUlb8vkHv.CNf.CNvfCHz.CWh.ReJ.EH4PCH6ABHf3VXsUVObIRU53za1UFafL0ar8FH3bBWh.BKfPlbgcmXgI2b0AGbkIWObIBL3fCH3.CL3.BNvvkHfzmBPARN0.xdf.BHtEVak0CWhTkNTgVYgQmbkAxTuw1afDiMmvkHfvBHjIWX2IVXxMWcvAWYx0CWhXCL3.BL3fCLf.CLbIBH8o.TfjiMfrGHf.hag0VY8vkHUoySh8VYffzax4FH3bBWh.BKfPlbgcmXgI2b0AGbkIWObIBLvPCH1fSMy.BLvvkHfzmBPARN2.xdf.BHtEVak0CWhTkNFUGarABUoIVZgMGHwXyIbIBHr.BYxE1chElbyUGbvUlb8vkH1.CNffCL2.CHvXCWh.ReJ.EH4fCH6ABHf3VXsUVObIRU5Pkb00FbkQGH3bBWh.BKfPlbgcmXgI2b0AGbkIWObIBLvXCH3fCN1.RMzvkHfzmBPARN4.xdf.BHtEVak0CWhTkNFUGarABUnUVXzIWYfHjbgM2bfvkHfvBHjIWX2IVXxMWcvAWYx0CWhbiM3.BN2fiMfXyMbIBH8o.TfDCLv.xdf.BHtEVak0CWhLEckYWYfbUZtc2auQFHxvkHfvBHjIWX2IVXxMWcvAWYx0CWhfCN3.BN3fCNffCNbIBH8o.TfDCLw.xdf.BHtEVak0CWhHjboElafDTcmUlbfHiajwkHfvBHjIWX2IVXxMWcvAWYx0CWhfCN3.RLw.CLf.CLbIBHr.hcoIlbgQ2a8L1LfvBHvUlbi0yatABKf.WYxMFZgIWa8HiajAReJ.EHw.iLfrGHf.hag0VY8vkHGIWYk4FHO4VZu41bfDCWh.BKfPlbgcmXgI2b0AGbkIWObIBN3fCH3.CLv.BLvvkHfzmBPARLvLCH6ABHf3VXsUVObIBUu0FHC81bzUlbffxTg4Fcg4VXovkHfvBHjIWX2IVXxMWcvAWYx0CWhfCN3.BNv.CLf.CLbIBH8o.TfDCLz.xdf.BHtEVak0CWhnTZs0VdfLUaoQGZbIBHr.BYxE1chElbyUGbvUlb8vkH3fCNf.CLv.CHv.CWh.BKfXWZhIWXz8VOiMCHr.BbkI2X87lafvBHvUlbigVXx0VOyHGYfzmBPARLvTCH6ABHf3VXsUVObIhRo0Va4AxTskFcnABTrU2bbIBHr.BYxE1chElbyUGbvUlb8vkH3fCNffCLv.CHv.CWh.BKfXWZhIWXz8VOiMCHr.BbkI2X87lafvBHvUlbiY2ar0ybuYFcfvBHvUlbiMGbkUFY8XVXyQGHr.BbkI2XnElbs0yLxQFHr.hbuQWXxk2bvUVYj0ybr81cfzmBPARLvXCH6ABHf3VXsUVObIhRuglafvzaxQFWh.BKfPlbgcmXgI2b0AGbkIWObIBN3fCHv.CLv.BLvvkHfvBHvUlbi0yatABKf.WYxMFZgIWa8HiajAReJ.EHw.yMfrGHf.hag0VY8vkHEwDTffxRkkFcnARQsUlby8laovkHfvBHjIWX2IVXxMWcvAWYx0CWhfCN3.BLv.CLf.CLbIBH8o.TfDCL3.xdf.BHtEVak0CWh.UX0wFHSgVXlYVYxwkHfvBHjIWX2IVXxMWcvAWYx0CWhfCN3.xM3fiMfbCNbIBHr.hcoIlbgQ2a8L1LfvBHx8FcgIWdyAWYkQVOlE1bzAReJ.EHw.SNfrGHf.hag0VY8vkHRU1YmEVYbIBHr.BYxE1chElbyUGbvUlb8vkH3.CNf.CLv.CHvfCWh.ReJ.EHwDCLfrGHf.hag0VY8vkHWEVXsbWXgABJx3FYfHVXxkBWh.BKfPlbgcmXgI2b0AGbkIWObIBN3fCH3.CLv.BLvvkHfvBHvUlbiY2ar0ybuYFcfvBHvUlbiMGbkUFY8XVXyQGHr.BbkI2XnElbs0yLxQFH8ofHhHhBIzEHtnfB",
+    "enabled": true,
+    "gainDb": -3.8,
+    "transpose": 0,
+    "lowKey": 0,
+    "highKey": 127,
+    "lowVelocity": 1,
+    "highVelocity": 127,
+    "velocityCurve": 0.0,
+    "pan": 0.0,
+    "outChannel": 0,
+    "effects": []
+   }
+  ],
+  "effects": [
+   {
+    "plugin": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <PLUGIN name=\"x42 Whirl - Rotary Speaker\" format=\"LV2\" category=\"Simulator Plugin\" manufacturer=\"Robin Gareus\" version=\"\" file=\"http://gareus.org/oss/lv2/b_whirl#extended\" uniqueId=\"3237f30b\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"1\" numOutputs=\"2\" isShell=\"0\" hasARAExtension=\"0\" uid=\"3237f30b\"/>",
+    "state": "",
+    "bypassed": false
+   }
+  ],
+  "mappings": [
+   {
+    "source": 0,
+    "number": 64,
+    "slot": -1,
+    "effect": 0,
+    "paramId": "sym:rt_speed",
+    "paramName": "Motors Ac/Dc",
+    "min": 0.5,
+    "max": 1.0,
+    "passThrough": false
+   }
+  ],
+  "panel": [
+   {
+    "name": "Leslie fast",
+    "switch": true,
+    "value": 0.0,
+    "slot": -1,
+    "cc": 1,
+    "targets": [
+     {
+      "effect": 0,
+      "paramId": "sym:rt_speed",
+      "paramName": "Motors Ac/Dc",
+      "min": 0.5,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "Top drawbars",
+    "value": 0.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "upper.drawbar4",
+      "paramName": "Upper drawbar 4'",
+      "min": 0.0,
+      "max": 1.0
+     },
+     {
+      "effect": -1000,
+      "paramId": "upper.drawbar2",
+      "paramName": "Upper drawbar 2'",
+      "min": 0.0,
+      "max": 1.0
+     },
+     {
+      "effect": -1000,
+      "paramId": "upper.drawbar1",
+      "paramName": "Upper drawbar 1'",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "Chorus",
+    "switch": true,
+    "value": 1.0,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "vibrato.upper",
+      "paramName": "Vibrato on upper manual",
+      "min": 0.0,
+      "max": 1.0
+     }
+    ]
+   },
+   {
+    "name": "Room",
+    "value": 0.2,
+    "slot": -1,
+    "targets": [
+     {
+      "effect": -1000,
+      "paramId": "reverb.mix",
+      "paramName": "Reverb",
+      "min": 0.0,
+      "max": 0.5
+     }
+    ]
+   }
+  ]
+ }
+}

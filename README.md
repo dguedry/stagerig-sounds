@@ -38,7 +38,7 @@ violas, cellos and basses across the keyboard), *Brass Section*, *Short Strings*
 instrument ▸ Ready sound**. Their reverbs are Dragonfly's, which come in the
 Plugins pack.
 
-The Plugins pack brings 120 ready sounds of its own, made with its plugins. First
+The Plugins pack brings 128 ready sounds of its own, made with its plugins. First
 among them is **StageRig Grand 3**: a concert grand with no samples in it, fitted key by
 key (every string's overtones and decay, a strike that changes with touch), so it loads
 in about a second, with knobs for brightness, hammer thump, bass, warmth, width,
